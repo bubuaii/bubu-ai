@@ -1,0 +1,191 @@
+name: Build BUBU AI Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Generate App Icons if Missing
+        run: |
+          python3 -c "
+          import os
+          if not os.path.exists('icon-512.png'):
+              from PIL import Image, ImageDraw
+              img = Image.new('RGB', (512, 512), color='#050811')
+              d = ImageDraw.Draw(img)
+              d.ellipse([(80, 80), (432, 432)], outline='#00f0ff', width=16)
+              d.ellipse([(140, 140), (372, 372)], outline='#9b5cff', width=10)
+              d.text((230, 210), 'B', fill='#eaffff', font_size=160)
+              img.save('icon-512.png')
+              img.resize((192, 192)).save('icon-192.png')
+              print('Generated default futuristic neon icons.')
+          "
+
+      - name: Create Android TWA Project Structure
+        run: |
+          mkdir -p android-app/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android-app/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android-app/app/src/main/res/mipmap-xhdpi
+          mkdir -p android-app/app/src/main/res/mipmap-hdpi
+          mkdir -p android-app/app/src/main/res/mipmap-mdpi
+
+          # Copy icons to all mipmap buckets
+          cp icon-512.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          cp icon-512.png android-app/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          cp icon-512.png android-app/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          cp icon-192.png android-app/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          cp icon-192.png android-app/app/src/main/res/mipmap-mdpi/ic_launcher.png
+
+          # Root settings.gradle
+          cat << 'EOF' > android-app/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "bubu-ai"
+          include ':app'
+          EOF
+
+          # Root build.gradle
+          cat << 'EOF' > android-app/build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          EOF
+
+          # App build.gradle (Configured for bubuaii.github.io/bubu-ai/)
+          cat << 'EOF' > android-app/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.bubuaii.bubu'
+              compileSdk 34
+
+              defaultConfig {
+                  applicationId "com.bubuaii.bubu"
+                  minSdk 21
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0.0"
+
+                  manifestPlaceholders = [
+                      hostName: "bubuaii.github.io",
+                      defaultUrl: "https://bubuaii.github.io/bubu-ai/",
+                      assetStatements: '[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.bubuaii.bubu", "sha256_cert_fingerprints": [""]}}]'
+                  ]
+              }
+
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+
+          dependencies {
+              implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+          }
+          EOF
+
+          # AndroidManifest.xml
+          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application
+                  android:label="BUBU AI"
+                  android:icon="@mipmap/ic_launcher"
+                  android:theme="@android:style/Theme.Translucent.NoTitleBar"
+                  android:supportsRtl="true">
+                  <activity
+                      android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
+                      android:exported="true"
+                      android:label="BUBU AI">
+                      <meta-data
+                          android:name="android.support.customtabs.trusted.DEFAULT_URL"
+                          android:value="${defaultUrl}" />
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                      <intent-filter android:autoVerify="true">
+                          <action android:name="android.intent.action.VIEW"/>
+                          <category android:name="android.intent.category.DEFAULT" />
+                          <category android:name="android.intent.category.BROWSABLE"/>
+                          <data android:scheme="https"
+                              android:host="${hostName}"
+                              android:pathPrefix="/bubu-ai/" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+      - name: Build Release APK with Gradle
+        run: |
+          cd android-app
+          gradle assembleRelease --no-daemon
+
+      - name: Create Keystore & Sign APK
+        run: |
+          cd android-app
+          keytool -genkeypair -v \
+            -keystore bubu.keystore \
+            -alias bubu \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass bubu123456 \
+            -keypass bubu123456 \
+            -dname "CN=BUBU AI, OU=AI, O=bubuaii, L=Online, ST=Online, C=PK"
+
+          BUILD_TOOLS=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          UNSIGNED=app/build/outputs/apk/release/app-release-unsigned.apk
+
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED" aligned.apk
+          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
+            --ks bubu.keystore \
+            --ks-key-alias bubu \
+            --ks-pass pass:bubu123456 \
+            --key-pass pass:bubu123456 \
+            --out ../BUBU-AI.apk aligned.apk
+
+      - name: Upload APK as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BUBU-AI-Android-APK
+          path: BUBU-AI.apk
