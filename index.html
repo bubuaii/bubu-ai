@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>BUBU AI // QUANTUM</title>
+  <title>BUBU AI // V4.0</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +123,7 @@
       flex-direction: column;
     }
 
-    /* VIEWS */
+    /* VIEWS DISPLAY LOGIC */
     .view {
       display: none !important;
       position: absolute;
@@ -141,7 +141,7 @@
       display: flex !important;
     }
 
-    /* ORB SECTION */
+    /* ORB HUD STAGE */
     .orb-stage {
       position: relative;
       width: 100%;
@@ -169,25 +169,6 @@
       inset: 8px;
       pointer-events: none;
       z-index: 3;
-    }
-
-    .hud-brackets::before, .hud-brackets::after {
-      content: '';
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: var(--cyan);
-      border-style: solid;
-    }
-
-    .hud-brackets::before {
-      top: 0; left: 0;
-      border-width: 2px 0 0 2px;
-    }
-
-    .hud-brackets::after {
-      bottom: 0; right: 0;
-      border-width: 0 2px 2px 0;
     }
 
     .bracket-tr {
@@ -378,7 +359,7 @@
       margin: 0 10px;
     }
 
-    /* INPUT BAR */
+    /* INPUT DOCK */
     .input-dock {
       position: absolute;
       bottom: 74px;
@@ -526,7 +507,7 @@
       stroke: #fff;
     }
 
-    /* TIMELINE & SYSTEM PANELS */
+    /* SYSTEM & SETTINGS PANELS */
     .panel-view {
       padding-top: 10px;
       overflow-y: auto;
@@ -588,6 +569,7 @@
       letter-spacing: 1.5px;
       cursor: pointer;
       text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .hud-btn:active {
@@ -595,7 +577,6 @@
       color: #030712;
     }
 
-    /* CAMERA VISION VIEW */
     #cameraStream {
       width: 100%;
       height: 240px;
@@ -605,7 +586,6 @@
       margin-bottom: 12px;
     }
 
-    /* ANIMATIONS */
     @keyframes pulse {
       0%, 100% { opacity: 0.6; transform: scale(0.95); }
       50% { opacity: 1; transform: scale(1.1); }
@@ -630,23 +610,23 @@
     <div class="brand">
       <div class="status-orb" id="statusOrb"></div>
       <div class="brand-text">
-        <h1>BUBU AI <span>// QUANTUM</span></h1>
-        <div class="sub-meta" id="subStatus">STATE:IDLE • SEARCH:LIVE</div>
+        <h1>BUBU AI <span>// V4.0</span></h1>
+        <div class="sub-meta" id="subStatus">ENGINE:ACTIVE • DUAL-CHANNEL</div>
       </div>
     </div>
     <div class="sys-telemetry">
-      <div class="telemetry-item">WEB:<span id="netState">ONLINE</span></div>
+      <div class="telemetry-item">NET:<span id="netState">ONLINE</span></div>
       <div class="telemetry-item">VOX:<span id="voxState">TAP</span></div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
+  <!-- MAIN STAGE -->
   <main class="main-stage">
     
-    <!-- VIEW 1: NEURAL LINK (CHAT & HUD) -->
+    <!-- VIEW 1: NEURAL LINK -->
     <section class="view active" id="view-chat">
       
-      <!-- 3D PARTICLE ORB CANVAS -->
+      <!-- 3D ORB -->
       <div class="orb-stage">
         <canvas id="orbCanvas"></canvas>
         <div class="hud-brackets">
@@ -658,7 +638,7 @@
           <span style="color:var(--text-muted);font-size:7.5px;">DRAG TO ROTATE</span>
         </div>
         <div class="orb-metrics">
-          <span id="fpsCounter">HARMONIC 0.04</span><br>
+          <span>HARMONIC 0.04</span><br>
           <span style="color:var(--text-muted);font-size:7.5px;">Q: HI</span>
         </div>
         <div class="orb-mode-tag">
@@ -667,7 +647,7 @@
         </div>
       </div>
 
-      <!-- CHAT MESSAGE LOGS -->
+      <!-- CHAT STREAM -->
       <div class="stream-container" id="chatStream">
         <div class="msg-group bot">
           <div class="msg-meta">
@@ -675,7 +655,7 @@
             <span>SYSTEM READY</span>
           </div>
           <div class="msg-card">
-            BUBU Quantum Online. Google Grounding active hai. Likhein ya Mic tap karein.
+            BUBU Quantum Engine v4.0 online. Likhein ya mic dabayein.
           </div>
         </div>
       </div>
@@ -689,7 +669,7 @@
 
     </section>
 
-    <!-- VIEW 2: TIMELINE (LOGS) -->
+    <!-- VIEW 2: TIMELINE -->
     <section class="view panel-view" id="view-timeline">
       <div class="panel-card">
         <div class="panel-title">
@@ -697,14 +677,13 @@
           <span id="logCount">0 EVENTS</span>
         </div>
         <div id="timelineList" style="display:flex; flex-direction:column; gap:8px; font-size:11px; color:var(--text-muted);">
-          <div>[SYSTEM_INIT] BUBU Core Engine v3.7 loaded.</div>
-          <div>[GROUNDING] Google Search Tool connected.</div>
+          <div>[SYSTEM] Core Engine v4.0 active.</div>
         </div>
       </div>
       <button class="hud-btn" onclick="clearLogs()">CLEAR AUDIT LOGS</button>
     </section>
 
-    <!-- VIEW 3: VISION (CAMERA) -->
+    <!-- VIEW 3: VISION -->
     <section class="view panel-view" id="view-vision">
       <div class="panel-card">
         <div class="panel-title">
@@ -713,7 +692,7 @@
         </div>
         <video id="cameraStream" autoplay playsinline muted></video>
         <div style="display:flex; gap:8px;">
-          <button class="hud-btn" id="startCamBtn" onclick="toggleCamera()">TOGGLE SENSOR</button>
+          <button class="hud-btn" onclick="toggleCamera()">TOGGLE SENSOR</button>
           <button class="hud-btn" style="border-color:var(--magenta);color:var(--magenta);" onclick="captureVision()">ANALYZE FRAME</button>
         </div>
       </div>
@@ -726,15 +705,17 @@
     <!-- VIEW 4: SYSTEM SETTINGS -->
     <section class="view panel-view" id="view-system">
       <div class="panel-card">
-        <div class="panel-title"><span>CORE CONFIGURATION</span></div>
+        <div class="panel-title"><span>API KEY & DIAGNOSTICS</span></div>
         <div class="hud-input-group">
-          <label>GEMINI API KEY(S) [Separated by comma for backup]</label>
+          <label>GEMINI API KEY</label>
           <input type="password" class="hud-input" id="apiKeyInput" placeholder="AIzaSy... (Paste key yahan)">
         </div>
-        <div class="hud-input-group">
-          <label>MODEL OVERRIDE</label>
-          <input type="text" class="hud-input" id="modelInput" placeholder="Auto-fallback default (gemini-2.5-flash)">
-        </div>
+        <button class="hud-btn" style="border-color:var(--emerald);color:var(--emerald);" onclick="testApiKeyLive()">⚡ TEST API KEY CONNECTION</button>
+        <div id="keyTestResult" style="margin-top:8px;font-size:11px;display:none;padding:8px;border:1px solid var(--border);background:rgba(0,0,0,0.4);"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title"><span>CORE PARAMETERS</span></div>
         <div class="hud-input-group">
           <label>CUSTOM INSTRUCTIONS</label>
           <textarea class="hud-input" id="customPromptInput" rows="3" placeholder="Aapka custom persona prompt..."></textarea>
@@ -750,7 +731,7 @@
 
   </main>
 
-  <!-- INPUT DOCK (Chat field) -->
+  <!-- INPUT DOCK -->
   <div class="input-dock" id="inputDock">
     <input type="text" id="userInput" placeholder="Likho ya mic dabao..." autocomplete="off">
     <button class="action-btn" onclick="switchNav('view-vision')">
@@ -787,51 +768,39 @@
     </button>
   </nav>
 
-  <!-- JAVASCRIPT ENGINE -->
+  <!-- SCRIPT ENGINE -->
   <script>
-    // CACHE PURGE CHECK
-    const BUILD_VERSION = "bubu_hud_3.7_fixed";
-    if (localStorage.getItem('bubu_build') !== BUILD_VERSION) {
-      localStorage.setItem('bubu_build', BUILD_VERSION);
+    // CACHE BUSTING CHECK
+    const CURRENT_BUILD = "bubu_v4_stable";
+    if (localStorage.getItem('bubu_v_tag') !== CURRENT_BUILD) {
+      localStorage.setItem('bubu_v_tag', CURRENT_BUILD);
       if ('caches' in window) {
         caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
       }
     }
 
-    // STATE VARIABLES
-    const MODELS = [
-      'gemini-2.5-flash',
-      'gemini-2.0-flash',
-      'gemini-1.5-flash',
-      'gemini-1.5-flash-8b',
-      'gemini-1.5-pro'
-    ];
-
-    let currentModelIndex = 0;
     let isVoiceLoopActive = false;
     let recognition = null;
     let cameraStreamObj = null;
     let conversationHistory = [];
 
-    // DEFAULT SYSTEM PROMPT
-    const DEFAULT_SYSTEM_INSTRUCTION = `Aap BUBU AI hain — aik hyper-advanced, loyal aur sharp cyberpunk AI assistant.
-Aapka default lehja Roman Urdu hai (Urdu written in English alphabets). Agar user English me bole toh smart English me reply karein.
-Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. Jawab crisp, direct aur helpful rakhein.`;
+    const DEFAULT_SYSTEM_INSTRUCTION = `Aap BUBU AI hain — aik loyal, sharp aur hyper-intelligent sci-fi assistant.
+Aapka default lehja Roman Urdu hai (Urdu in English letters). Agar user English bole toh English me reply karein.
+Jawab direct, informative aur bina kisi fuzool delay ke dain.`;
 
-    // INITIALIZATION
     window.addEventListener('DOMContentLoaded', () => {
       initOrbCanvas();
       initWaveCanvas();
       initSpeechRecognition();
       loadStoredSettings();
-      logEvent('SYSTEM_READY', 'All neural arrays synchronized.');
+      logEvent('SYSTEM_READY', 'BUBU Engine v4.0 ready.');
       
       document.getElementById('userInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') handleSend();
       });
     });
 
-    // NAVIGATION TABS SWITCHER
+    // NAVIGATION TABS
     function switchNav(targetViewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const activeView = document.getElementById(targetViewId);
@@ -846,15 +815,10 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
         }
       });
 
-      const inputDock = document.getElementById('inputDock');
-      if (targetViewId === 'view-chat') {
-        inputDock.style.display = 'flex';
-      } else {
-        inputDock.style.display = 'none';
-      }
+      document.getElementById('inputDock').style.display = (targetViewId === 'view-chat') ? 'flex' : 'none';
     }
 
-    // 3D PARTICLES CANVAS
+    // 3D ORB CANVAS
     function initOrbCanvas() {
       const canvas = document.getElementById('orbCanvas');
       const ctx = canvas.getContext('2d');
@@ -862,7 +826,7 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       let height = canvas.height = canvas.offsetHeight;
 
       const particles = [];
-      const count = 120;
+      const count = 110;
       const radius = Math.min(width, height) * 0.35;
 
       for (let i = 0; i < count; i++) {
@@ -872,15 +836,12 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
           x: radius * Math.sin(phi) * Math.cos(theta),
           y: radius * Math.sin(phi) * Math.sin(theta),
           z: radius * Math.cos(phi),
-          baseX: 0, baseY: 0, baseZ: 0,
           color: Math.random() > 0.4 ? '#00f3ff' : '#ff0055'
         });
       }
 
-      let angleX = 0.002;
-      let angleY = 0.004;
-      let isDragging = false;
-      let lastX = 0, lastY = 0;
+      let angleX = 0.002, angleY = 0.004;
+      let isDragging = false, lastX = 0, lastY = 0;
 
       canvas.addEventListener('touchstart', (e) => {
         isDragging = true;
@@ -898,15 +859,11 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
         lastY = e.touches[0].clientY;
       });
 
-      canvas.addEventListener('touchend', () => {
-        isDragging = false;
-      });
+      canvas.addEventListener('touchend', () => { isDragging = false; });
 
       function render() {
         ctx.clearRect(0, 0, width, height);
-        const cx = width / 2;
-        const cy = height / 2;
-
+        const cx = width / 2, cy = height / 2;
         const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
         const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
 
@@ -928,23 +885,15 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
             ctx.arc(x2d, y2d, Math.max(1, 2.2 * scale), 0, Math.PI * 2);
             ctx.fillStyle = p.color;
             ctx.globalAlpha = Math.min(1, Math.max(0.2, (p.z + radius) / (2 * radius)));
-            ctx.shadowBlur = 6 * scale;
-            ctx.shadowColor = p.color;
             ctx.fill();
           }
         }
-        ctx.shadowBlur = 0;
         requestAnimationFrame(render);
       }
       render();
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = canvas.offsetWidth;
-        height = canvas.height = canvas.offsetHeight;
-      });
     }
 
-    // AUDIO WAVEFORM SIMULATOR
+    // WAVE SIMULATOR
     let waveCtx, waveWidth, waveHeight;
     function initWaveCanvas() {
       const c = document.getElementById('waveCanvas');
@@ -958,7 +907,6 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
         waveCtx.lineWidth = 1.5;
         waveCtx.strokeStyle = isVoiceLoopActive ? '#ff0055' : '#00f3ff';
         waveCtx.beginPath();
-        
         for (let x = 0; x < waveWidth; x += 3) {
           const mult = isVoiceLoopActive ? 6 : 2;
           const y = waveHeight / 2 + Math.sin((x + step) * 0.08) * mult * Math.cos(x * 0.02);
@@ -972,127 +920,141 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       drawWave();
     }
 
-    // GET ACTIVE API KEY
-    function getApiKeys() {
-      const stored = localStorage.getItem('bubu_keys') || localStorage.getItem('bubu_key') || '';
-      return stored.split(',').map(k => k.trim()).filter(k => k.length > 5);
-    }
+    // TEST API KEY LIVE BUTTON
+    async function testApiKeyLive() {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const output = document.getElementById('keyTestResult');
+      output.style.display = 'block';
+      output.style.color = '#ffb703';
+      output.textContent = 'Testing connection with Google Gemini...';
 
-    let activeKeyIndex = 0;
-    function getNextApiKey() {
-      const keys = getApiKeys();
-      if (!keys.length) return '';
-      activeKeyIndex = (activeKeyIndex + 1) % keys.length;
-      return keys[activeKeyIndex];
-    }
-
-    function getCurrentApiKey() {
-      const keys = getApiKeys();
-      if (!keys.length) return '';
-      return keys[activeKeyIndex % keys.length];
-    }
-
-    // CALL GEMINI WITH AUTOMATIC MODEL SWITCH & GROUNDING
-    async function callGeminiApi(userPrompt, imageBase64 = null) {
-      let key = getCurrentApiKey();
       if (!key) {
-        throw new Error("API Key missing hai! SYSTEM tab me apni key daalein.");
+        output.style.color = '#ff0055';
+        output.textContent = '❌ Pehle API Key box me paste karein!';
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'say OK' }] }]
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          output.style.color = '#10b981';
+          output.textContent = '✅ SUCCESS: API Key 100% active hai aur kaam kar rahi hai! Save Configuration dabayein.';
+          localStorage.setItem('bubu_key', key);
+        } else {
+          output.style.color = '#ff0055';
+          output.textContent = `❌ ERROR (${res.status}): ${data.error?.message || 'Invalid key'}`;
+        }
+      } catch (err) {
+        output.style.color = '#ff0055';
+        output.textContent = 'Network Error: ' + err.message;
+      }
+    }
+
+    // GEMINI CALL ENGINE (SMART RESILIENT)
+    async function callGeminiApi(userPrompt, imageBase64 = null) {
+      const key = localStorage.getItem('bubu_key') || document.getElementById('apiKeyInput').value.trim();
+      if (!key) {
+        throw new Error("API Key missing hai! SYSTEM tab me apni key paste karein.");
       }
 
       const customInstruction = localStorage.getItem('bubu_instruction') || DEFAULT_SYSTEM_INSTRUCTION;
-      const modelOverride = localStorage.getItem('bubu_model_override') || '';
       
-      const activeModelList = modelOverride ? [modelOverride, ...MODELS] : MODELS;
+      // Official free-tier endpoints
+      const modelCandidates = ['gemini-1.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash-8b'];
+      
+      // Auto-detect if user prompt genuinely needs internet search
+      const needsWebSearch = /(aaj|today|current|price|news|score|weather|taza|update|latest|match|kab hai|kaun hai)/i.test(userPrompt);
+
       let lastError = null;
 
-      // ATTEMPT ROTATING MODELS
-      for (let attempt = 0; attempt < activeModelList.length; attempt++) {
-        const modelName = activeModelList[currentModelIndex % activeModelList.length];
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${key}`;
+      for (let model of modelCandidates) {
+        // Try with search only if needed; if it fails or isn't needed, try without search
+        const searchModes = needsWebSearch ? [true, false] : [false];
 
-        const contents = [];
-        // Push recent context (up to last 6 messages)
-        const recent = conversationHistory.slice(-6);
-        recent.forEach(msg => {
-          contents.push({
-            role: msg.role === 'user' ? 'user' : 'model',
-            parts: [{ text: msg.text }]
-          });
-        });
+        for (let withSearch of searchModes) {
+          try {
+            updateHudStatus(`NEURAL [${model}]`, 'BUSY');
 
-        // Current message parts
-        const currentParts = [];
-        if (imageBase64) {
-          currentParts.push({
-            inlineData: {
-              mimeType: 'image/jpeg',
-              data: imageBase64
-            }
-          });
-        }
-        currentParts.push({ text: userPrompt });
-        contents.push({ role: 'user', parts: currentParts });
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
 
-        const payload = {
-          systemInstruction: { parts: [{ text: customInstruction }] },
-          contents: contents,
-          tools: [{ googleSearch: {} }] // REAL-TIME GOOGLE GROUNDING
-        };
-
-        try {
-          updateHudStatus(`QUERYING [${modelName}]`, 'BUSY');
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (res.status === 429) {
-            console.warn(`Model ${modelName} returned 429 (Rate Limit). Trying next fallback...`);
-            logEvent('QUOTA_LIMIT', `Model ${modelName} returned 429. Switching fallback.`);
-            currentModelIndex = (currentModelIndex + 1) % activeModelList.length;
-            
-            // Try switching to next key if user provided multiple keys
-            key = getNextApiKey();
-            continue;
-          }
-
-          if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.error?.message || `HTTP ${res.status}`);
-          }
-
-          const data = await res.json();
-          const candidate = data.candidates?.[0];
-          const text = candidate?.content?.parts?.map(p => p.text).join('') || "No response received.";
-
-          // Extract Grounding Sources
-          const sources = [];
-          if (candidate?.groundingMetadata?.groundingChunks) {
-            candidate.groundingMetadata.groundingChunks.forEach(chunk => {
-              if (chunk.web?.uri) {
-                sources.push({
-                  title: chunk.web.title || chunk.web.uri.split('/')[2],
-                  url: chunk.web.uri
-                });
-              }
+            const contents = [];
+            conversationHistory.slice(-6).forEach(msg => {
+              contents.push({
+                role: msg.role === 'user' ? 'user' : 'model',
+                parts: [{ text: msg.text }]
+              });
             });
+
+            const currentParts = [];
+            if (imageBase64) {
+              currentParts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+            }
+            currentParts.push({ text: userPrompt });
+            contents.push({ role: 'user', parts: currentParts });
+
+            const payload = {
+              systemInstruction: { parts: [{ text: customInstruction }] },
+              contents: contents
+            };
+
+            if (withSearch) {
+              payload.tools = [{ googleSearch: {} }];
+            }
+
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.status === 429) {
+              console.warn(`429 on ${model} (withSearch=${withSearch}). Auto-retrying fallback...`);
+              continue; // Will retry without search or next model
+            }
+
+            if (!res.ok) {
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.error?.message || `HTTP ${res.status}`);
+            }
+
+            const data = await res.json();
+            const candidate = data.candidates?.[0];
+            const text = candidate?.content?.parts?.map(p => p.text).join('') || "No response received.";
+
+            const sources = [];
+            if (candidate?.groundingMetadata?.groundingChunks) {
+              candidate.groundingMetadata.groundingChunks.forEach(chunk => {
+                if (chunk.web?.uri) {
+                  sources.push({
+                    title: chunk.web.title || chunk.web.uri.split('/')[2],
+                    url: chunk.web.uri
+                  });
+                }
+              });
+            }
+
+            updateHudStatus('ENGINE:ACTIVE • DUAL-CHANNEL', 'ONLINE');
+            return { text, sources, modelUsed: model };
+
+          } catch (err) {
+            lastError = err;
           }
-
-          updateHudStatus('STATE:IDLE • SEARCH:LIVE', 'ONLINE');
-          return { text, sources, modelUsed: modelName };
-
-        } catch (err) {
-          lastError = err;
-          currentModelIndex = (currentModelIndex + 1) % activeModelList.length;
         }
       }
 
       updateHudStatus('STATE:ERROR', 'ERROR');
-      throw lastError || new Error("All model endpoints exhausted.");
+      throw lastError || new Error("Connection failed. Pls check API key.");
     }
 
-    // SEND MESSAGE HANDLER
+    // CHAT MESSAGE HANDLER
     async function handleSend() {
       const input = document.getElementById('userInput');
       const text = input.value.trim();
@@ -1102,7 +1064,7 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       appendMessage('user', text);
       conversationHistory.push({ role: 'user', text });
 
-      const botCardId = appendMessage('bot', 'Processing quantum request...', true);
+      const botCardId = appendMessage('bot', 'Processing...', true);
 
       try {
         const response = await callGeminiApi(text);
@@ -1114,16 +1076,11 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
           speakText(response.text);
         }
       } catch (err) {
-        let errorMsg = `[Neural Error]: ${err.message}`;
-        if (err.message.includes('429')) {
-          errorMsg = `[Quota Exceeded (429)]: Google AI Studio se new free API Key daalein (SYSTEM tab me).`;
-        }
-        updateBotMessage(botCardId, errorMsg);
+        updateBotMessage(botCardId, `[Error]: ${err.message}`);
         logEvent('ERROR', err.message);
       }
     }
 
-    // UI CHAT APPENDERS
     function appendMessage(role, text, isTemp = false) {
       const container = document.getElementById('chatStream');
       const timeStr = new Date().toTimeString().split(' ')[0];
@@ -1171,13 +1128,10 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       container.scrollTop = container.scrollHeight;
     }
 
-    // SPEECH RECOGNITION & VOICE LOOP
+    // SPEECH REC & CONTINUOUS LOOP
     function initSpeechRecognition() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        console.warn("Speech recognition not supported in this browser.");
-        return;
-      }
+      if (!SpeechRec) return;
 
       recognition = new SpeechRec();
       recognition.continuous = false;
@@ -1199,11 +1153,8 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       };
 
       recognition.onerror = (e) => {
-        console.warn("SpeechRec error:", e.error);
         if (isVoiceLoopActive && e.error !== 'aborted') {
-          setTimeout(() => {
-            if (isVoiceLoopActive) recognition.start();
-          }, 1000);
+          setTimeout(() => { if (isVoiceLoopActive) recognition.start(); }, 1000);
         }
       };
 
@@ -1216,7 +1167,7 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
 
     function toggleVoiceLoop() {
       if (!recognition) {
-        alert("Microphone recognition is not supported in this browser context.");
+        alert("Speech recognition not supported in this browser.");
         return;
       }
 
@@ -1225,20 +1176,13 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
         recognition.stop();
         window.speechSynthesis.cancel();
         document.getElementById('voxState').textContent = 'TAP';
-        logEvent('VOX_LOOP', 'Hands-free voice loop deactivated.');
       } else {
         isVoiceLoopActive = true;
         document.getElementById('voxState').textContent = 'LOOP';
-        logEvent('VOX_LOOP', 'Hands-free voice loop engaged.');
-        try {
-          recognition.start();
-        } catch (e) {
-          console.error(e);
-        }
+        try { recognition.start(); } catch (e) {}
       }
     }
 
-    // TTS SPEECH SYNTHESIS
     function speakText(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -1246,7 +1190,6 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       const cleanText = text.replace(/[*_#`]/g, '');
       const utter = new SpeechSynthesisUtterance(cleanText);
       utter.rate = 1.05;
-      utter.pitch = 0.95;
 
       utter.onstart = () => {
         document.getElementById('orbStateText').textContent = 'SYNTHESIZING // TTS AUDIO';
@@ -1266,14 +1209,13 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       window.speechSynthesis.speak(utter);
     }
 
-    // OPTICAL / CAMERA SYSTEM
+    // VISION (CAMERA)
     async function toggleCamera() {
       const video = document.getElementById('cameraStream');
       if (cameraStreamObj) {
         cameraStreamObj.getTracks().forEach(t => t.stop());
         cameraStreamObj = null;
         video.srcObject = null;
-        logEvent('VISION_OFF', 'Camera stream released.');
         return;
       }
 
@@ -1283,16 +1225,15 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
           audio: false
         });
         video.srcObject = cameraStreamObj;
-        logEvent('VISION_ON', 'Camera feed attached.');
       } catch (err) {
-        alert("Camera permission error: " + err.message);
+        alert("Camera error: " + err.message);
       }
     }
 
     async function captureVision() {
       const video = document.getElementById('cameraStream');
       if (!cameraStreamObj || !video.videoWidth) {
-        alert("Pehle sensor start karein via TOGGLE SENSOR!");
+        alert("Pehle TOGGLE SENSOR dabayein!");
         return;
       }
 
@@ -1307,44 +1248,38 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       const resultText = document.getElementById('visionResult');
 
       resultCard.style.display = 'block';
-      resultText.textContent = "Analyzing visual matrix via Gemini Flash Vision...";
+      resultText.textContent = "Analyzing visual feed...";
 
       try {
-        const response = await callGeminiApi("Is picture ko analyze karein aur detail me batayein kya nazar aa raha hai.", base64);
+        const response = await callGeminiApi("Is picture ko analyze karein aur batayein kya nazar aa raha hai.", base64);
         resultText.innerHTML = response.text.replace(/\n/g, '<br>');
-        logEvent('VISION_ANALYZED', 'Frame processing complete.');
       } catch (err) {
         resultText.textContent = "Vision Error: " + err.message;
       }
     }
 
-    // SYSTEM SETTINGS & PERSISTENCE
+    // SETTINGS
     function loadStoredSettings() {
-      const storedKeys = localStorage.getItem('bubu_keys') || localStorage.getItem('bubu_key') || '';
-      const storedModel = localStorage.getItem('bubu_model_override') || '';
+      const storedKey = localStorage.getItem('bubu_key') || '';
       const storedInstruction = localStorage.getItem('bubu_instruction') || '';
 
-      if (storedKeys) document.getElementById('apiKeyInput').value = storedKeys;
-      if (storedModel) document.getElementById('modelInput').value = storedModel;
+      if (storedKey) document.getElementById('apiKeyInput').value = storedKey;
       if (storedInstruction) document.getElementById('customPromptInput').value = storedInstruction;
     }
 
     function saveSystemSettings() {
-      const keys = document.getElementById('apiKeyInput').value.trim();
-      const model = document.getElementById('modelInput').value.trim();
+      const key = document.getElementById('apiKeyInput').value.trim();
       const instruction = document.getElementById('customPromptInput').value.trim();
 
-      if (keys) localStorage.setItem('bubu_keys', keys);
-      if (model) localStorage.setItem('bubu_model_override', model);
+      if (key) localStorage.setItem('bubu_key', key);
       if (instruction) localStorage.setItem('bubu_instruction', instruction);
 
-      alert("SYSTEM CONFIG SAVED! Core parameters updated.");
-      logEvent('SYS_SAVE', 'Configuration updated by operator.');
+      alert("SYSTEM CONFIG SAVED!");
       switchNav('view-chat');
     }
 
     function hardResetApp() {
-      if (confirm("Reset everything and clear cache?")) {
+      if (confirm("Clear all cache & reset?")) {
         localStorage.clear();
         if ('caches' in window) {
           caches.keys().then(keys => keys.forEach(k => caches.delete(k)));
@@ -1353,7 +1288,6 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       }
     }
 
-    // HUD TELEMETRY HELPERS
     function updateHudStatus(subText, netText) {
       document.getElementById('subStatus').textContent = subText;
       document.getElementById('netState').textContent = netText;
@@ -1377,9 +1311,7 @@ Aap Google Search grounding use kar ke taza tareen aur accurate info dete hain. 
       const div = document.createElement('div');
       div.textContent = `[${time}] [${tag}] ${message}`;
       list.prepend(div);
-      
-      const count = list.children.length;
-      document.getElementById('logCount').textContent = `${count} EVENTS`;
+      document.getElementById('logCount').textContent = `${list.children.length} EVENTS`;
     }
 
     function clearLogs() {
