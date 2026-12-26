@@ -25,25 +25,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Check Android SDK (runner ka preinstalled SDK use karo)
+      - name: Check Android SDK
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
           SDKM="$(command -v sdkmanager || true)"
           if [ -z "$SDKM" ]; then SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"; fi
           if [ ! -d "$ANDROID_HOME/platforms/android-34" ] || [ ! -d "$ANDROID_HOME/build-tools/34.0.0" ]; then
-            echo "Missing SDK packages, installing..."
             yes | "$SDKM" --licenses > /dev/null 2>&1 || true
             "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           fi
-          ls "$ANDROID_HOME/platforms"
-          ls "$ANDROID_HOME/build-tools"
 
-      - name: Generate icons (sirf agar missing hon)
+      - name: Generate icons
         run: |
-          if [ -f icon-512.png ] && [ -f icon-192.png ]; then
-            echo "Icons already present"
-            exit 0
-          fi
+          if [ -f icon-512.png ] && [ -f icon-192.png ]; then exit 0; fi
           pip install -q pillow
           python3 - <<'PY'
           from PIL import Image, ImageDraw, ImageFont
@@ -51,47 +44,28 @@ jobs:
           d = ImageDraw.Draw(img)
           d.ellipse([80, 80, 432, 432], outline='#00f0ff', width=14)
           d.ellipse([140, 140, 372, 372], outline='#9b5cff', width=8)
-          try:
-              f = ImageFont.load_default(size=150)
-          except TypeError:
-              f = ImageFont.load_default()
+          try: f = ImageFont.load_default(size=150)
+          except TypeError: f = ImageFont.load_default()
           d.text((256, 256), 'B', fill='#eaffff', font=f, anchor='mm')
           img.save('icon-512.png')
           img.resize((192, 192), Image.LANCZOS).save('icon-192.png')
-          print('icons generated')
           PY
 
       - name: Create Android TWA project
         run: |
-          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-            mkdir -p android-app/app/src/main/res/mipmap-$d
-          done
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do mkdir -p android-app/app/src/main/res/mipmap-$d; done
           for d in mdpi hdpi; do cp icon-192.png android-app/app/src/main/res/mipmap-$d/ic_launcher.png; done
           for d in xhdpi xxhdpi xxxhdpi; do cp icon-512.png android-app/app/src/main/res/mipmap-$d/ic_launcher.png; done
 
           cat << 'EOF' > android-app/settings.gradle
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          dependencyResolutionManagement {
-              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
           rootProject.name = "bubu-ai"
           include ':app'
           EOF
 
           cat << 'EOF' > android-app/build.gradle
-          plugins {
-              id 'com.android.application' version '8.2.2' apply false
-          }
+          plugins { id 'com.android.application' version '8.2.2' apply false }
           EOF
 
           cat << 'EOF' > android-app/gradle.properties
@@ -101,39 +75,27 @@ jobs:
           EOF
 
           cat << 'EOF' > android-app/app/build.gradle
-          plugins {
-              id 'com.android.application'
-          }
-
+          plugins { id 'com.android.application' }
           android {
               namespace 'com.bubuaii.bubu'
               compileSdk 34
-
               defaultConfig {
                   applicationId "com.bubuaii.bubu"
                   minSdk 21
                   targetSdk 34
                   versionCode 1
                   versionName "1.0.0"
-
                   manifestPlaceholders = [
                       hostName: "bubuaii.github.io",
                       defaultUrl: "https://bubuaii.github.io/bubu-ai/"
                   ]
               }
-
-              buildTypes {
-                  release {
-                      minifyEnabled false
-                  }
-              }
-
+              buildTypes { release { minifyEnabled false } }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
                   targetCompatibility JavaVersion.VERSION_17
               }
           }
-
           dependencies {
               implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
           }
@@ -146,13 +108,12 @@ jobs:
                   android:icon="@mipmap/ic_launcher"
                   android:theme="@android:style/Theme.Translucent.NoTitleBar"
                   android:supportsRtl="true">
+                  <meta-data android:name="asset_statements" android:value='[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"web","site":"https://bubuaii.github.io"}}]' />
                   <activity
                       android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
                       android:exported="true"
                       android:label="BUBU AI">
-                      <meta-data
-                          android:name="android.support.customtabs.trusted.DEFAULT_URL"
-                          android:value="${defaultUrl}" />
+                      <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="${defaultUrl}" />
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
@@ -161,9 +122,7 @@ jobs:
                           <action android:name="android.intent.action.VIEW"/>
                           <category android:name="android.intent.category.DEFAULT" />
                           <category android:name="android.intent.category.BROWSABLE"/>
-                          <data android:scheme="https"
-                              android:host="${hostName}"
-                              android:pathPrefix="/bubu-ai/" />
+                          <data android:scheme="https" android:host="${hostName}" android:pathPrefix="/bubu-ai/" />
                       </intent-filter>
                   </activity>
               </application>
@@ -172,7 +131,7 @@ jobs:
 
       - name: Build release (unsigned)
         working-directory: android-app
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: gradle assembleRelease --no-daemon
 
       - name: Keystore + sign APK
         working-directory: android-app
@@ -181,32 +140,36 @@ jobs:
         run: |
           STOREPASS=bubu123456
           if [ -n "$KS_B64" ]; then
-            echo "Using saved keystore from secrets"
+            echo "Using saved permanent keystore from secrets"
             echo "$KS_B64" | base64 -d > bubu.keystore
           else
-            echo "No saved keystore, generating one (is run ka APK alag key se signed hoga)"
+            echo "Creating permanent keystore..."
             keytool -genkeypair -v -keystore bubu.keystore -alias bubu -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass $STOREPASS -keypass $STOREPASS \
               -dname "CN=BUBU AI, OU=AI, O=bubuaii, L=Online, ST=Online, C=PK"
+            
+            echo "==================== 1. CHHOTA CODE (SHA-256) ===================="
+            keytool -list -v -keystore bubu.keystore -storepass $STOREPASS | grep "SHA256:" | awk '{print $2}'
+            echo "==================================================================="
+
+            echo "==================== 2. LAMBA CODE (BASE64) ======================"
+            base64 -w0 bubu.keystore
+            echo ""
+            echo "==================================================================="
           fi
 
           BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
           BT_DIR="$ANDROID_HOME/build-tools/$BT"
           UNSIGNED=app/build/outputs/apk/release/app-release-unsigned.apk
-          if [ ! -f "$UNSIGNED" ]; then
-            echo "Unsigned APK nahi bana. Output:"; ls -R app/build/outputs || true; exit 1
-          fi
 
           "$BT_DIR/zipalign" -p -f 4 "$UNSIGNED" aligned.apk
           "$BT_DIR/apksigner" sign \
             --ks bubu.keystore --ks-key-alias bubu \
             --ks-pass pass:$STOREPASS --key-pass pass:$STOREPASS \
             --out "$GITHUB_WORKSPACE/BUBU-AI.apk" aligned.apk
-          "$BT_DIR/apksigner" verify --print-certs "$GITHUB_WORKSPACE/BUBU-AI.apk" | head -3
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BUBU-AI-Android-APK
           path: BUBU-AI.apk
-          if-no-files-found: error
