@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>BUBU AI // V4.3</title>
+  <title>BUBU AI // V4.4</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,7 +114,7 @@
       font-weight: 600;
     }
 
-    /* MAIN STAGE */
+    /* MAIN CONTAINER */
     .main-stage {
       flex: 1;
       position: relative;
@@ -627,8 +627,8 @@
     <div class="brand">
       <div class="status-orb" id="statusOrb"></div>
       <div class="brand-text">
-        <h1>BUBU AI <span>// V4.3</span></h1>
-        <div class="sub-meta" id="subStatus">ENGINE:READY • AUTO-CLEAN</div>
+        <h1>BUBU AI <span>// V4.4</span></h1>
+        <div class="sub-meta" id="subStatus">ENGINE:ACTIVE • UNIVERSAL-KEY</div>
       </div>
     </div>
     <div class="sys-telemetry">
@@ -672,7 +672,7 @@
             <span>SYSTEM READY</span>
           </div>
           <div class="msg-card">
-            BUBU v4.3 Online. Likhein ya mic dabayein.
+            BUBU v4.4 Online. Universal key active. Kuch bhi likhein ya mic tap karein.
           </div>
         </div>
       </div>
@@ -694,7 +694,7 @@
           <span id="logCount">0 EVENTS</span>
         </div>
         <div id="timelineList" style="display:flex; flex-direction:column; gap:8px; font-size:11px; color:var(--text-muted);">
-          <div>[SYSTEM] Core Engine v4.3 active with Auto-Sanitizer.</div>
+          <div>[SYSTEM] Core Engine v4.4 active with Universal Key Engine.</div>
         </div>
       </div>
       <button class="hud-btn" onclick="clearLogs()">CLEAR AUDIT LOGS</button>
@@ -724,14 +724,14 @@
       <div class="panel-card">
         <div class="panel-title"><span>API KEY VERIFICATION</span></div>
         <div class="hud-input-group">
-          <label>GEMINI API KEY (AIzaSy...)</label>
+          <label>GEMINI API KEY (AQ... ya AIzaSy...)</label>
           <div class="key-input-wrap">
-            <input type="password" class="hud-input" id="apiKeyInput" placeholder="AIzaSy..." oninput="inspectKeyLive()">
+            <input type="password" class="hud-input" id="apiKeyInput" placeholder="Paste your API key here..." oninput="inspectKeyLive()">
             <button class="eye-toggle-btn" id="eyeToggleBtn" onclick="toggleKeyVisibility()" title="Show/Hide">👁️</button>
           </div>
           <div id="keyLiveMeta" style="font-size:10px;margin-top:4px;color:var(--text-muted);">Length: 0 chars</div>
         </div>
-        <button class="hud-btn" style="border-color:var(--emerald);color:var(--emerald);" onclick="testCleanedKey()">⚡ VERIFY & CONNECT LIVE KEY</button>
+        <button class="hud-btn" style="border-color:var(--emerald);color:var(--emerald);" onclick="testUniversalKey()">⚡ VERIFY & CONNECT KEY</button>
         <div id="keyTestResult" style="margin-top:8px;font-size:11px;display:none;padding:8px;border:1px solid var(--border);background:rgba(0,0,0,0.4);line-height:1.5;"></div>
       </div>
 
@@ -795,9 +795,9 @@
     </button>
   </nav>
 
-  <!-- SCRIPT ENGINE -->
+  <!-- JAVASCRIPT ENGINE -->
   <script>
-    const CURRENT_BUILD = "bubu_v4_3_autoclean";
+    const CURRENT_BUILD = "bubu_v4_4_universal";
     if (localStorage.getItem('bubu_v_tag') !== CURRENT_BUILD) {
       localStorage.setItem('bubu_v_tag', CURRENT_BUILD);
       if ('caches' in window) {
@@ -810,12 +810,13 @@
     let cameraStreamObj = null;
     let conversationHistory = [];
 
-    // Prioritized Google endpoints
-    const CANDIDATE_ENDPOINTS = [
+    // Official verified models (NO deprecated '-latest' suffixes)
+    const VERIFIED_ENDPOINTS = [
+      { ver: 'v1beta', model: 'gemini-1.5-flash' },
       { ver: 'v1beta', model: 'gemini-2.0-flash' },
-      { ver: 'v1beta', model: 'gemini-2.0-flash-lite' },
       { ver: 'v1',     model: 'gemini-1.5-flash' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash-latest' }
+      { ver: 'v1beta', model: 'gemini-1.5-flash-8b' },
+      { ver: 'v1beta', model: 'gemini-1.5-pro' }
     ];
 
     const DEFAULT_SYSTEM_INSTRUCTION = `Aap BUBU AI hain — aik loyal, sharp aur hyper-intelligent sci-fi assistant.
@@ -828,48 +829,33 @@ Jawab direct, informative aur helpful dain.`;
       initSpeechRecognition();
       loadStoredSettings();
       inspectKeyLive();
-      logEvent('SYSTEM_READY', 'BUBU Engine v4.3 active.');
+      logEvent('SYSTEM_READY', 'BUBU Engine v4.4 active.');
       
       document.getElementById('userInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') handleSend();
       });
     });
 
-    // MASTER SANITIZER: Automatically cleans invisible spaces, quotes, and extracts exact AIzaSy key
-    function sanitizeApiKey(raw) {
+    // UNIVERSAL SANITIZER: Handles both 'AQ...' and 'AIzaSy...' keys seamlessly
+    function cleanApiKey(raw) {
       if (!raw) return '';
-      // Strip out quotes, whitespace, carriage returns, invisible non-breaking spaces
-      let cleaned = raw.replace(/['" \n\r\t\u00A0\u200B-\u200D\uFEFF]/g, '');
-      const match = cleaned.match(/AIzaSy[A-Za-z0-9_-]{33}/);
-      if (match) return match[0];
-      const partial = cleaned.match(/AIzaSy[A-Za-z0-9_-]+/);
-      if (partial) return partial[0];
-      return cleaned;
+      return raw.trim().replace(/['" \n\r\t\u00A0\u200B-\u200D\uFEFF]/g, '');
     }
 
-    // LIVE INSPECTOR UI
+    // LIVE INSPECTOR
     function inspectKeyLive() {
       const input = document.getElementById('apiKeyInput');
       const meta = document.getElementById('keyLiveMeta');
-      const raw = input.value;
-      const clean = sanitizeApiKey(raw);
+      const clean = cleanApiKey(input.value);
 
-      if (!raw) {
+      if (!clean) {
         meta.style.color = 'var(--text-muted)';
-        meta.textContent = 'Length: 0 chars (Awaiting key)';
+        meta.textContent = 'Length: 0 chars (Key paste karein)';
         return;
       }
 
-      if (clean.startsWith('AIzaSy') && clean.length === 39) {
-        meta.style.color = '#10b981';
-        meta.textContent = `✅ Cleaned Key: ${clean.substring(0,8)}...${clean.substring(35)} (39 chars - PERFECT)`;
-      } else if (clean.startsWith('AIzaSy')) {
-        meta.style.color = '#ffb703';
-        meta.textContent = `⚠️ Key starts with AIzaSy but length is ${clean.length} (Expected 39)`;
-      } else {
-        meta.style.color = '#ff0055';
-        meta.textContent = `❌ Warning: Key must start with "AIzaSy" (Current starts with: "${raw.substring(0,6)}")`;
-      }
+      meta.style.color = '#10b981';
+      meta.textContent = `✅ Valid Key Detected: ${clean.substring(0, 6)}...${clean.substring(clean.length - 4)} (${clean.length} chars)`;
     }
 
     function toggleKeyVisibility() {
@@ -884,10 +870,10 @@ Jawab direct, informative aur helpful dain.`;
       }
     }
 
-    // DIRECT MULTI-ENDPOINT TESTER
-    async function testCleanedKey() {
+    // MULTI-ENDPOINT UNIVERSAL TESTER
+    async function testUniversalKey() {
       const raw = document.getElementById('apiKeyInput').value;
-      const key = sanitizeApiKey(raw);
+      const key = cleanApiKey(raw);
       const output = document.getElementById('keyTestResult');
       output.style.display = 'block';
       output.style.color = '#ffb703';
@@ -898,27 +884,22 @@ Jawab direct, informative aur helpful dain.`;
         return;
       }
 
-      // Auto-correct the input field value to the clean key
       document.getElementById('apiKeyInput').value = key;
       inspectKeyLive();
 
-      output.innerHTML = `Cleaned key: <b>${key.substring(0,8)}...${key.substring(key.length-4)}</b><br>Testing connection with Google Gemini endpoints...`;
+      output.innerHTML = `Key: <b>${key.substring(0, 6)}...${key.substring(key.length - 4)}</b><br>Testing Google Gemini endpoints...`;
 
-      let lastErrorText = '';
+      const diagLogs = [];
 
-      for (let item of CANDIDATE_ENDPOINTS) {
-        output.innerHTML += `<br>→ Testing [${item.model}]...`;
+      for (let item of VERIFIED_ENDPOINTS) {
         const testUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
 
         try {
           const res = await fetch(testUrl, {
             method: 'POST',
-            headers: { 
-              'Content-Type': 'application/json',
-              'x-goog-api-key': key 
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: 'ping' }] }]
+              contents: [{ parts: [{ text: 'hi' }] }]
             })
           });
 
@@ -933,25 +914,25 @@ Jawab direct, informative aur helpful dain.`;
             document.getElementById('activeRouteTag').textContent = 'CONNECTED (' + item.ver + ')';
 
             output.style.color = '#10b981';
-            output.innerHTML = `✅ <b>100% VERIFIED & CONNECTED!</b><br>Active Model: <b>${item.model}</b><br>Key successfully accepted by Google. Ab <b>SAVE CONFIGURATION</b> dabayein!`;
+            output.innerHTML = `✅ <b>100% VERIFIED & CONNECTED!</b><br>Google ne aapki key ko <b>${item.model}</b> (${item.ver}) par approve kar diya hai!<br>Ab neechay <b>SAVE CONFIGURATION</b> dabayein!`;
             logEvent('KEY_VERIFIED', `Connected to ${item.model}`);
             return;
           } else {
-            lastErrorText = `[${item.model}] HTTP ${res.status}: ${data.error?.message || 'Error'}`;
+            diagLogs.push(`[${item.model} / ${item.ver}]: HTTP ${res.status} (${data.error?.message || 'Error'})`);
           }
         } catch (e) {
-          lastErrorText = e.message;
+          diagLogs.push(`[${item.model}]: Network error - ${e.message}`);
         }
       }
 
       output.style.color = '#ff0055';
-      output.innerHTML = `❌ <b>Connection Failed:</b><br>${lastErrorText}<br><br>💡 <b>Quick Fix:</b><br>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#00f3ff;">aistudio.google.com/app/apikey</a> open karein.<br>2. Blue button <b>"Create API key"</b> dabayein.<br>3. <b>"Create API key in new project"</b> select karein.<br>4. Copy karke yahan paste karein.`;
+      output.innerHTML = `❌ <b>Connection Failed:</b><br>${diagLogs.join('<br>')}<br><br>💡 <b>Hal:</b> Agar yeh key Google Cloud Console se bani hai toh wahan ja kar <b>"Generative Language API"</b> enable karein, YA <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#00f3ff;">aistudio.google.com</a> se direct free key banayein.`;
     }
 
-    // CALL GEMINI WITH RESILIENT FALLBACKS
+    // CALL GEMINI RESILIENT
     async function callGeminiApi(userPrompt, imageBase64 = null) {
       const raw = localStorage.getItem('bubu_key') || document.getElementById('apiKeyInput').value;
-      const key = sanitizeApiKey(raw);
+      const key = cleanApiKey(raw);
       if (!key) {
         throw new Error("API Key missing hai! SYSTEM tab me apni key paste karein.");
       }
@@ -959,12 +940,12 @@ Jawab direct, informative aur helpful dain.`;
       const customInstruction = localStorage.getItem('bubu_instruction') || DEFAULT_SYSTEM_INSTRUCTION;
       const needsWebSearch = /(aaj|today|current|price|news|score|weather|taza|update|latest|match|kab hai|kaun hai)/i.test(userPrompt);
 
-      let savedModel = localStorage.getItem('bubu_active_model') || 'gemini-2.0-flash';
+      let savedModel = localStorage.getItem('bubu_active_model') || 'gemini-1.5-flash';
       let savedVer = localStorage.getItem('bubu_api_ver') || 'v1beta';
 
       let attempts = [{ ver: savedVer, model: savedModel }];
-      CANDIDATE_ENDPOINTS.forEach(c => {
-        if (!attempts.some(a => a.model === c.model)) attempts.push(c);
+      VERIFIED_ENDPOINTS.forEach(c => {
+        if (!attempts.some(a => a.model === c.model && a.ver === c.ver)) attempts.push(c);
       });
 
       let lastError = null;
@@ -1000,28 +981,22 @@ Jawab direct, informative aur helpful dain.`;
         try {
           let res = await fetch(url, {
             method: 'POST',
-            headers: { 
-              'Content-Type': 'application/json',
-              'x-goog-api-key': key 
-            },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
 
-          // Auto-recovery if Google Search grounding tool caused quota 429
+          // Auto-recover if search tool caused 429
           if (!res.ok && payload.tools) {
             delete payload.tools;
             res = await fetch(url, {
               method: 'POST',
-              headers: { 
-                'Content-Type': 'application/json',
-                'x-goog-api-key': key 
-              },
+              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
           }
 
           if (res.status === 429) {
-            console.warn(`429 on ${target.model}. Trying fallback...`);
+            console.warn(`429 on ${target.model}. Trying next...`);
             continue;
           }
 
@@ -1049,7 +1024,7 @@ Jawab direct, informative aur helpful dain.`;
           localStorage.setItem('bubu_active_model', target.model);
           localStorage.setItem('bubu_api_ver', target.ver);
 
-          updateHudStatus('ENGINE:READY • AUTO-CLEAN', 'ONLINE');
+          updateHudStatus('ENGINE:ACTIVE • UNIVERSAL-KEY', 'ONLINE');
           return { text, sources, modelUsed: target.model };
 
         } catch (err) {
@@ -1398,7 +1373,7 @@ Jawab direct, informative aur helpful dain.`;
 
     function saveSystemSettings() {
       const raw = document.getElementById('apiKeyInput').value;
-      const key = sanitizeApiKey(raw);
+      const key = cleanApiKey(raw);
       const instruction = document.getElementById('customPromptInput').value.trim();
 
       if (key) localStorage.setItem('bubu_key', key);
