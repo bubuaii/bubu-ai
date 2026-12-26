@@ -208,7 +208,7 @@ mark{background:rgba(0,240,255,.25);color:#fff;border-radius:2px}
     <button class="tab active" data-tab="chat"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.8 8.3l3 8M16.6 7.8l-3.7 8.6M8 7h8"/></svg>NEURAL LINK</button>
     <button class="tab" data-tab="timeline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>TIMELINE</button>
     <div class="micwrap"><button class="mic" id="micBtn" aria-label="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>MIC</div>
-    <button class="tab" data-tab="vision"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VISION</button>
+    <button class="tab" data-tab="vision"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="3" r="3"/></svg>VISION</button>
     <button class="tab" data-tab="system"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>SYSTEM</button>
   </nav>
 </div>
@@ -248,7 +248,7 @@ mark{background:rgba(0,240,255,.25);color:#fff;border-radius:2px}
   <div class="sheet-b">
     <div class="sec">GEMINI CORE</div>
     <label class="fld"><span>Gemini API Key</span><div class="row"><input class="inp" id="fGem" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button class="btn" type="button" data-eye="fGem">SHOW</button></div></label>
-    <label class="fld"><span>Model</span><input class="inp" id="fModel" list="models" autocomplete="off" spellcheck="false"><datalist id="models"><option value="gemini-2.5-flash"><option value="gemini-2.5-flash-lite"><option value="gemini-2.5-pro"><option value="gemini-2.0-flash"></datalist></label>
+    <label class="fld"><span>Model</span><div class="row"><input class="inp" id="fModel" list="models" autocomplete="off" spellcheck="false" placeholder="gemini-2.0-flash"><button class="btn v" type="button" id="btnDetect">AUTO DETECT</button></div><datalist id="models"><option value="gemini-2.0-flash"><option value="gemini-1.5-flash"><option value="gemini-2.0-flash-lite"><option value="gemini-1.5-pro"></datalist></label>
     <div class="tg"><div>Roman Urdu mode<small>Default replies in Roman Urdu (matches you if you write English)</small></div><label class="sw"><input type="checkbox" id="fUrdu"><i></i></label></div>
 
     <div class="sec">VOICE OUTPUT</div>
@@ -268,7 +268,6 @@ mark{background:rgba(0,240,255,.25);color:#fff;border-radius:2px}
       <button class="btn" id="tWake">WAKE TEST</button><button class="btn" id="tVoice">VOICE TEST</button>
       <button class="btn v" id="tGem">GEMINI PING</button><button class="btn d" id="tWipe">WIPE KEYS</button>
     </div>
-    <p class="note">Keys and preferences are stored only in this browser's localStorage and are sent only to Google / ElevenLabs. Restrict your Gemini key (HTTP referrer / app) in Google AI Studio for safety.</p>
   </div>
 </section>
 
@@ -287,8 +286,9 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
           set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage blocked/full','err')}}};
 
 /* ================= SETTINGS ================= */
-const DEF={gemKey:'',model:'gemini-2.5-flash',urdu:true,tts:true,elKey:'',elVoice:'',elModel:'eleven_multilingual_v2',sttLang:'en-IN',micViz:!/Android/i.test(navigator.userAgent)};
+const DEF={gemKey:'',model:'gemini-2.0-flash',urdu:true,tts:true,elKey:'',elVoice:'',elModel:'eleven_multilingual_v2',sttLang:'en-IN',micViz:!/Android/i.test(navigator.userAgent)};
 let S=Object.assign({},DEF,LS.get('bubu.settings',{}));
+if(!S.model||S.model==='gemini-2.5-flash')S.model='gemini-2.0-flash';
 let history=LS.get('bubu.history',[]);
 const saveHist=()=>{if(history.length>400)history=history.slice(-400);LS.set('bubu.history',history)};
 
@@ -345,7 +345,6 @@ const TG={
  thinking: {radius:.58,spin:3.0,wave:.09, gain:.10,pulse:0,bias:0,  biasAmt:1,  osc:1,glow:.95,bright:1,  breathe:.03},
  speaking: {radius:.70,spin:.70,wave:.04, gain:.55,pulse:.5,bias:.8,biasAmt:.55,osc:0,glow:1,  bright:1,  breathe:.01}};
 const P=Object.assign({},TG.idle);
-// palette sprites cyan -> violet -> magenta
 const NPAL=14,SPR=[],STR=[];
 (function(){const A=[0,240,255],B=[155,92,255],C=[255,61,242];
  for(let i=0;i<NPAL;i++){const m=i/(NPAL-1);let a,b,k;if(m<.5){a=A;b=B;k=m*2}else{a=B;b=C;k=(m-.5)*2}
@@ -354,7 +353,7 @@ const NPAL=14,SPR=[],STR=[];
   const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);
   gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,`rgba(${r},${g},${bl},.95)`);gr.addColorStop(.4,`rgba(${r},${g},${bl},.28)`);gr.addColorStop(1,`rgba(${r},${g},${bl},0)`);
   x.fillStyle=gr;x.fillRect(0,0,64,64);SPR.push(c)}})();
-// geometry
+
 const mulInto=(o,a,b)=>{for(let r=0;r<3;r++)for(let c=0;c<3;c++)o[r*3+c]=a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c]};
 const rotX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]};
 const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]};
@@ -370,6 +369,7 @@ const G=new Float32Array(9),G2=new Float32Array(9);
 let _x=0,_y=0,_z=0,_s=1,FOC=1;
 function p3(M,x,y,z){_x=M[0]*x+M[1]*y+M[2]*z;_y=M[3]*x+M[4]*y+M[5]*z;_z=M[6]*x+M[7]*y+M[8]*z;_s=FOC/(FOC+_z)}
 const palIdx=m=>Math.round(clamp(m,0,1)*(NPAL-1));
+
 function drawCore(t,dt){
  const g=core.g,T=TG[state],k=1-Math.exp(-dt*3.2);
  for(const key in T)P[key]+=(T[key]-P[key])*k;
@@ -384,21 +384,17 @@ function drawCore(t,dt){
  const A=P.wave+level*P.gain*.6+core.kick*.12;
  const rad=R*P.radius*breathe;
  g.globalCompositeOperation='lighter';
- // center glow
  const gl=rad*(.95+level*.6);g.globalAlpha=clamp(.32*P.glow*(.6+level),0,.8);
  g.drawImage(SPR[palIdx(.18+P.bias*P.biasAmt*.6)],cx-gl,cy-gl,gl*2,gl*2);
- // pulse rings
  const pu=P.pulse*(.6+level*.8)+core.kick;
  if(pu>.02){g.lineWidth=dpr*1.2;g.strokeStyle=STR[palIdx(state==='speaking'?.8:0)];
   for(let q=0;q<2;q++){const ph=(t*.75+q*.5)%1;g.globalAlpha=clamp((1-ph)*.36*pu,0,.7);g.beginPath();g.arc(cx,cy,R*(.72+ph*.62),0,TAU);g.stroke()}}
  if(core.kick>.02){g.globalAlpha=core.kick*.55;g.strokeStyle=STR[2];g.lineWidth=dpr*1.5;g.beginPath();g.arc(cx,cy,R*(.45+(1-core.kick)*1.1),0,TAU);g.stroke()}
- // shell
  const SN=quality>.9?SHELLMAX:44,shR=R*(.18+.3*P.radius)*breathe;
  for(let i=0;i<SN;i++){const p=SHELL[i];const w=1+A*1.3*Math.sin(4*p.lon+t*2.2)*Math.cos(p.lat*2+t*.7);
   p3(G2,p.x*shR*w,p.y*shR*w,p.z*shR*w);const sx=cx+_x*_s,sy=cy+_y*_s;
   const a=clamp(.35+.65*(.5-.5*_z/R),.15,1)*P.bright;const sz=(2.6+level*2.2)*dpr*_s*(1+.5*Math.sin(t*3+i));
   g.globalAlpha=a*.85;g.drawImage(SPR[palIdx(.15+(i%5)*.07+P.bias*P.biasAmt*.5)],sx-sz,sy-sz,sz*2,sz*2)}
- // rings
  const SEG=quality>.9?SEGMAX:36;g.lineWidth=dpr;
  for(let i=0;i<RN;i++){const rg=RINGS[i];mulInto(rg.M,G,rg.T);const M=rg.M;
   rg.ang+=rg.sp*P.spin*RM*dt;
@@ -413,12 +409,11 @@ function drawCore(t,dt){
    p3(M,r*Math.cos(th),r*Math.sin(th),0);
    const a=clamp(.3+.7*(.5-.5*_z/R),.12,1)*P.bright;const sz=(rg.big[j]?6.2:3.4)*dpr*_s*(1+level*.55);
    g.globalAlpha=a;g.drawImage(spr,cx+_x*_s-sz,cy+_y*_s-sz,sz*2,sz*2)}}
- // dust
  if(quality>.9){const dr=R*.95;for(let i=0;i<DUSTN;i++){const p=DUST[i];p3(G,p.x*dr,p.y*dr,p.z*dr);const sz=(1.6+p.s*1.4)*dpr*_s;
   g.globalAlpha=.18+.2*Math.sin(t*1.5+i);g.drawImage(SPR[i%2?1:9],cx+_x*_s-sz,cy+_y*_s-sz,sz*2,sz*2)}}
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
 }
-// drag / tap
+
 (function(){let lx=0,ly=0,sx=0,sy=0,id=null;const cv=core.cv;
  cv.addEventListener('pointerdown',e=>{id=e.pointerId;cv.setPointerCapture(id);core.drag=true;lx=sx=e.clientX;ly=sy=e.clientY;cv.style.cursor='grabbing'});
  cv.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;core.yaw+=dx*.01;core.inert=dx*.6;core.pitch=clamp(core.pitch+dy*.01,-1.2,1.4)});
@@ -430,7 +425,6 @@ const wv={cv:$('#wave'),w:0,h:0,bars:new Float32Array(48)};wv.g=wv.cv.getContext
 function drawWave(t,dt){
  const g=wv.g,W=wv.w,H=wv.h;g.clearRect(0,0,W,H);if(!W)return;
  const mid=H/2,live=AU.live&&AU.an,N=wv.bars.length;
- // violet frequency bars (mirrored)
  for(let i=0;i<N;i++){let v;
   if(live){const bi=Math.floor(Math.pow(i/N,1.4)*AU.fd.length*.75);v=AU.fd[bi]/255}
   else v=level*(.5+.5*Math.sin(i*.35+t*3))*(.6+.4*Math.sin(i*.11-t*1.7));
@@ -465,7 +459,6 @@ function frame(ts){
  updateLevel(dt,t);drawCore(t,dt);drawWave(t,dt);
  for(let i=0;i<5;i++)tmBars[i].style.transform='scaleY('+clamp(.15+level*1.5*(.55+.45*Math.sin(t*6+i*1.3)),.12,1).toFixed(2)+')';
  hudAcc+=dt;if(hudAcc>.2){hudAcc=0;$('#wr').textContent=pad(Math.round(level*99))+'%';$('#wl').textContent='VOX // '+(AU.live?'LIVE':'SIM');$('#stageR').innerHTML='HARMONIC '+(P.wave+level*P.gain).toFixed(2)+'<br>Q:'+(quality>.9?'HI':'LO')}
- // adaptive quality (one-way) for slow devices
  acc+=dt;accN++;if(accN>=90){const avg=acc/accN;acc=accN=0;if(avg>.028&&quality>.9){quality=.6;dprScale=.75;resizeAll()}}
 }
 function startLoop(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
@@ -503,7 +496,7 @@ chat.addEventListener('click',e=>{const b=e.target.closest('[data-act=speak]');i
 function showThinking(){const el=document.createElement('article');el.className='msg bubu';el.id='thinkEl';el.innerHTML='<div class="meta"><span class="who">BUBU</span><span class="tag">PROCESSING</span></div><div class="dots"><i></i><i></i><i></i></div>';chat.appendChild(el);stick=true;toBottom()}
 const hideThinking=()=>{const e=$('#thinkEl');if(e)e.remove()};
 
-/* ================= GEMINI ================= */
+/* ================= GEMINI CALL ================= */
 function sysPrompt(){
  const lang=S.urdu?`Default to natural Roman Urdu (Urdu written in Latin letters, e.g. "Bilkul boss, abhi kar deta hoon."). If the user clearly writes in English, reply in English. If they mix, mix naturally.`
   :`Match the user's language exactly: English -> English, Roman Urdu -> natural Roman Urdu, mixed -> mix naturally.`;
@@ -514,34 +507,72 @@ Keep answers short (1-4 sentences) unless the user asks for detail. Be direct, p
 Your replies may be read aloud: use plain conversational text, no markdown headings, no tables, no emojis.
 If an image is attached, analyze it in relation to the user's question.
 Current local time: ${new Date().toString()}.`}
+
 function buildContents(img){
  let h=history.filter(m=>!m.ephemeral&&!m.error&&(m.role==='user'||m.role==='bubu')).slice(-16);
  while(h.length&&h[0].role!=='user')h.shift();
  const c=h.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:(m.img&&m.role==='user'?'[image attached] ':'')+m.text}]}));
  if(img&&c.length)c[c.length-1].parts.push({inlineData:{mimeType:img.mime,data:img.data}});
  return c}
+
 async function gemini(contents,sys){
- const model=(S.model||'gemini-2.5-flash').trim();
- const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
- const body={systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{temperature:.8,maxOutputTokens:2048}};
- if(/2\.5-flash/.test(model))body.generationConfig.thinkingConfig={thinkingBudget:0};
- let attempt=0;
- for(;;){
-  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000),t0=performance.now();
+ const key=(S.gemKey||'').trim();
+ if(!key)throw new Error('Gemini API key missing.');
+
+ const candidateModels=[(S.model||'gemini-2.0-flash').trim(), 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'].filter((v,i,a)=>a.indexOf(v)===i);
+ const versions=['v1beta','v1'];
+ 
+ let lastErr=null;
+ for(const ver of versions){
+   for(const m of candidateModels){
+     const cleanM=m.replace(/^models\//,'');
+     const url=`https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(cleanM)}:generateContent?key=${encodeURIComponent(key)}`;
+     const body={systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{temperature:.8,maxOutputTokens:2048}};
+     
+     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000),t0=performance.now();
+     try{
+       const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
+       clearTimeout(to);
+       if(!r.ok){
+         let msg='';try{msg=(await r.json()).error?.message||''}catch(e){}
+         lastErr=new Error(`[${cleanM}] ${r.status}: ${msg}`);
+         if(r.status===404)continue;
+         throw lastErr;
+       }
+       const j=await r.json();
+       lastLat=Math.round(performance.now()-t0);
+       if(S.model!==cleanM){S.model=cleanM;LS.set('bubu.settings',S);$('#fModel').value=cleanM;}
+       const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+       if(!txt)throw new Error('Empty response from model.');
+       return txt;
+     }catch(e){
+       clearTimeout(to);
+       lastErr=e;
+       if(e.name==='AbortError')throw new Error('Gemini connection timeout.');
+     }
+   }
+ }
+ throw lastErr||new Error('All Gemini endpoints failed.');
+}
+
+/* Auto detect working models */
+async function autoDetectModel(){
+  const key=(S.gemKey||'').trim();
+  if(!key){toast('Pehle Gemini Key daalo','err');return;}
+  toast('Detecting supported models…');
   try{
-   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.gemKey},body:JSON.stringify(body),signal:ac.signal});
-   clearTimeout(to);
-   if(!r.ok){let msg='';try{msg=(await r.json()).error?.message||''}catch(e){}
-    if((r.status===503||r.status===500)&&attempt++<1){await new Promise(z=>setTimeout(z,1200));continue}
-    const hint={400:'Request/API key invalid.',401:'API key rejected.',403:'Key not allowed / region blocked.',404:'Model name not found.',429:'Quota/rate limit — thori der baad try karo.'}[r.status]||'';
-    throw new Error(`Gemini ${r.status}: ${hint} ${msg}`.trim().slice(0,260))}
-   const j=await r.json();lastLat=Math.round(performance.now()-t0);
-   if(j.promptFeedback?.blockReason)throw new Error('Blocked by safety filter ('+j.promptFeedback.blockReason+').');
-   const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-   if(!txt)throw new Error('Empty response ('+(j.candidates?.[0]?.finishReason||'unknown')+').');
-   return txt;
-  }catch(e){clearTimeout(to);if(e.name==='AbortError')throw new Error('Gemini timeout — network check karo.');if(e instanceof TypeError)throw new Error('Network error — internet/CORS check karo.');throw e}
- }}
+    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+    if(!r.ok)throw new Error('Key rejected / '+r.status);
+    const j=await r.json();
+    const valid=(j.models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name.replace('models/',''));
+    if(!valid.length)throw new Error('No generateContent models found.');
+    const best=valid.find(m=>m.includes('2.0-flash'))||valid.find(m=>m.includes('1.5-flash'))||valid[0];
+    S.model=best;LS.set('bubu.settings',S);$('#fModel').value=best;
+    toast(`Active: ${best} ✓`);
+  }catch(e){
+    toast('Detection failed: '+e.message,'err');
+  }
+}
 
 /* ================= SEND FLOW ================= */
 let attachment=null;
@@ -607,13 +638,13 @@ async function speak(raw){
 /* ================= SPEECH RECOGNITION ================= */
 let rec=null,recFinal='',recInterim='',listening=false,starting=false;
 function micError(e){const n=e&&e.name;
- const m={NotAllowedError:'Mic permission blocked. Browser/site settings mein Microphone ko Allow karo.',PermissionDeniedError:'Mic permission blocked. Site settings mein Allow karo.',
+ const m={NotAllowedError:'Mic permission blocked. Settings mein Allow karo.',PermissionDeniedError:'Mic permission blocked.',
   NotFoundError:'Koi microphone nahi mila.',NotReadableError:'Mic kisi aur app ne use kiya hua hai.',SecurityError:'Mic ke liye HTTPS zaroori hai.'}[n]||('Mic error: '+(n||e));toast(m,'err')}
 function cleanupMic(){AU.detachMic();listening=false;if(state==='listening'&&!busy)setState('idle')}
 async function startListen(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast('Speech recognition is browser mein supported nahi (Chrome/Edge/Android use karo). Type karke bhi bol sakte ho.','err');return}
- if(!window.isSecureContext){toast('Mic ke liye HTTPS (ya localhost) chahiye.','err');return}
+ if(!SR){toast('Speech recognition is browser mein supported nahi. Type karke try karo.','err');return}
+ if(!window.isSecureContext){toast('Mic ke liye HTTPS chahiye.','err');return}
  if(starting)return;starting=true;stopSpeaking();AU.ensure();
  try{
   if(S.micViz&&navigator.mediaDevices?.getUserMedia){
@@ -624,10 +655,8 @@ async function startListen(){
    if(fin)recFinal+=fin;recInterim=itm;$('#txt').value=(recFinal+itm).trim()};
   rec.onerror=e=>{const er=e.error;
    if(er==='no-speech')toast('Kuch suna nahi — dobara try karo.');
-   else if(er==='not-allowed'||er==='service-not-allowed')toast('Mic/speech permission blocked. Site settings mein Microphone Allow karo.','err');
-   else if(er==='audio-capture')toast('Mic capture fail. SYSTEM mein "Live mic waveform" OFF karke try karo.','err');
-   else if(er==='network')toast('Speech service ko network chahiye (Google). Internet check karo.','err');
-   else if(er==='language-not-supported')toast('Yeh language supported nahi — SYSTEM mein badlo.','err');
+   else if(er==='not-allowed'||er==='service-not-allowed')toast('Mic permission blocked. Settings mein Allow karo.','err');
+   else if(er==='audio-capture')toast('Mic capture fail. SYSTEM mein "Live mic waveform" OFF karo.','err');
    else if(er!=='aborted')toast('Speech error: '+er,'err')};
   rec.onend=()=>{const txt=(recFinal||recInterim).trim();cleanupMic();rec=null;if(txt)send(txt,'VOICE');else{$('#txt').value='';if(!busy)setState('idle')}};
   rec.start();listening=true;setState('listening');
@@ -635,11 +664,7 @@ async function startListen(){
  finally{starting=false}
 }
 function stopListen(){if(rec){try{rec.stop()}catch(e){}}else cleanupMic()}
-$('#micBtn').addEventListener('click',()=>{
- AU.ensure();
- if(listening){stopListen();return}
- if(busy){toast('Bubu soch raha hai…');return}
- closeSheets(true);setTab('chat');startListen()});
+$('#micBtn').addEventListener('click',()=>{AU.ensure();if(listening){stopListen();return}if(busy){toast('Bubu soch raha hai…');return}closeSheets(true);setTab('chat');startListen()});
 
 /* ================= VISION ================= */
 function processImage(file){
@@ -648,7 +673,7 @@ function processImage(file){
   const mk=(max,q)=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
   const full=mk(1024,.82),thumb=mk(120,.6);URL.revokeObjectURL(url);
   attachment={mime:'image/jpeg',data:full.split(',')[1],thumb,preview:full};renderAttach();toast('Image attached ✓')};
- im.onerror=()=>{URL.revokeObjectURL(url);toast('Image load fail (format supported nahi?)','err')};im.src=url}
+ im.onerror=()=>{URL.revokeObjectURL(url);toast('Image load fail','err')};im.src=url}
 function renderAttach(){const a=attachment;$('#attChip').hidden=!a;if(a)$('#attImg').src=a.thumb;
  $('#vImg').hidden=!a;$('#vEmpty').hidden=!!a;if(a)$('#vImg').src=a.preview}
 $('#vCam').onclick=()=>$('#fCam').click();$('#vGal').onclick=()=>$('#fGal').click();
@@ -669,7 +694,7 @@ function renderTimeline(){
  $('#tlList').innerHTML=html}
 $('#tlSearch').addEventListener('input',renderTimeline);
 $('#tlList').addEventListener('click',e=>{const b=e.target.closest('.tl-i');if(!b)return;const el=chat.querySelector(`[data-id="${b.dataset.id}"]`);closeSheets();
- if(el){stick=false;setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300)},350)}else toast('Record purani history mein hai (chat view se bahar)')});
+ if(el){stick=false;setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300)},350)}else toast('Record purani history mein hai')});
 $('#tlExport').onclick=()=>{
  const data={app:'BUBU AI',exportedAt:new Date().toISOString(),count:history.length,messages:history.map(({img,...r})=>({...r,time:new Date(r.ts).toISOString(),hasImage:!!img}))};
  const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),d=new Date();
@@ -688,14 +713,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 /* ================= SETTINGS BINDING ================= */
 const FIELDS=[['gemKey','#fGem','value'],['model','#fModel','value'],['urdu','#fUrdu','checked'],['tts','#fTts','checked'],['elKey','#fElKey','value'],['elVoice','#fElVoice','value'],['elModel','#fElModel','value'],['sttLang','#fStt','value'],['micViz','#fViz','checked']];
 function fillSettings(){FIELDS.forEach(([k,s,p])=>{$(s)[p]=S[k]})}
-FIELDS.forEach(([k,s,p])=>{const el=$(s);const h=()=>{S[k]=p==='value'?el.value.trim():el.checked;if(k==='model'&&!S.model)S.model='gemini-2.5-flash';LS.set('bubu.settings',S);updateHud()};el.addEventListener('input',h);el.addEventListener('change',h)});
+FIELDS.forEach(([k,s,p])=>{const el=$(s);const h=()=>{S[k]=p==='value'?el.value.trim():el.checked;LS.set('bubu.settings',S);updateHud()};el.addEventListener('input',h);el.addEventListener('change',h)});
 $$('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.eye);const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'HIDE':'SHOW'}));
 $$('[data-test]').forEach(b=>b.addEventListener('click',()=>{closeSheets();forceState(b.dataset.test,4500)}));
 $('#tWake').onclick=async()=>{AU.ensure();closeSheets();core.kick=1;forceState('listening',900);setTimeout(()=>speak('Haan boss, Bubu online hai. Hukam karo.'),700)};
 $('#tVoice').onclick=()=>{AU.ensure();closeSheets();setState('speaking');speak('Voice test. Bubu ki awaaz bilkul theek chal rahi hai.').then(()=>{if(state==='speaking')setState('idle')})};
 $('#tGem').onclick=async()=>{if(!S.gemKey){toast('Pehle Gemini key daalo','err');return}toast('Pinging Gemini…');
- try{const t=await gemini([{role:'user',parts:[{text:'Reply with exactly: OK'}]}],'You are a ping responder.');toast(`Gemini OK ✓ (${lastLat}ms) → ${t.slice(0,40)}`);updateHud()}catch(e){toast(e.message,'err')}};
+ try{const t=await gemini([{role:'user',parts:[{text:'Reply with: OK'}]}],'Ping test.');toast(`Gemini OK ✓ (${lastLat}ms)`);updateHud()}catch(e){toast(e.message,'err')}};
 $('#tWipe').onclick=()=>{if(!confirm('Saved API keys delete karein?'))return;S.gemKey='';S.elKey='';S.elVoice='';LS.set('bubu.settings',S);fillSettings();updateHud();toast('Keys wiped')};
+$('#btnDetect').onclick=autoDetectModel;
 
 /* ================= KEYBOARD / VIEWPORT ================= */
 const txt=$('#txt');txt.addEventListener('focus',()=>document.body.classList.add('typing'));txt.addEventListener('blur',()=>document.body.classList.remove('typing'));
