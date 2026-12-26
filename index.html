@@ -69,8 +69,38 @@ body{
 }
 .view.active{display:flex;opacity:1;}
 #view-neural{padding:8px 12px;display:flex;flex-direction:column;gap:8px;}
+
+/* LIVE NEWS TICKER */
+.news-ticker{
+  display:flex;align-items:center;gap:8px;height:26px;flex-shrink:0;
+  background:rgba(0,22,14,0.8);border:1px solid rgba(0,255,136,0.3);
+  border-radius:8px;padding:0 8px;overflow:hidden;
+  box-shadow:0 0 12px rgba(0,255,136,0.08);
+}
+.ticker-label{
+  font-family:var(--font-mono);font-size:9px;color:#00ff88;letter-spacing:1px;
+  flex-shrink:0;display:flex;align-items:center;gap:4px;
+}
+.ticker-label::before{
+  content:'';width:6px;height:6px;background:#00ff88;border-radius:50%;
+  box-shadow:0 0 6px #00ff88;animation:pulse 1.2s infinite;
+}
+.ticker-viewport{flex:1;overflow:hidden;height:100%;display:flex;align-items:center;}
+.ticker-track{
+  display:flex;white-space:nowrap;font-family:var(--font-mono);
+  font-size:10px;color:#aaffcc;animation:tickerMove 50s linear infinite;
+}
+.ticker-track span{padding-right:50px;}
+@keyframes tickerMove{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ticker-btn{
+  background:none;border:1px solid rgba(0,255,136,0.4);color:#00ff88;
+  border-radius:5px;font-size:13px;padding:0px 8px;cursor:pointer;flex-shrink:0;
+  font-family:var(--font-mono);line-height:20px;
+}
+.ticker-btn:active{background:rgba(0,255,136,0.2);}
+
 .core-stage{
-  position:relative;height:32vh;min-height:190px;max-height:260px;
+  position:relative;height:30vh;min-height:180px;max-height:250px;
   background:radial-gradient(circle at center,rgba(0,240,255,0.06) 0%,transparent 70%);
   border:1px solid rgba(0,240,255,0.15);border-radius:12px;overflow:hidden;
 }
@@ -126,15 +156,13 @@ body{
   border-right:3px solid var(--magenta);box-shadow:0 0 15px rgba(255,0,85,0.08);color:#fff;
 }
 .msg-bubble img{max-width:100%;border-radius:6px;margin-top:6px;border:1px solid rgba(0,240,255,0.3);}
-
-/* LIVE WEB SOURCES HUD CHIPS */
 .sources-panel{
   margin-top:8px;padding-top:6px;border-top:1px dashed rgba(0,240,255,0.2);
   display:flex;flex-wrap:wrap;gap:6px;align-items:center;
 }
 .sources-title{
   font-family:var(--font-mono);font-size:9px;color:var(--green);
-  letter-spacing:1px;width:100%;margin-bottom:2px;display:flex;align-items:center;gap:4px;
+  letter-spacing:1px;width:100%;margin-bottom:2px;
 }
 .source-chip{
   background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);
@@ -144,7 +172,6 @@ body{
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .source-chip:hover{background:rgba(0,255,136,0.25);border-color:#00ff88;}
-
 .cursor{display:inline-block;width:6px;height:12px;background:var(--cyan);margin-left:2px;animation:blink 0.8s infinite;}
 .hud-input-bar{
   display:flex;align-items:center;gap:8px;padding:8px 10px;
@@ -190,7 +217,7 @@ body{
   position:relative;top:-12px;width:58px;height:58px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#00f0ff,#004466 70%);
   border:2px solid var(--cyan);box-shadow:0 0 20px var(--cyan-glow);
-  display:grid;place-items:center;cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  display:grid;place-items:center;cursor:pointer;transition:all 0.3s;
 }
 .mic-orb-btn svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;}
 .mic-orb-btn.listening{
@@ -210,7 +237,7 @@ body{
 }
 .panel-title{
   font-family:var(--font-hud);font-size:12px;color:var(--cyan);
-  letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px;
+  letter-spacing:1px;margin-bottom:10px;
 }
 .panel-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
 .panel-field label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);}
@@ -259,23 +286,35 @@ body{
       <div class="brand-dot"></div>
       <div>
         <div class="brand-title">BUBU AI <span style="font-size:10px;color:var(--cyan)">// QUANTUM</span></div>
-        <div class="brand-sub" id="hdr-state">STATE:IDLE &bull; SEARCH:LIVE</div>
+        <div class="brand-sub" id="hdr-state">STATE:IDLE &bull; AUTO-SYNC ON</div>
       </div>
     </div>
     <div class="telemetry">
-      <span>WEB:<b id="hdr-search" style="color:var(--green)">ONLINE</b></span>
+      <span>SYNC:<b id="hdr-sync">--</b></span>
+      <span>WEB:<b style="color:var(--green)">LIVE</b></span>
       <span>VOX:<b id="hdr-vox-mode">TAP</b></span>
     </div>
   </header>
 
   <main class="views-container">
     <section id="view-neural" class="view active">
+      <div class="news-ticker">
+        <span class="ticker-label">LIVE INTEL</span>
+        <div class="ticker-viewport">
+          <div class="ticker-track">
+            <span id="ticker-text">SYNCING LIVE INTEL FROM GOOGLE...</span>
+            <span id="ticker-text2">SYNCING LIVE INTEL FROM GOOGLE...</span>
+          </div>
+        </div>
+        <button class="ticker-btn" id="ticker-sync-btn" title="Sync Now">&#10227;</button>
+      </div>
+
       <div class="core-stage">
         <canvas id="core-canvas"></canvas>
         <div class="reticle"></div>
         <div class="core-hud-overlay">
-          <div class="hud-corner top-left">ORB // V2.8<br>LIVE WEB GROUNDING</div>
-          <div class="hud-corner top-right" id="core-fps">SEARCH: ACTIVE<br>VOX: AUTO-LOOP</div>
+          <div class="hud-corner top-left">ORB // V3.0<br>AUTO-SYNC ENGINE</div>
+          <div class="hud-corner top-right">INTEL: AUTO-REFRESH<br>VOX: AUTO-LOOP</div>
           <div class="hud-corner bottom">
             <div class="pulse"></div>
             <span id="core-status-text">IDLE // TAP MIC FOR HANDS-FREE</span>
@@ -286,7 +325,7 @@ body{
       <div class="chat-stream" id="chat-stream">
         <div class="msg bubu">
           <div class="msg-meta"><span class="msg-badge">BUBU</span><span>BOOT</span></div>
-          <div class="msg-bubble">Salaam boss! Bubu live internet search aur continuous hands-free voice ke sath taiyar hai. Mic dabao aur baat shuru karo!</div>
+          <div class="msg-bubble">Salaam boss! Bubu ab 24/7 auto-sync mode par hai — background mein khud Google se fresh intel laati rahungi. Mic dabao aur bas bolte raho!</div>
         </div>
       </div>
 
@@ -302,7 +341,7 @@ body{
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </button>
         <input type="file" id="camera-file" accept="image/*" capture="environment" style="display:none;" />
-        <button class="icon-btn send-btn" id="send-btn" title="Transmitting">
+        <button class="icon-btn send-btn" id="send-btn" title="Transmit">
           <svg width="18" height="18" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </div>
@@ -335,6 +374,22 @@ body{
 
     <section id="view-system" class="view panel-view">
       <div class="panel-card">
+        <div class="panel-title">LIVE INTEL SYNC ENGINE</div>
+        <div id="intel-status" style="font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-bottom:10px;">NO INTEL SYNCED YET</div>
+        <div class="panel-field">
+          <label>AUTO SYNC INTERVAL (BACKGROUND)</label>
+          <select id="cfg-sync-interval">
+            <option value="15">EVERY 15 MINUTES</option>
+            <option value="30" selected>EVERY 30 MINUTES</option>
+            <option value="60">EVERY 1 HOUR</option>
+            <option value="180">EVERY 3 HOURS</option>
+            <option value="0">DISABLED (MANUAL ONLY)</option>
+          </select>
+        </div>
+        <button class="btn-primary" id="sync-now-btn" style="border-color:var(--green);color:var(--green);">SYNC LIVE INTEL NOW</button>
+      </div>
+
+      <div class="panel-card">
         <div class="panel-title">NEURAL API CONFIGURATION</div>
         <div class="panel-field">
           <label>GEMINI API KEY</label>
@@ -343,16 +398,16 @@ body{
         <div class="panel-field">
           <label>PRIMARY GEMINI MODEL</label>
           <select id="cfg-gemini-model">
-            <option value="gemini-flash-lite-latest" selected>gemini-flash-lite-latest (Super Fast + Web Search)</option>
+            <option value="gemini-flash-lite-latest" selected>gemini-flash-lite-latest (Fastest + Web Search)</option>
             <option value="gemini-flash-latest">gemini-flash-latest (Standard)</option>
             <option value="gemini-pro-latest">gemini-pro-latest (Deep Research)</option>
           </select>
         </div>
         <div class="panel-field">
-          <label>GOOGLE LIVE WEB SEARCH</label>
+          <label>GOOGLE LIVE WEB SEARCH (PER QUESTION)</label>
           <select id="cfg-search-enabled">
             <option value="true" selected>ENABLED (Real-time Internet & Sources)</option>
-            <option value="false">DISABLED (Offline Knowledge Only)</option>
+            <option value="false">DISABLED (Cached Intel Only)</option>
           </select>
         </div>
         <div class="panel-field">
@@ -369,7 +424,7 @@ body{
       <div class="panel-card">
         <div class="panel-title">BUBU SYSTEM PROMPT</div>
         <div class="panel-field">
-          <textarea id="cfg-sys-prompt" rows="4">You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. When asked for live info, facts, news or prices, fetch fresh internet data and provide exact info cleanly.</textarea>
+          <textarea id="cfg-sys-prompt" rows="4">You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search and auto-syncing intel. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. Always prefer freshest available data and mention source website names when citing facts.</textarea>
         </div>
         <button class="btn-primary" id="cfg-prompt-save-btn">UPDATE PERSONALITY</button>
       </div>
@@ -400,16 +455,12 @@ body{
 </div>
 
 <script>
-/* BUBU AI ENGINE */
+/* ================= BUBU AI ENGINE V3 — AUTO-SYNC ================= */
 const BUBU_STATE = { IDLE:'IDLE', LISTENING:'LISTENING', THINKING:'THINKING', SPEAKING:'SPEAKING' };
 let currentState = BUBU_STATE.IDLE;
-let isHandsFreeLoop = false; // Continuous Siri/ChatGPT style voice loop
+let isHandsFreeLoop = false;
 
-const DEFAULT_MODELS = [
-  'gemini-flash-lite-latest',
-  'gemini-flash-latest',
-  'gemini-pro-latest'
-];
+const DEFAULT_MODELS = ['gemini-flash-lite-latest','gemini-flash-latest','gemini-pro-latest'];
 
 let appConfig = {
   geminiKey: localStorage.getItem('bubu_gemini_key') || '',
@@ -417,12 +468,16 @@ let appConfig = {
   searchEnabled: localStorage.getItem('bubu_search_enabled') !== 'false',
   elevenKey: localStorage.getItem('bubu_eleven_key') || '',
   elevenVoice: localStorage.getItem('bubu_eleven_voice') || '21m00Tcm4TlvDq8ikWAM',
-  systemPrompt: localStorage.getItem('bubu_prompt') || 'You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. Keep answers crisp, direct and energetic.'
+  syncInterval: localStorage.getItem('bubu_sync_interval') || '30',
+  systemPrompt: localStorage.getItem('bubu_prompt') || 'You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search and auto-syncing intel. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. Always prefer freshest available data and mention source website names when citing facts.'
 };
 
 let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
+let intelBriefing = JSON.parse(localStorage.getItem('bubu_intel_brief') || 'null');
 let isProcessing = false;
+let isSyncing = false;
 let pendingImageBase64 = null;
+let syncTimer = null;
 
 function showToast(msg){
   const t = document.getElementById('toast');
@@ -431,24 +486,36 @@ function showToast(msg){
   setTimeout(()=>t.classList.remove('show'), 2800);
 }
 
+function formatAgo(ts){
+  const s = Math.floor((Date.now()-ts)/1000);
+  if(s < 60) return 'JUST';
+  const m = Math.floor(s/60);
+  if(m < 60) return m + 'm';
+  const h = Math.floor(m/60);
+  if(h < 24) return h + 'h';
+  return Math.floor(h/24) + 'd';
+}
+
 function updateHUDState(state){
   currentState = state;
   const sub = document.getElementById('hdr-state');
   const coreSub = document.getElementById('core-status-text');
   const micBtn = document.getElementById('dock-mic');
 
-  sub.textContent = `STATE:${state} • SEARCH:LIVE`;
-  
   if(state === BUBU_STATE.LISTENING){
+    sub.textContent = 'STATE:LISTENING • AUTO-SYNC ON';
     coreSub.textContent = 'LISTENING // SPEAK NOW';
     micBtn.classList.add('listening');
   } else if(state === BUBU_STATE.THINKING){
+    sub.textContent = 'STATE:THINKING • AUTO-SYNC ON';
     coreSub.textContent = 'SEARCHING & COMPUTING // LIVE INTEL';
     micBtn.classList.remove('listening');
   } else if(state === BUBU_STATE.SPEAKING){
+    sub.textContent = 'STATE:SPEAKING • AUTO-SYNC ON';
     coreSub.textContent = 'SPEAKING // TRANSMITTING AUDIO';
     micBtn.classList.remove('listening');
   } else {
+    sub.textContent = 'STATE:IDLE • AUTO-SYNC ON';
     coreSub.textContent = isHandsFreeLoop ? 'VOICE LOOP ACTIVE // READY' : 'IDLE // TAP MIC FOR HANDS-FREE';
     micBtn.classList.remove('listening');
   }
@@ -464,7 +531,106 @@ function updateHUDState(state){
   }
 }
 
-/* 3D PARTICLE CORE */
+/* ============ AUTO INTEL SYNC ENGINE ============ */
+function updateTicker(){
+  const spans = [document.getElementById('ticker-text'), document.getElementById('ticker-text2')];
+  let content = 'TAP RELOAD ICON TO SYNC LIVE INTEL — AUTO-SYNC ACTIVE';
+  if(intelBriefing && intelBriefing.headlines && intelBriefing.headlines.length){
+    content = intelBriefing.headlines.join('   •   ');
+  }
+  spans.forEach(s => { if(s) s.textContent = content; });
+}
+
+function updateSyncHUD(status){
+  const el = document.getElementById('hdr-sync');
+  const intelStatus = document.getElementById('intel-status');
+  if(status){
+    el.textContent = status;
+    el.style.color = 'var(--amber)';
+    return;
+  }
+  if(!intelBriefing){
+    el.textContent = '--';
+    el.style.color = 'var(--cyan)';
+    return;
+  }
+  const ago = formatAgo(intelBriefing.ts);
+  el.textContent = ago;
+  el.style.color = '#00ff88';
+  if(intelStatus){
+    intelStatus.textContent = 'LAST SYNC: ' + new Date(intelBriefing.ts).toLocaleTimeString() + ' (' + ago + ' ago) — ' + (intelBriefing.headlines ? intelBriefing.headlines.length : 0) + ' headlines cached';
+  }
+}
+
+async function syncIntel(manual=false){
+  if(!appConfig.geminiKey){
+    if(manual) showToast('Pehle SYSTEM tab mein Gemini key save karein.');
+    return;
+  }
+  if(isSyncing || isProcessing){
+    if(manual) showToast('System busy — thori dair baad try karein.');
+    return;
+  }
+  isSyncing = true;
+  updateSyncHUD('SYNCING');
+
+  try {
+    const nowStr = new Date().toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    const syncPrompt = 'Tum BUBU AI ka intel-sync module ho. Current date/time: ' + nowStr + '. Google search kar ke pichle 24 ghante ki top 10 sab se important updates (Pakistan + World news, sports, tech, weather, market) nikalo. Sirf 10 lines do, har line format: "• short headline (SourceName)". Koi extra text nahi, sirf bullets. Roman Urdu mein likho.';
+
+    const payload = {
+      systemInstruction: { parts: [{ text: syncPrompt }] },
+      contents: [{ role: 'user', parts: [{ text: 'Fetch latest intel now.' }] }],
+      tools: [{ googleSearch: {} }]
+    };
+
+    const controller = new AbortController();
+    const tId = setTimeout(() => controller.abort(), 25000);
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=' + appConfig.geminiKey.trim(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    });
+    clearTimeout(tId);
+
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if(text){
+      const headlines = text.split('\n')
+        .map(s => s.replace(/^[-*•\d.\s]+/, '').trim())
+        .filter(Boolean).slice(0, 12);
+      intelBriefing = { text: text.slice(0, 1800), headlines: headlines, ts: Date.now() };
+      localStorage.setItem('bubu_intel_brief', JSON.stringify(intelBriefing));
+      updateTicker();
+      updateSyncHUD();
+      if(manual) showToast('Live intel synced ✔');
+    } else {
+      throw new Error(data?.error?.message || 'sync failed');
+    }
+  } catch(e){
+    console.warn('Intel sync failed:', e);
+    updateSyncHUD('FAIL');
+    if(manual) showToast('Sync fail: ' + e.message);
+  }
+  isSyncing = false;
+}
+
+function maybeAutoSync(){
+  const mins = parseInt(appConfig.syncInterval);
+  if(!mins || mins <= 0) return;
+  const stale = !intelBriefing || (Date.now() - intelBriefing.ts) > mins * 60000;
+  if(stale) syncIntel(false);
+}
+
+function scheduleSync(){
+  if(syncTimer) clearInterval(syncTimer);
+  const mins = parseInt(appConfig.syncInterval);
+  if(mins > 0) syncTimer = setInterval(maybeAutoSync, mins * 60000);
+}
+
+/* ============ 3D PARTICLE CORE ============ */
 const canvas = document.getElementById('core-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -512,11 +678,11 @@ function renderCore(){
   ctx.clearRect(0, 0, w, h);
   const cx = w/2, cy = h/2;
 
-  let speed = 0.008;
-  let jitter = 0;
+  let speed = 0.008, jitter = 0;
   if(currentState === BUBU_STATE.LISTENING){ speed = 0.024; jitter = 2; }
   else if(currentState === BUBU_STATE.THINKING){ speed = 0.045; jitter = 5; }
   else if(currentState === BUBU_STATE.SPEAKING){ speed = 0.028; jitter = 3; }
+  if(isSyncing){ jitter = Math.max(jitter, 3); }
 
   if(!isDragging){ rotY += speed; rotX += speed * 0.4; }
 
@@ -551,7 +717,7 @@ function renderCore(){
   ctx.globalAlpha = 1;
 }
 
-/* AUDIO WAVEFORM */
+/* ============ AUDIO WAVEFORM ============ */
 const audioCanvas = document.getElementById('audio-canvas');
 const actx = audioCanvas.getContext('2d');
 let wavePhase = 0;
@@ -564,7 +730,7 @@ function renderAudioWave(){
 
   const active = (currentState === BUBU_STATE.SPEAKING || currentState === BUBU_STATE.LISTENING);
   const amp = active ? h * 0.42 : 2;
-  document.getElementById('audio-pwr').textContent = active ? `${Math.floor(Math.random()*40+55)}%` : '05%';
+  document.getElementById('audio-pwr').textContent = active ? (Math.floor(Math.random()*40+55) + '%') : '05%';
 
   actx.beginPath();
   actx.lineWidth = 1.5;
@@ -578,20 +744,17 @@ function renderAudioWave(){
   wavePhase += active ? 0.25 : 0.05;
 }
 
-/* CHAT UI */
+/* ============ CHAT UI ============ */
 function appendMessage(sender, text, isHtml=false, imgBase64=null){
   const stream = document.getElementById('chat-stream');
   const msg = document.createElement('div');
-  msg.className = `msg ${sender}`;
+  msg.className = 'msg ' + sender;
 
   const time = new Date().toTimeString().slice(0,8);
   const badge = sender === 'bubu' ? 'BUBU' : 'YOU';
   const type = imgBase64 ? 'OPTIC' : 'LIVE';
 
-  msg.innerHTML = `
-    <div class="msg-meta"><span class="msg-badge">${badge}</span><span>${time}</span><span>${type}</span></div>
-    <div class="msg-bubble">${isHtml ? text : escapeHTML(text)}</div>
-  `;
+  msg.innerHTML = '<div class="msg-meta"><span class="msg-badge">' + badge + '</span><span>' + time + '</span><span>' + type + '</span></div><div class="msg-bubble">' + (isHtml ? text : escapeHTML(text)) + '</div>';
 
   if(imgBase64){
     const img = document.createElement('img');
@@ -610,37 +773,36 @@ function appendMessage(sender, text, isHtml=false, imgBase64=null){
 }
 
 function escapeHTML(str){
-  return str.replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t]));
+  return String(str).replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t]));
 }
 
-/* GEMINI API WITH GOOGLE SEARCH GROUNDING & AUTO-FALLBACK */
+/* ============ GEMINI API (SEARCH GROUNDING + INTEL INJECTION) ============ */
 async function callGemini(userText, imgBase64=null){
   if(!appConfig.geminiKey){
-    throw new Error('Gemini API key missing. SYSTEM tab par jakar save karein.');
+    throw new Error('Gemini API key missing. SYSTEM tab par save karein.');
   }
 
   const modelsToTry = [appConfig.geminiModel];
-  DEFAULT_MODELS.forEach(m => {
-    if(!modelsToTry.includes(m)) modelsToTry.push(m);
-  });
+  DEFAULT_MODELS.forEach(m => { if(!modelsToTry.includes(m)) modelsToTry.push(m); });
 
   const parts = [];
   if(imgBase64){
-    parts.push({
-      inlineData: {
-        mimeType: 'image/jpeg',
-        data: imgBase64.split(',')[1]
-      }
-    });
+    parts.push({ inlineData: { mimeType: 'image/jpeg', data: imgBase64.split(',')[1] } });
   }
   parts.push({ text: userText });
 
+  // Inject current date/time + fresh intel briefing into every prompt
+  const nowStr = new Date().toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  let sysText = appConfig.systemPrompt + '\n\n[CURRENT DATE & TIME]: ' + nowStr;
+  if(intelBriefing && intelBriefing.text){
+    sysText += '\n\n[LIVE INTEL BRIEFING — auto-synced ' + formatAgo(intelBriefing.ts) + ' ago from Google]:\n' + intelBriefing.text + '\nTreat above as fresh verified intel. If user needs newer or more specific live info, use the google search tool and mention source website names.';
+  }
+
   const payload = {
-    systemInstruction: { parts: [{ text: appConfig.systemPrompt }] },
-    contents: [{ role: 'user', parts }]
+    systemInstruction: { parts: [{ text: sysText }] },
+    contents: [{ role: 'user', parts: parts }]
   };
 
-  // Attach Google Search Tool if enabled
   if(appConfig.searchEnabled){
     payload.tools = [{ googleSearch: {} }];
   }
@@ -649,7 +811,7 @@ async function callGemini(userText, imgBase64=null){
 
   for(let i=0; i<modelsToTry.length; i++){
     const activeModel = modelsToTry[i];
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${appConfig.geminiKey.trim()}`;
+    const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + activeModel + ':generateContent?key=' + appConfig.geminiKey.trim();
 
     try {
       const controller = new AbortController();
@@ -667,8 +829,7 @@ async function callGemini(userText, imgBase64=null){
 
       if(res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text){
         const replyText = data.candidates[0].content.parts[0].text;
-        
-        // Extract Google Grounding Web Sources if available
+
         let sources = [];
         const metadata = data.candidates[0].groundingMetadata;
         if(metadata && metadata.groundingChunks){
@@ -682,40 +843,33 @@ async function callGemini(userText, imgBase64=null){
           });
         }
 
-        // Deduplicate sources by URI
         const uniqueSources = [];
         const seen = new Set();
         sources.forEach(s => {
-          if(!seen.has(s.uri)){
-            seen.add(s.uri);
-            uniqueSources.push(s);
-          }
+          if(!seen.has(s.uri)){ seen.add(s.uri); uniqueSources.push(s); }
         });
 
         if(activeModel !== appConfig.geminiModel){
           appConfig.geminiModel = activeModel;
           localStorage.setItem('bubu_gemini_model', activeModel);
-          document.getElementById('cfg-gemini-model').value = activeModel;
         }
 
         return { text: replyText, sources: uniqueSources };
       }
 
-      // Check if Search tool threw error or model busy (503/429)
       const errCode = data?.error?.code || res.status;
-      const errMsg = data?.error?.message || `HTTP ${res.status}`;
+      const errMsg = data?.error?.message || ('HTTP ' + res.status);
 
       if(errCode === 503 || errCode === 429){
-        console.warn(`[${activeModel}] busy (${errCode}), auto-switching...`);
-        lastError = new Error(`Server high demand (${errCode}).`);
+        lastError = new Error('Server high demand (' + errCode + ').');
         continue;
       } else {
-        throw new Error(`[${activeModel}] ${errMsg}`);
+        throw new Error('[' + activeModel + '] ' + errMsg);
       }
 
     } catch(err) {
       if(err.name === 'AbortError'){
-        lastError = new Error(`[${activeModel}] Timeout — switching backup...`);
+        lastError = new Error('[' + activeModel + '] Timeout — backup try kar rahe hain...');
         continue;
       }
       lastError = err;
@@ -726,24 +880,17 @@ async function callGemini(userText, imgBase64=null){
   throw lastError || new Error('All models busy. Please try again.');
 }
 
-/* SPEECH SYNTHESIS (VOX) WITH CONVERSATIONAL LOOP */
+/* ============ SPEECH SYNTHESIS (VOX) ============ */
 async function speakResponse(text, onSpeechEnded){
   updateHUDState(BUBU_STATE.SPEAKING);
 
-  // Clean markdown & URLs for voice speech
-  const clean = text.replace(/https?:\/\/\S+/g, '')
-                    .replace(/[*_#`~>\[\]\(\)]/g, '')
-                    .trim();
+  const clean = text.replace(/https?:\/\/\S+/g, '').replace(/[*_#`~>\[\]\(\)]/g, '').trim();
 
-  // If ElevenLabs configured
   if(appConfig.elevenKey && appConfig.elevenVoice){
     try {
-      const resp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${appConfig.elevenVoice.trim()}`, {
+      const resp = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + appConfig.elevenVoice.trim(), {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'xi-api-key': appConfig.elevenKey.trim()
-        },
+        headers: { 'Content-Type': 'application/json', 'xi-api-key': appConfig.elevenKey.trim() },
         body: JSON.stringify({
           text: clean.slice(0, 320),
           model_id: 'eleven_multilingual_v2',
@@ -753,17 +900,12 @@ async function speakResponse(text, onSpeechEnded){
       if(resp.ok){
         const blob = await resp.blob();
         const audio = new Audio(URL.createObjectURL(blob));
-        audio.onended = () => {
-          updateHUDState(BUBU_STATE.IDLE);
-          if(onSpeechEnded) onSpeechEnded();
-        };
+        audio.onended = () => { updateHUDState(BUBU_STATE.IDLE); if(onSpeechEnded) onSpeechEnded(); };
         audio.onerror = () => fallbackSpeak(clean, onSpeechEnded);
         await audio.play();
         return;
       }
-    } catch(e) {
-      console.warn('ElevenLabs error, using device speech synthesis', e);
-    }
+    } catch(e) { console.warn('ElevenLabs error, using device voice', e); }
   }
 
   fallbackSpeak(clean, onSpeechEnded);
@@ -780,23 +922,16 @@ function fallbackSpeak(text, onSpeechEnded){
   ut.rate = 1.05;
   ut.pitch = 1.0;
 
-  // Prefer Urdu / Hindi / English voice if available
   const voices = window.speechSynthesis.getVoices();
   const targetVoice = voices.find(v => v.lang.includes('ur') || v.lang.includes('hi')) || voices.find(v => v.lang.includes('en'));
   if(targetVoice) ut.voice = targetVoice;
 
-  ut.onend = () => {
-    updateHUDState(BUBU_STATE.IDLE);
-    if(onSpeechEnded) onSpeechEnded();
-  };
-  ut.onerror = () => {
-    updateHUDState(BUBU_STATE.IDLE);
-    if(onSpeechEnded) onSpeechEnded();
-  };
+  ut.onend = () => { updateHUDState(BUBU_STATE.IDLE); if(onSpeechEnded) onSpeechEnded(); };
+  ut.onerror = () => { updateHUDState(BUBU_STATE.IDLE); if(onSpeechEnded) onSpeechEnded(); };
   window.speechSynthesis.speak(ut);
 }
 
-/* TYPEWRITER STREAM EFFECT */
+/* ============ TYPEWRITER + SOURCES ============ */
 function streamTypewriter(element, fullText, sources, onComplete){
   element.textContent = '';
   let i = 0;
@@ -809,24 +944,22 @@ function streamTypewriter(element, fullText, sources, onComplete){
       element.textContent = fullText.slice(0, i+1);
       element.appendChild(cursor);
       i++;
-      const stream = document.getElementById('chat-stream');
-      stream.scrollTop = stream.scrollHeight;
+      document.getElementById('chat-stream').scrollTop = document.getElementById('chat-stream').scrollHeight;
     } else {
       clearInterval(timer);
       cursor.remove();
 
-      // Render Live Sources HUD chips if available
       if(sources && sources.length > 0){
         const srcBox = document.createElement('div');
         srcBox.className = 'sources-panel';
-        srcBox.innerHTML = '<div class="sources-title">🌐 LIVE SEARCH SOURCES & INTEL:</div>';
+        srcBox.innerHTML = '<div class="sources-title">🌐 LIVE SEARCH SOURCES:</div>';
         sources.forEach(src => {
           const a = document.createElement('a');
           a.className = 'source-chip';
           a.href = src.uri;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.innerHTML = `<span>🔗</span> <span>${escapeHTML(src.title.slice(0,28))}</span>`;
+          a.textContent = '🔗 ' + src.title.slice(0,28);
           srcBox.appendChild(a);
         });
         element.appendChild(srcBox);
@@ -837,7 +970,7 @@ function streamTypewriter(element, fullText, sources, onComplete){
   }, 10);
 }
 
-/* MESSAGE TRANSMISSION */
+/* ============ MESSAGE TRANSMISSION ============ */
 async function handleSend(manualPrompt=null){
   const input = document.getElementById('user-input');
   const text = manualPrompt !== null ? manualPrompt.trim() : input.value.trim();
@@ -853,36 +986,31 @@ async function handleSend(manualPrompt=null){
   appendMessage('user', text || '(Transmitted optical data)', false, imgData);
   updateHUDState(BUBU_STATE.THINKING);
 
-  const replyNode = appendMessage('bubu', 'Connecting to neural grid & Google search...');
+  const replyNode = appendMessage('bubu', 'Connecting to neural grid & live intel...');
   const bubble = replyNode.querySelector('.msg-bubble');
 
   try {
     const result = await callGemini(text || 'Describe this image frame.', imgData);
     streamTypewriter(bubble, result.text, result.sources, () => {
-      // Speak out loud & if in Hands-Free Loop, automatically listen again!
       speakResponse(result.text, () => {
         if(isHandsFreeLoop){
           setTimeout(() => {
-            if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE){
-              startVoiceCapture();
-            }
+            if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE) startVoiceCapture();
           }, 350);
         }
       });
     });
   } catch(err) {
     bubble.style.color = '#ff0055';
-    bubble.textContent = `[${appConfig.geminiModel}] ${err.message}`;
+    bubble.textContent = '[' + appConfig.geminiModel + '] ' + err.message;
     updateHUDState(BUBU_STATE.IDLE);
-    if(isHandsFreeLoop){
-      setTimeout(() => startVoiceCapture(), 1500);
-    }
+    if(isHandsFreeLoop) setTimeout(() => startVoiceCapture(), 1500);
   } finally {
     isProcessing = false;
   }
 }
 
-/* SPEECH RECOGNITION (HANDS-FREE WALKIE-TALKIE LOOP) */
+/* ============ HANDS-FREE VOICE LOOP ============ */
 let recognition = null;
 
 function initSTT(){
@@ -896,70 +1024,52 @@ function initSTT(){
   recognition.interimResults = false;
   recognition.lang = 'ur-PK, en-US';
 
-  recognition.onstart = () => {
-    updateHUDState(BUBU_STATE.LISTENING);
-  };
+  recognition.onstart = () => updateHUDState(BUBU_STATE.LISTENING);
 
   recognition.onresult = (e) => {
     const transcript = e.results[0][0].transcript;
-    if(transcript && transcript.trim().length > 0){
-      handleSend(transcript);
-    }
+    if(transcript && transcript.trim().length > 0) handleSend(transcript);
   };
 
   recognition.onerror = (e) => {
-    console.warn('STT Error:', e.error);
     if(currentState === BUBU_STATE.LISTENING) updateHUDState(BUBU_STATE.IDLE);
     if(isHandsFreeLoop && e.error !== 'not-allowed'){
       setTimeout(() => {
-        if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE && !isProcessing){
-          startVoiceCapture();
-        }
+        if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE && !isProcessing) startVoiceCapture();
       }, 1000);
     }
   };
 
   recognition.onend = () => {
-    if(currentState === BUBU_STATE.LISTENING){
-      updateHUDState(BUBU_STATE.IDLE);
-    }
+    if(currentState === BUBU_STATE.LISTENING) updateHUDState(BUBU_STATE.IDLE);
   };
 }
 
 function startVoiceCapture(){
   if(!recognition) initSTT();
   if(!recognition) return;
-  try {
-    recognition.start();
-  } catch(e){}
+  try { recognition.start(); } catch(e){}
 }
 
 function stopVoiceCapture(){
-  if(recognition){
-    try { recognition.stop(); } catch(e){}
-  }
-  if('speechSynthesis' in window){
-    window.speechSynthesis.cancel();
-  }
+  if(recognition){ try { recognition.stop(); } catch(e){} }
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
   updateHUDState(BUBU_STATE.IDLE);
 }
 
-// Mic Orb Button: Tap to Toggle Hands-Free Loop
 document.getElementById('dock-mic').addEventListener('click', () => {
   if(isHandsFreeLoop || currentState === BUBU_STATE.LISTENING){
-    // Turn OFF hands-free loop
     isHandsFreeLoop = false;
     stopVoiceCapture();
     showToast('Voice loop stopped.');
   } else {
-    // Turn ON hands-free continuous loop
     isHandsFreeLoop = true;
     showToast('Hands-Free Live Voice Active! Speak now...');
     startVoiceCapture();
   }
 });
 
-/* OPTICAL FEED (CAMERA) */
+/* ============ OPTICAL FEED (CAMERA) ============ */
 let camStream = null;
 const liveVideo = document.getElementById('live-video');
 
@@ -982,7 +1092,6 @@ document.getElementById('btn-capture-cam').addEventListener('click', () => {
   snap.height = liveVideo.videoHeight || 480;
   snap.getContext('2d').drawImage(liveVideo, 0, 0);
   pendingImageBase64 = snap.toDataURL('image/jpeg', 0.8);
-
   switchTab('neural');
   document.getElementById('user-input').value = 'Is image ko dekh kar batao ye kya hai?';
   showToast('Frame locked! Press Send.');
@@ -1003,14 +1112,14 @@ document.getElementById('camera-file').addEventListener('change', (e) => {
   reader.readAsDataURL(file);
 });
 
-/* UI NAVIGATION DOCK */
+/* ============ NAVIGATION ============ */
 function switchTab(tabId){
   document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
-  const btn = document.querySelector(`.dock-item[data-tab="${tabId}"]`);
+  const btn = document.querySelector('.dock-item[data-tab="' + tabId + '"]');
   if(btn) btn.classList.add('active');
 
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const targetView = document.getElementById(`view-${tabId}`);
+  const targetView = document.getElementById('view-' + tabId);
   if(targetView) targetView.classList.add('active');
 
   if(tabId === 'timeline') renderTimeline();
@@ -1031,7 +1140,7 @@ function renderTimeline(){
     const d = document.createElement('div');
     d.style.padding = '8px';
     d.style.borderBottom = '1px solid rgba(0,240,255,0.1)';
-    d.innerHTML = `<span style="color:${item.sender==='bubu'?'var(--cyan)':'var(--magenta)'}">[${item.time}] ${item.sender.toUpperCase()}:</span> ${escapeHTML(item.text.slice(0,80))}`;
+    d.innerHTML = '<span style="color:' + (item.sender==='bubu' ? 'var(--cyan)' : 'var(--magenta)') + '">[' + item.time + '] ' + item.sender.toUpperCase() + ':</span> ' + escapeHTML(item.text.slice(0,80));
     list.appendChild(d);
   });
 }
@@ -1043,21 +1152,24 @@ document.getElementById('clear-history-btn').addEventListener('click', () => {
   showToast('Archives purged.');
 });
 
-/* SETTINGS FORM */
+/* ============ SETTINGS ============ */
 document.getElementById('cfg-save-btn').addEventListener('click', () => {
   appConfig.geminiKey = document.getElementById('cfg-gemini-key').value.trim();
   appConfig.geminiModel = document.getElementById('cfg-gemini-model').value.trim() || 'gemini-flash-lite-latest';
   appConfig.searchEnabled = document.getElementById('cfg-search-enabled').value === 'true';
   appConfig.elevenKey = document.getElementById('cfg-eleven-key').value.trim();
   appConfig.elevenVoice = document.getElementById('cfg-eleven-voice').value.trim();
+  appConfig.syncInterval = document.getElementById('cfg-sync-interval').value;
 
   localStorage.setItem('bubu_gemini_key', appConfig.geminiKey);
   localStorage.setItem('bubu_gemini_model', appConfig.geminiModel);
   localStorage.setItem('bubu_search_enabled', appConfig.searchEnabled);
   localStorage.setItem('bubu_eleven_key', appConfig.elevenKey);
   localStorage.setItem('bubu_eleven_voice', appConfig.elevenVoice);
+  localStorage.setItem('bubu_sync_interval', appConfig.syncInterval);
 
-  showToast('Configuration synced.');
+  scheduleSync();
+  showToast('Configuration synced. Auto-intel: ' + (appConfig.syncInterval === '0' ? 'MANUAL' : appConfig.syncInterval + ' min'));
 });
 
 document.getElementById('cfg-prompt-save-btn').addEventListener('click', () => {
@@ -1066,19 +1178,26 @@ document.getElementById('cfg-prompt-save-btn').addEventListener('click', () => {
   showToast('Personality core updated.');
 });
 
-/* INPUT LISTENERS */
+document.getElementById('sync-now-btn').addEventListener('click', () => syncIntel(true));
+document.getElementById('ticker-sync-btn').addEventListener('click', () => {
+  switchTab('neural');
+  syncIntel(true);
+});
+
+/* ============ INPUT LISTENERS ============ */
 document.getElementById('send-btn').addEventListener('click', () => handleSend());
 document.getElementById('user-input').addEventListener('keydown', (e) => {
   if(e.key === 'Enter') handleSend();
 });
 
-/* INIT */
+/* ============ INIT ============ */
 window.addEventListener('load', () => {
   document.getElementById('cfg-gemini-key').value = appConfig.geminiKey;
   document.getElementById('cfg-gemini-model').value = appConfig.geminiModel;
   document.getElementById('cfg-search-enabled').value = appConfig.searchEnabled ? 'true' : 'false';
   document.getElementById('cfg-eleven-key').value = appConfig.elevenKey;
   document.getElementById('cfg-eleven-voice').value = appConfig.elevenVoice;
+  document.getElementById('cfg-sync-interval').value = appConfig.syncInterval;
   document.getElementById('cfg-sys-prompt').value = appConfig.systemPrompt;
 
   initCore();
@@ -1086,11 +1205,21 @@ window.addEventListener('load', () => {
   renderAudioWave();
   initSTT();
 
-  // Load synth voices
+  updateTicker();
+  updateSyncHUD();
+  maybeAutoSync();   // App kholte hi stale data ho to foran sync
+  scheduleSync();    // Background auto-sync scheduler start
+
+  // App wapis kholne par bhi fresh check
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden) maybeAutoSync();
+  });
+
+  // Header "ago" har minute refresh
+  setInterval(() => updateSyncHUD(), 60000);
+
   if('speechSynthesis' in window){
-    window.speechSynthesis.onvoiceschanged = () => {
-      window.speechSynthesis.getVoices();
-    };
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
   }
 });
 </script>
