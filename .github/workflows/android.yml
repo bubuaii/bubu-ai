@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -16,47 +17,58 @@ jobs:
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Setup Gradle
+      - name: Setup Gradle 8.7
         uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
 
-      - name: Generate App Icons if Missing
+      - name: Check Android SDK (runner ka preinstalled SDK use karo)
         run: |
-          python3 -c "
-          import os
-          if not os.path.exists('icon-512.png'):
-              from PIL import Image, ImageDraw
-              img = Image.new('RGB', (512, 512), color='#050811')
-              d = ImageDraw.Draw(img)
-              d.ellipse([(80, 80), (432, 432)], outline='#00f0ff', width=16)
-              d.ellipse([(140, 140), (372, 372)], outline='#9b5cff', width=10)
-              d.text((230, 210), 'B', fill='#eaffff', font_size=160)
-              img.save('icon-512.png')
-              img.resize((192, 192)).save('icon-192.png')
-              print('Generated default futuristic neon icons.')
-          "
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$(command -v sdkmanager || true)"
+          if [ -z "$SDKM" ]; then SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"; fi
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ] || [ ! -d "$ANDROID_HOME/build-tools/34.0.0" ]; then
+            echo "Missing SDK packages, installing..."
+            yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+            "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          fi
+          ls "$ANDROID_HOME/platforms"
+          ls "$ANDROID_HOME/build-tools"
 
-      - name: Create Android TWA Project Structure
+      - name: Generate icons (sirf agar missing hon)
         run: |
-          mkdir -p android-app/app/src/main/res/mipmap-xxxhdpi
-          mkdir -p android-app/app/src/main/res/mipmap-xxhdpi
-          mkdir -p android-app/app/src/main/res/mipmap-xhdpi
-          mkdir -p android-app/app/src/main/res/mipmap-hdpi
-          mkdir -p android-app/app/src/main/res/mipmap-mdpi
+          if [ -f icon-512.png ] && [ -f icon-192.png ]; then
+            echo "Icons already present"
+            exit 0
+          fi
+          pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          img = Image.new('RGB', (512, 512), '#050811')
+          d = ImageDraw.Draw(img)
+          d.ellipse([80, 80, 432, 432], outline='#00f0ff', width=14)
+          d.ellipse([140, 140, 372, 372], outline='#9b5cff', width=8)
+          try:
+              f = ImageFont.load_default(size=150)
+          except TypeError:
+              f = ImageFont.load_default()
+          d.text((256, 256), 'B', fill='#eaffff', font=f, anchor='mm')
+          img.save('icon-512.png')
+          img.resize((192, 192), Image.LANCZOS).save('icon-192.png')
+          print('icons generated')
+          PY
 
-          # Copy icons to all mipmap buckets
-          cp icon-512.png android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-          cp icon-512.png android-app/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-          cp icon-512.png android-app/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-          cp icon-192.png android-app/app/src/main/res/mipmap-hdpi/ic_launcher.png
-          cp icon-192.png android-app/app/src/main/res/mipmap-mdpi/ic_launcher.png
+      - name: Create Android TWA project
+        run: |
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            mkdir -p android-app/app/src/main/res/mipmap-$d
+          done
+          for d in mdpi hdpi; do cp icon-192.png android-app/app/src/main/res/mipmap-$d/ic_launcher.png; done
+          for d in xhdpi xxhdpi xxxhdpi; do cp icon-512.png android-app/app/src/main/res/mipmap-$d/ic_launcher.png; done
 
-          # Root settings.gradle
           cat << 'EOF' > android-app/settings.gradle
           pluginManagement {
               repositories {
@@ -76,14 +88,18 @@ jobs:
           include ':app'
           EOF
 
-          # Root build.gradle
           cat << 'EOF' > android-app/build.gradle
           plugins {
               id 'com.android.application' version '8.2.2' apply false
           }
           EOF
 
-          # App build.gradle (Configured for bubuaii.github.io/bubu-ai/)
+          cat << 'EOF' > android-app/gradle.properties
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          org.gradle.jvmargs=-Xmx2048m
+          EOF
+
           cat << 'EOF' > android-app/app/build.gradle
           plugins {
               id 'com.android.application'
@@ -102,8 +118,7 @@ jobs:
 
                   manifestPlaceholders = [
                       hostName: "bubuaii.github.io",
-                      defaultUrl: "https://bubuaii.github.io/bubu-ai/",
-                      assetStatements: '[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "com.bubuaii.bubu", "sha256_cert_fingerprints": [""]}}]'
+                      defaultUrl: "https://bubuaii.github.io/bubu-ai/"
                   ]
               }
 
@@ -112,6 +127,7 @@ jobs:
                       minifyEnabled false
                   }
               }
+
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
                   targetCompatibility JavaVersion.VERSION_17
@@ -123,7 +139,6 @@ jobs:
           }
           EOF
 
-          # AndroidManifest.xml
           cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
@@ -155,37 +170,43 @@ jobs:
           </manifest>
           EOF
 
-      - name: Build Release APK with Gradle
-        run: |
-          cd android-app
-          gradle assembleRelease --no-daemon
+      - name: Build release (unsigned)
+        working-directory: android-app
+        run: gradle assembleRelease --no-daemon --stacktrace
 
-      - name: Create Keystore & Sign APK
+      - name: Keystore + sign APK
+        working-directory: android-app
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          cd android-app
-          keytool -genkeypair -v \
-            -keystore bubu.keystore \
-            -alias bubu \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -storepass bubu123456 \
-            -keypass bubu123456 \
-            -dname "CN=BUBU AI, OU=AI, O=bubuaii, L=Online, ST=Online, C=PK"
+          STOREPASS=bubu123456
+          if [ -n "$KS_B64" ]; then
+            echo "Using saved keystore from secrets"
+            echo "$KS_B64" | base64 -d > bubu.keystore
+          else
+            echo "No saved keystore, generating one (is run ka APK alag key se signed hoga)"
+            keytool -genkeypair -v -keystore bubu.keystore -alias bubu -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass $STOREPASS -keypass $STOREPASS \
+              -dname "CN=BUBU AI, OU=AI, O=bubuaii, L=Online, ST=Online, C=PK"
+          fi
 
-          BUILD_TOOLS=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          BT_DIR="$ANDROID_HOME/build-tools/$BT"
           UNSIGNED=app/build/outputs/apk/release/app-release-unsigned.apk
+          if [ ! -f "$UNSIGNED" ]; then
+            echo "Unsigned APK nahi bana. Output:"; ls -R app/build/outputs || true; exit 1
+          fi
 
-          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED" aligned.apk
-          "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
-            --ks bubu.keystore \
-            --ks-key-alias bubu \
-            --ks-pass pass:bubu123456 \
-            --key-pass pass:bubu123456 \
-            --out ../BUBU-AI.apk aligned.apk
+          "$BT_DIR/zipalign" -p -f 4 "$UNSIGNED" aligned.apk
+          "$BT_DIR/apksigner" sign \
+            --ks bubu.keystore --ks-key-alias bubu \
+            --ks-pass pass:$STOREPASS --key-pass pass:$STOREPASS \
+            --out "$GITHUB_WORKSPACE/BUBU-AI.apk" aligned.apk
+          "$BT_DIR/apksigner" verify --print-certs "$GITHUB_WORKSPACE/BUBU-AI.apk" | head -3
 
-      - name: Upload APK as Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: BUBU-AI-Android-APK
           path: BUBU-AI.apk
+          if-no-files-found: error
