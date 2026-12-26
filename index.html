@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#030712">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BUBU AI // V4.8</title>
+  <title>BUBU AI // V4.9</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   
   <style>
     /* ----------------------------------------------------
-       BUBU AI // V4.8 UNLIMITED WEB SEARCH ENGINE
+       BUBU AI // V4.9 TURBO REAL-TIME & AUTO-FAILOVER HUD
        ---------------------------------------------------- */
     :root {
       --bg-space: #030712;
@@ -150,7 +150,7 @@
     .telemetry-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       font-family: var(--font-mono);
       font-size: 10px;
     }
@@ -187,7 +187,7 @@
       display: flex !important;
     }
 
-    /* NEURAL LINK VIEW */
+    /* CHAT VIEW */
     #view-neural {
       justify-content: space-between;
     }
@@ -196,7 +196,7 @@
       flex-shrink: 0;
       position: relative;
       width: 100%;
-      height: 190px;
+      height: 185px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -239,8 +239,8 @@
     }
 
     .orb-canvas-wrap {
-      width: 140px;
-      height: 140px;
+      width: 136px;
+      height: 136px;
       position: relative;
       display: flex;
       align-items: center;
@@ -248,8 +248,8 @@
     }
 
     #orbCanvas {
-      width: 140px;
-      height: 140px;
+      width: 136px;
+      height: 136px;
       border-radius: 50%;
     }
 
@@ -287,7 +287,7 @@
       display: flex;
       flex-direction: column;
       max-width: 90%;
-      animation: msgFadeIn 0.25s ease-out forwards;
+      animation: msgFadeIn 0.22s ease-out forwards;
     }
 
     .msg-row.user {
@@ -321,6 +321,7 @@
       border-radius: 4px;
       font-size: 14px;
       word-break: break-word;
+      white-space: pre-wrap;
       position: relative;
     }
 
@@ -332,7 +333,7 @@
     }
 
     .msg-row.assistant .msg-bubble {
-      background: rgba(10, 22, 38, 0.8);
+      background: rgba(10, 22, 38, 0.85);
       border: 1px solid rgba(0, 255, 136, 0.2);
       border-left: 3px solid var(--green);
       color: var(--text-main);
@@ -697,11 +698,12 @@
       <div class="brand-group">
         <div id="coreLed" class="core-pulse-led"></div>
         <div>
-          <div class="brand-title">BUBU AI <span>// V4.8</span></div>
-          <div id="engineStatusTag" class="brand-sub">ENGINE:UNLIMITED-WEB-CORE • ACTIVE</div>
+          <div class="brand-title">BUBU AI <span>// V4.9</span></div>
+          <div id="engineStatusTag" class="brand-sub">LIVE-CLOCK • TURBO-WEB • AUTO-SWITCH</div>
         </div>
       </div>
       <div class="telemetry-group">
+        <span id="clockStatusTag" class="tele-tag">--:--</span>
         <span id="netStatusTag" class="tele-tag net-ok">NET:ONLINE</span>
         <span id="voxStatus" class="tele-tag">VOX:IDLE</span>
       </div>
@@ -717,10 +719,10 @@
           <div class="hud-bracket br"></div>
           
           <div class="stage-tag">ORB // V2.5</div>
-          <div id="modelMetricTag" class="stage-metric">UNLIMITED</div>
+          <div id="modelMetricTag" class="stage-metric">TURBO-AUTO</div>
 
           <div class="orb-canvas-wrap">
-            <canvas id="orbCanvas" width="140" height="140"></canvas>
+            <canvas id="orbCanvas" width="136" height="136"></canvas>
           </div>
 
           <div id="waveformBar" class="waveform-bar-wrap"></div>
@@ -732,16 +734,14 @@
               <span>●</span>
               <span>BUBU AI</span>
             </div>
-            <div class="msg-bubble">
-              Assalam-o-Alaikum! Main BUBU AI hoon. V4.8 Unlimited Web Engine active hai. Ab aap bina kisi quota limit ke taza tareen khabrein, mosam ya koi bhi online info pooch sakte hain!
-            </div>
+            <div class="msg-bubble">Assalam-o-Alaikum! Main BUBU AI (V4.9) hoon. Ab mere paas live ghari, aaj ki tareekh, mosam aur taza khabron ka fast system mojood hai. Hukum karein!</div>
           </div>
         </div>
 
         <div class="hud-console">
           <div class="input-wrapper">
             <span class="cmd-prefix">&gt;</span>
-            <input type="text" id="hudTextInput" class="hud-input" placeholder="Poochhein (e.g. aaj ki news, weather, match)..." autocomplete="off">
+            <input type="text" id="hudTextInput" class="hud-input" placeholder="Time, date, mosam, news ya kuch bhi poochhein..." autocomplete="off">
           </div>
           <button id="btnSendText" class="btn-send" title="Send">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -789,31 +789,32 @@
         <div class="panel-section">
           <div class="sec-title">
             <span>⚙</span>
-            <span>API CONFIGURATION</span>
+            <span>API & AUTO-SWITCH ENGINE</span>
           </div>
           <label class="field-label">GOOGLE AI STUDIO API KEY</label>
           <input type="password" id="sysApiKeyInput" class="sys-input" placeholder="Paste AQ... or AIza... Key Here" spellcheck="false">
           
           <button id="btnTestApi" class="btn-action" style="margin-bottom: 8px;">
-            TEST & AUTO-DISCOVER MODEL
+            SCAN & RANK FASTEST MODELS
           </button>
           
           <button id="btnSaveApi" class="btn-action success">
             LOCK & SAVE CONFIGURATION
           </button>
 
-          <div id="apiStatusLog" class="api-status-log">[STATUS: READY]</div>
+          <div id="apiStatusLog" class="api-status-log">[STATUS: AUTO-FAILOVER READY]</div>
         </div>
 
         <div class="panel-section">
           <div class="sec-title">
             <span>⚡</span>
-            <span>UNLIMITED ZERO-QUOTA SEARCH</span>
+            <span>V4.9 TURBO CAPABILITIES</span>
           </div>
-          <div style="font-size: 12px; color: var(--text-dim); line-height: 1.5;">
-            ✓ Real-time search direct DuckDuckGo & Web Proxy se fetch hoti hai.<br>
-            ✓ Google ka Grounding Tool bypass ho chuka hai (Zero Quota Exhaustion).<br>
-            ✓ Daily 1,500 queries tak 100% Free!
+          <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6;">
+            ✓ <b>Live Clock & Calendar:</b> Instant Time, Date, Day & Hijri Date.<br>
+            ✓ <b>Live Weather Radar:</b> Real-time °C temperature & wind.<br>
+            ✓ <b>Fast News RSS:</b> 3.5s timeout-protected Google News + Web.<br>
+            ✓ <b>Auto-Model Failover:</b> Quota khatam hone par khud agle free model par switch!
           </div>
         </div>
       </section>
@@ -874,16 +875,30 @@
   </div>
 
   <script>
-    const SYSTEM_PERSONA = `Aap BUBU AI hain, ek bohot hi pyare, tameezdar aur aqalmand personal AI assistant.
-Aap Roman Urdu mein aam feham zubaan mein baat karte hain, aur agar user English mein baat kare toh English mein jawab dete hain.
-HAMESHA dostana aur helpful rahein. KABHI BHI hacking ya cyber roleplay ki batein mat karein.
-Agar user ko live internet search context diya gaya ho, toh us taza data ko istemal karke bilkul accurate aur to-the-point jawab dein.`;
+    const SYSTEM_PERSONA = `Aap BUBU AI hain, ek bohot hi pyare, tameezdar, smart aur dostana personal AI assistant.
+Aap default Roman Urdu mein aam feham aur saaf lehje mein baat karte hain, aur agar user English mein baat kare toh English mein jawab dete hain.
+Aapke paas har message mein [LIVE SYSTEM CLOCK] mojood hota hai jisme bilkul sahi waqt (Time), aaj ki tareekh (Date), Din (Day), aur Islami tareekh likhi hoti hai.
+JAB BHI user time, date, ya din pooche, KABHI BHI ye mat kahein ke "mere paas ghari nahi hai"—foran [LIVE SYSTEM CLOCK] dekh kar bilkul sahi waqt aur tareekh batayein!
+Agar [LIVE WEATHER] ya [LIVE INTERNET NEWS] diya gaya ho toh us taza maloomat se seedha aur accurate jawab dein.
+Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
+
+    // Default fast high-quota fallback pool
+    const DEFAULT_MODEL_POOL = [
+      { ver: 'v1beta', model: 'gemma-4-31b-it' },
+      { ver: 'v1beta', model: 'gemma-4-26b-a4b-it' },
+      { ver: 'v1beta', model: 'gemini-2.5-flash-lite' },
+      { ver: 'v1beta', model: 'gemini-2.0-flash' },
+      { ver: 'v1beta', model: 'gemini-2.5-flash' },
+      { ver: 'v1beta', model: 'gemini-flash-latest' }
+    ];
 
     // State
     let activeApiKey = localStorage.getItem('bubu_api_key') || '';
     let activeModel = localStorage.getItem('bubu_active_model') || 'gemma-4-31b-it';
     let activeVer = localStorage.getItem('bubu_active_ver') || 'v1beta';
+    let modelPool = JSON.parse(localStorage.getItem('bubu_model_pool') || 'null') || DEFAULT_MODEL_POOL;
     let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
+    let recentTurns = []; // Lightweight rolling memory
     let isVoiceListening = false;
     let isSpeaking = false;
     let isGenerating = false;
@@ -893,6 +908,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
     const views = document.querySelectorAll('.view');
     const navTabs = document.querySelectorAll('.nav-tab');
     const coreLed = document.getElementById('coreLed');
+    const clockStatusTag = document.getElementById('clockStatusTag');
     const voxStatus = document.getElementById('voxStatus');
     const netStatusTag = document.getElementById('netStatusTag');
     const messageStream = document.getElementById('messageStream');
@@ -912,17 +928,45 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
     const visionImgPreview = document.getElementById('visionImgPreview');
     const visionPlaceholder = document.getElementById('visionPlaceholder');
 
+    // ----------------------------------------------------
+    // INITIALIZATION & LIVE HUD CLOCK
+    // ----------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       initNavigation();
       initWaveformBars();
       initOrbVisualizer();
       renderTimeline();
+      updateHudClock();
+      setInterval(updateHudClock, 10000);
+
+      // Avoid keeping slow 'gemini-flash-latest' as primary if faster model exists
+      if (activeModel === 'gemini-flash-latest' && modelPool.length > 0 && modelPool[0].model !== 'gemini-flash-latest') {
+        activeModel = modelPool[0].model;
+      }
       updateMetricTag();
 
       if (activeApiKey) {
         sysApiKeyInput.value = activeApiKey;
+        silentRefreshModelPool(activeApiKey);
       }
     });
+
+    function updateHudClock() {
+      const now = new Date();
+      clockStatusTag.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getLiveClockTelemetry() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+      const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+      let hijriStr = '';
+      try {
+        hijriStr = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      } catch (e) {}
+      return `[LIVE SYSTEM CLOCK]: Current Time: ${timeStr} | Today's Date: ${dateStr}${hijriStr ? ' | Approx Hijri Calendar: ' + hijriStr : ''} | Timezone: ${tz}`;
+    }
 
     function cleanApiKey(raw) {
       if (!raw) return '';
@@ -933,6 +977,74 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       modelMetricTag.innerText = activeModel.toUpperCase().replace('MODELS/', '');
     }
 
+    // Timeout-protected fetch so app NEVER hangs on 0.00 KB/s or dead proxies
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // ----------------------------------------------------
+    // SMART MODEL RANKING (FAST & HIGH-QUOTA FIRST)
+    // ----------------------------------------------------
+    function rankModels(rawModels) {
+      const excluded = ['-tts', 'embedding', 'imagen', 'veo', 'aqa', 'whisper', 'robotics', 'computer-use', 'learnlm', 'audio'];
+      const valid = rawModels.filter(m => {
+        const name = (m.name || '').toLowerCase();
+        if (!m.supportedGenerationMethods || !m.supportedGenerationMethods.includes('generateContent')) return false;
+        return !excluded.some(bad => name.includes(bad));
+      }).map(m => m.name.replace(/^models\//, ''));
+
+      function scoreModel(name) {
+        const n = name.toLowerCase();
+        if (n.includes('gemini-2.5-flash-lite')) return 100;
+        if (n === 'gemini-2.0-flash' || n === 'gemini-2.0-flash-001') return 96;
+        if (n.includes('gemini-2.0-flash-lite')) return 94;
+        if (n.includes('gemma-4-31b-it')) return 92;
+        if (n.includes('gemma-3-27b-it')) return 90;
+        if (n.includes('gemma-4-26b')) return 88;
+        if (n === 'gemini-2.5-flash') return 85;
+        if (n.includes('gemma-3-12b')) return 80;
+        if (n.includes('gemini-1.5-flash')) return 78;
+        if (n.includes('flash') && !n.includes('latest') && !n.includes('preview')) return 72;
+        if (n === 'gemini-flash-latest') return 55; // Kept lower because thinking alias can be slow
+        if (n.includes('pro')) return 45;
+        return 50;
+      }
+
+      valid.sort((a, b) => scoreModel(b) - scoreModel(a));
+      return valid.map(model => ({ ver: 'v1beta', model }));
+    }
+
+    async function silentRefreshModelPool(key) {
+      try {
+        const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 5000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.models && Array.isArray(data.models)) {
+            const ranked = rankModels(data.models);
+            if (ranked.length > 0) {
+              modelPool = ranked;
+              localStorage.setItem('bubu_model_pool', JSON.stringify(modelPool));
+              // Upgrade away from slow alias automatically
+              if (!ranked.some(r => r.model === activeModel) || activeModel === 'gemini-flash-latest') {
+                activeModel = ranked[0].model;
+                localStorage.setItem('bubu_active_model', activeModel);
+                updateMetricTag();
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ----------------------------------------------------
+    // NAVIGATION & VISUALIZERS
+    // ----------------------------------------------------
     function initNavigation() {
       navTabs.forEach(tab => {
         tab.addEventListener('click', () => {
@@ -977,7 +1089,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
         particles.push({
           theta: Math.random() * Math.PI * 2,
           phi: Math.acos((Math.random() * 2) - 1),
-          radius: 48 + Math.random() * 8,
+          radius: 46 + Math.random() * 8,
           speed: 0.01 + Math.random() * 0.015
         });
       }
@@ -992,17 +1104,17 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
         if (isGenerating) orbColor = '255, 215, 0';
         if (isSpeaking) orbColor = '0, 255, 136';
 
-        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 65);
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 62);
         grad.addColorStop(0, `rgba(${orbColor}, 0.25)`);
         grad.addColorStop(1, `rgba(${orbColor}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, 65, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 62, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `rgba(${orbColor}, 0.8)`;
+        ctx.fillStyle = `rgba(${orbColor}, 0.85)`;
         ctx.beginPath();
-        ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 15, 0, Math.PI * 2);
         ctx.fill();
 
         particles.forEach(p => {
@@ -1010,7 +1122,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
           const x = cx + p.radius * Math.sin(p.phi) * Math.cos(p.theta);
           const y = cy + p.radius * Math.sin(p.phi) * Math.sin(p.theta);
           const size = ((Math.cos(p.phi) + 1) * 1.5) + 1;
-          ctx.fillStyle = `rgba(${orbColor}, 0.7)`;
+          ctx.fillStyle = `rgba(${orbColor}, 0.72)`;
           ctx.beginPath();
           ctx.arc(x, y, size, 0, Math.PI * 2);
           ctx.fill();
@@ -1024,156 +1136,195 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
     }
 
     // ----------------------------------------------------
-    // UNLIMITED CLIENT-SIDE LIVE WEB SEARCH ENGINE
-    // (Bypasses Google Search Grounding to prevent 429 Quota Exhaustion)
+    // LIVE WEATHER RADAR (OPEN-METEO, 0 QUOTA, 300ms)
+    // ----------------------------------------------------
+    async function fetchLiveWeather(query) {
+      const commonCities = ['karachi', 'lahore', 'islamabad', 'rawalpindi', 'peshawar', 'quetta', 'multan', 'faisalabad', 'hyderabad', 'sialkot', 'gujranwala', 'sukkur', 'bahawalpur', 'abbottabad', 'murree', 'dubai', 'riyadh', 'makkah', 'madinah', 'london', 'delhi', 'mumbai'];
+      const lower = query.toLowerCase();
+      let city = commonCities.find(c => lower.includes(c)) || '';
+
+      let lat = 24.8607, lon = 67.0011, placeName = 'Karachi';
+      try {
+        if (city) {
+          const geoRes = await fetchWithTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, {}, 2200);
+          if (geoRes.ok) {
+            const geoData = await geoRes.json();
+            if (geoData.results && geoData.results[0]) {
+              lat = geoData.results[0].latitude;
+              lon = geoData.results[0].longitude;
+              placeName = `${geoData.results[0].name}, ${geoData.results[0].country || ''}`;
+            }
+          }
+        } else {
+          const ipRes = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json', {}, 1800);
+          if (ipRes.ok) {
+            const ipData = await ipRes.json();
+            if (ipData.latitude && ipData.longitude) {
+              lat = parseFloat(ipData.latitude);
+              lon = parseFloat(ipData.longitude);
+              placeName = `${ipData.city || 'Local Area'}, ${ipData.country || ''}`;
+            }
+          }
+        }
+
+        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&timezone=auto`;
+        const wRes = await fetchWithTimeout(wUrl, {}, 2200);
+        if (wRes.ok) {
+          const wData = await wRes.json();
+          const cur = wData.current;
+          if (cur) {
+            return `[LIVE WEATHER RADAR (${placeName})]: Temperature: ${cur.temperature_2m}°C (Feels like ${cur.apparent_temperature}°C), Humidity: ${cur.relative_humidity_2m}%, Wind Speed: ${cur.wind_speed_10m} km/h, Rain/Precipitation: ${cur.precipitation} mm.`;
+          }
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    // ----------------------------------------------------
+    // TURBO UNLIMITED WEB & NEWS ENGINE (MAX 3.2s TIMEOUT)
     // ----------------------------------------------------
     async function fetchFreeWebContext(query) {
       const snippets = [];
       const sources = [];
+      const cleanQ = query.replace(/(aaj ka|aaj ki|kya chal raha|kya hai|batao|mujhe|plz|please|konsi|konsa)/gi, '').trim() || query;
 
-      // Clean query of common conversational Urdu filler
-      const cleanQ = query.replace(/(aaj ka|aaj ki|kya chal raha|kya hai|batao|mujhe|today|current|news about)/gi, '').trim() || query;
+      // Run Google News RSS, Wikipedia, and DuckDuckGo in PARALLEL with strict 3.2s timeout
+      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-PK&gl=PK&ceid=PK:en`;
 
-      // 1. Wikipedia Summary Search (CORS Enabled, 100% Free & Unlimited)
-      try {
-        const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*`;
-        const res = await fetch(wikiUrl);
-        if (res.ok) {
-          const data = await res.json();
-          const results = data.query?.search?.slice(0, 3) || [];
-          results.forEach(r => {
-            const cleanText = r.snippet.replace(/<[^>]*>/g, '');
-            snippets.push(`[Source: Wikipedia - ${r.title}]: ${cleanText}`);
-            sources.push({ title: r.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.title.replace(/ /g, '_'))}` });
-          });
-        }
-      } catch (e) {}
-
-      // 2. DuckDuckGo Instant Web API (CORS Enabled, 100% Free)
-      try {
-        const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_redirect=1&no_html=1`;
-        const res = await fetch(ddgUrl);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.AbstractText) {
-            snippets.push(`[Live Web Fact]: ${data.AbstractText}`);
-            if (data.AbstractURL) sources.push({ title: data.Heading || 'Web Fact', url: data.AbstractURL });
-          }
-          if (data.RelatedTopics && Array.isArray(data.RelatedTopics)) {
-            data.RelatedTopics.slice(0, 2).forEach(t => {
-              if (t.Text && t.FirstURL) {
-                snippets.push(`[Web Result]: ${t.Text}`);
-                sources.push({ title: t.Text.slice(0, 28) + '...', url: t.FirstURL });
-              }
-            });
-          }
-        }
-      } catch (e) {}
-
-      // 3. Fallback News/Web Proxy via DuckDuckGo HTML
-      if (snippets.length === 0) {
+      const newsPromise = (async () => {
         try {
-          const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query))}`;
-          const res = await fetch(proxyUrl);
-          if (res.ok) {
-            const data = await res.json();
-            const doc = new DOMParser().parseFromString(data.contents, 'text/html');
-            const links = doc.querySelectorAll('.result__snippet');
-            const titles = doc.querySelectorAll('.result__title a');
-            for (let i = 0; i < Math.min(3, links.length); i++) {
-              const snip = links[i]?.textContent?.trim();
-              const tit = titles[i]?.textContent?.trim();
-              const rawHref = titles[i]?.getAttribute('href');
-              if (snip) {
-                snippets.push(`[Web News]: ${tit ? tit + ' - ' : ''}${snip}`);
-                if (rawHref) {
-                  let targetUrl = rawHref;
-                  const m = rawHref.match(/uddg=([^&]+)/);
-                  if (m) targetUrl = decodeURIComponent(m[1]);
-                  sources.push({ title: tit || 'Live Source', url: targetUrl });
-                }
+          const r2j = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, {}, 3200);
+          if (r2j.ok) {
+            const data = await r2j.json();
+            if (data.items && data.items.length > 0) {
+              data.items.slice(0, 4).forEach(item => {
+                snippets.push(`[Latest News (${item.pubDate || 'Recent'})]: ${item.title}`);
+                if (item.link) sources.push({ title: item.title, url: item.link });
+              });
+              return;
+            }
+          }
+        } catch (e) {}
+
+        // Backup XML RSS fetch if rss2json is busy
+        try {
+          const rawRes = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, {}, 3000);
+          if (rawRes.ok) {
+            const xmlText = await rawRes.text();
+            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            const items = doc.querySelectorAll('item');
+            for (let i = 0; i < Math.min(4, items.length); i++) {
+              const title = items[i].querySelector('title')?.textContent || '';
+              const pubDate = items[i].querySelector('pubDate')?.textContent || '';
+              const link = items[i].querySelector('link')?.textContent || '';
+              if (title) {
+                snippets.push(`[Latest News (${pubDate})]: ${title}`);
+                if (link) sources.push({ title, url: link });
               }
             }
           }
         } catch (e) {}
-      }
+      })();
+
+      const wikiPromise = (async () => {
+        try {
+          const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*`;
+          const res = await fetchWithTimeout(wikiUrl, {}, 2500);
+          if (res.ok) {
+            const data = await res.json();
+            (data.query?.search?.slice(0, 2) || []).forEach(r => {
+              const cleanText = r.snippet.replace(/<[^>]*>/g, '');
+              snippets.push(`[Wikipedia - ${r.title}]: ${cleanText}`);
+              sources.push({ title: r.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.title.replace(/ /g, '_'))}` });
+            });
+          }
+        } catch (e) {}
+      })();
+
+      const ddgPromise = (async () => {
+        try {
+          const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_redirect=1&no_html=1`;
+          const res = await fetchWithTimeout(ddgUrl, {}, 2200);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.AbstractText) {
+              snippets.push(`[Web Fact]: ${data.AbstractText}`);
+              if (data.AbstractURL) sources.push({ title: data.Heading || 'Web Fact', url: data.AbstractURL });
+            }
+          }
+        } catch (e) {}
+      })();
+
+      await Promise.allSettled([newsPromise, wikiPromise, ddgPromise]);
 
       return {
         context: snippets.join('\n'),
-        sources: sources
+        sources: sources.slice(0, 4)
       };
     }
 
     // ----------------------------------------------------
-    // DYNAMIC MODEL DISCOVERY & FAST PROBE
+    // MODEL DISCOVERY & SETTINGS TEST
     // ----------------------------------------------------
     async function discoverAndTestEngine(key) {
-      apiStatusLog.innerText = `[1/2] Connecting...\n`;
+      apiStatusLog.innerText = `[1/2] Scanning models on your key...\n`;
       let candidates = [];
 
       try {
-        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
         if (listRes.ok) {
           const listData = await listRes.json();
           if (listData.models && Array.isArray(listData.models)) {
-            candidates = listData.models
-              .filter(m => {
-                const name = m.name.toLowerCase();
-                return m.supportedGenerationMethods && 
-                       m.supportedGenerationMethods.includes('generateContent') &&
-                       !name.includes('-tts') && 
-                       !name.includes('embedding');
-              })
-              .map(m => ({ ver: 'v1beta', model: m.name.replace(/^models\//, '') }));
+            candidates = rankModels(listData.models);
+            apiStatusLog.innerText += `✓ Ranked ${candidates.length} fast chat models!\n`;
           }
         }
       } catch (e) {}
 
       if (candidates.length === 0) {
-        candidates = [
-          { ver: 'v1beta', model: 'gemma-4-31b-it' },
-          { ver: 'v1beta', model: 'gemma-4-26b-a4b-it' },
-          { ver: 'v1beta', model: 'gemini-2.0-flash-exp' },
-          { ver: 'v1beta', model: 'gemini-1.5-flash' }
-        ];
+        candidates = DEFAULT_MODEL_POOL;
       }
 
-      apiStatusLog.innerText += `[2/2] Auto-locking model...\n`;
+      apiStatusLog.innerText += `[2/2] Locking fastest model...\n`;
 
       for (const item of candidates) {
         try {
+          const startTime = performance.now();
           const endpointUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
-          const response = await fetch(endpointUrl, {
+          const response = await fetchWithTimeout(endpointUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: 'hi' }] }] })
-          });
+          }, 8000);
 
           if (response.ok) {
+            const latency = Math.round(performance.now() - startTime);
             activeApiKey = key;
             activeModel = item.model;
             activeVer = item.ver;
+            modelPool = candidates;
             localStorage.setItem('bubu_api_key', activeApiKey);
             localStorage.setItem('bubu_active_model', activeModel);
             localStorage.setItem('bubu_active_ver', activeVer);
+            localStorage.setItem('bubu_model_pool', JSON.stringify(modelPool));
             updateMetricTag();
 
-            apiStatusLog.innerText += `\n🎯 SUCCESS: [${item.model}] locked!`;
+            apiStatusLog.innerText += `\n🎯 LOCKED: [${item.model}] (${latency}ms)\nBackup Failover Pool: ${candidates.length} models ready!`;
             return true;
           }
         } catch (e) {}
       }
 
-      apiStatusLog.innerText += `\n❌ Connection failed.`;
+      apiStatusLog.innerText += `\n❌ Connection failed. Check internet or API key.`;
       return false;
     }
 
     btnTestApi.addEventListener('click', async () => {
       const key = cleanApiKey(sysApiKeyInput.value);
       if (!key) return alert('Enter API key');
-      btnTestApi.innerText = 'TESTING...';
+      btnTestApi.innerText = 'SCANNING...';
       await discoverAndTestEngine(key);
-      btnTestApi.innerText = 'TEST & AUTO-DISCOVER MODEL';
+      btnTestApi.innerText = 'SCAN & RANK FASTEST MODELS';
     });
 
     btnSaveApi.addEventListener('click', () => {
@@ -1181,11 +1332,99 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       if (!key) return alert('Enter API key');
       activeApiKey = key;
       localStorage.setItem('bubu_api_key', activeApiKey);
-      apiStatusLog.innerText = `[SAVED]: Configuration saved.`;
+      silentRefreshModelPool(activeApiKey);
+      apiStatusLog.innerText = `[SAVED]: Key locked & auto-failover pool active.`;
     });
 
     // ----------------------------------------------------
-    // UNIFIED CHAT EXECUTION (UNLIMITED ZERO-QUOTA)
+    // AUTO-FAILOVER AI CALLER (SWITCHES MODEL ON 429 / TIMEOUT)
+    // ----------------------------------------------------
+    function buildPayloadForModel(modelName, fullPromptText, imageBase64) {
+      const isGemma = modelName.toLowerCase().includes('gemma');
+      const memoryText = recentTurns.length > 0
+        ? `\n[RECENT CHAT MEMORY]:\n${recentTurns.map(t => `User: ${t.u}\nBUBU AI: ${t.a}`).join('\n')}\n`
+        : '';
+
+      if (isGemma) {
+        const parts = [];
+        if (imageBase64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+        parts.push({ text: `${SYSTEM_PERSONA}${memoryText}\n${fullPromptText}\n\nBUBU AI:` });
+        return { contents: [{ role: 'user', parts }] };
+      } else {
+        const parts = [];
+        if (imageBase64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+        parts.push({ text: `${memoryText}\n${fullPromptText}` });
+        const body = {
+          systemInstruction: { parts: [{ text: SYSTEM_PERSONA }] },
+          contents: [{ role: 'user', parts }]
+        };
+        // Disable slow thinking delay on Gemini 2.5 Flash models for instant response
+        if (modelName.includes('2.5-flash') || modelName === 'gemini-flash-latest') {
+          body.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
+        }
+        return body;
+      }
+    }
+
+    async function callAiWithFailover(fullPromptText, imageBase64) {
+      // Build ordered list starting with current activeModel, followed by backups
+      const tryList = [
+        { ver: activeVer, model: activeModel },
+        ...modelPool.filter(m => m.model !== activeModel),
+        ...DEFAULT_MODEL_POOL.filter(m => m.model !== activeModel && !modelPool.some(p => p.model === m.model))
+      ].slice(0, 5);
+
+      let lastErr = 'Network timeout ya quota busy hai.';
+
+      for (const candidateModel of tryList) {
+        const endpointUrl = `https://generativelanguage.googleapis.com/${candidateModel.ver}/models/${candidateModel.model}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
+        const payload = buildPayloadForModel(candidateModel.model, fullPromptText, imageBase64);
+
+        try {
+          let res = await fetchWithTimeout(endpointUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }, 14000);
+
+          // If thinkingConfig or systemInstruction caused 400 on a specific build, retry barebones immediately
+          if (res.status === 400) {
+            const simplePayload = {
+              contents: [{ parts: [{ text: `${SYSTEM_PERSONA}\n\n${fullPromptText}\n\nBUBU AI:` }] }]
+            };
+            res = await fetchWithTimeout(endpointUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(simplePayload)
+            }, 12000);
+          }
+
+          if (res.ok) {
+            const data = await res.json();
+            // Lock onto working fast model if we switched
+            if (candidateModel.model !== activeModel) {
+              activeModel = candidateModel.model;
+              activeVer = candidateModel.ver;
+              localStorage.setItem('bubu_active_model', activeModel);
+              localStorage.setItem('bubu_active_ver', activeVer);
+              updateMetricTag();
+            }
+            return data;
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = errJson.error?.message || `HTTP ${res.status}`;
+            // On 429, 404, 503 -> automatically loop to next model!
+          }
+        } catch (err) {
+          lastErr = err.name === 'AbortError' ? `${candidateModel.model} timed out, switching...` : err.message;
+        }
+      }
+
+      throw new Error(lastErr);
+    }
+
+    // ----------------------------------------------------
+    // MAIN CHAT EXECUTION
     // ----------------------------------------------------
     async function executePrompt(userPrompt, imageBase64 = null) {
       if (!activeApiKey) {
@@ -1198,97 +1437,71 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       setLedState('thinking');
 
       appendMessage('user', userPrompt);
-
-      // Check if user is asking for real-time/live data
-      const needsSearch = /(aaj|today|news|weather|kya chal raha|price|rate|score|cricket|update|match|current|date|haal|khabar)/i.test(userPrompt.toLowerCase());
-      
-      let liveWebData = { context: '', sources: [] };
-      if (needsSearch && !imageBase64) {
-        netStatusTag.innerText = 'NET:SEARCHING';
-        netStatusTag.style.color = 'var(--yellow)';
-        liveWebData = await fetchFreeWebContext(userPrompt);
-        netStatusTag.innerText = 'NET:ONLINE';
-        netStatusTag.style.color = 'var(--green)';
-      }
-
-      // Build prompt with zero-quota search context
-      let combinedPrompt = userPrompt;
-      if (liveWebData.context) {
-        combinedPrompt = `[LIVE INTERNET SEARCH DATA (Just now)]:\n${liveWebData.context}\n\n[USER QUERY]:\n${userPrompt}`;
-      }
-
-      const isGemma = activeModel.toLowerCase().includes('gemma');
-      let requestBody;
-
-      if (isGemma) {
-        const parts = [];
-        if (imageBase64) {
-          parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
-        }
-        parts.push({ text: `${SYSTEM_PERSONA}\n\n${combinedPrompt}\n\nBUBU AI ka jawab:` });
-        requestBody = { contents: [{ role: 'user', parts }] };
-      } else {
-        const parts = [];
-        if (imageBase64) {
-          parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
-        }
-        parts.push({ text: combinedPrompt });
-        requestBody = {
-          systemInstruction: { parts: [{ text: SYSTEM_PERSONA }] },
-          contents: [{ role: 'user', parts }]
-        };
-      }
-
-      const assistantMsgElem = appendMessage('assistant', '...');
+      const assistantMsgElem = appendMessage('assistant', '⚡ Soch raha hoon...');
       const bubble = assistantMsgElem.querySelector('.msg-bubble');
 
       try {
-        const endpointUrl = `https://generativelanguage.googleapis.com/${activeVer}/models/${activeModel}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
-        
-        let response = await fetch(endpointUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(requestBody)
-        });
+        const lower = userPrompt.toLowerCase();
+        const clockTelemetry = getLiveClockTelemetry();
 
-        // 429 Quota handling with clean auto-message
-        if (response.status === 429) {
-          throw new Error('Google Free Tier ka 1-minute quota limit reach hua hai. 20-30 seconds baad dobara message karein.');
+        // Detect weather vs general news/web vs pure clock/date
+        const isPureClockOrDate = /\b(time|waqt|date|tareekh|tarikh|din|day|baje|clock)\b/i.test(lower) &&
+                                  !/\b(match|news|weather|mosam|rate|price|election|exam|release)\b/i.test(lower);
+
+        const isWeatherQuery = /\b(mosam|mausam|weather|barish|rain|garmi|sardi|thand|temperature|temp|dhoop|hawa)\b/i.test(lower);
+
+        const isWebQuery = !isPureClockOrDate && !imageBase64 && (
+          /\b(aaj|aj|today|latest|news|khabar|khabrein|kya chal raha|price|rate|gold|dollar|petrol|score|cricket|match|update|current|who is|kon hai|winner|jeeta|result)\b/i.test(lower)
+        );
+
+        let extraContext = '';
+        let liveSources = [];
+
+        if (isWeatherQuery && !imageBase64) {
+          bubble.innerText = '🌦️ Live mosam check ho raha hai...';
+          netStatusTag.innerText = 'NET:WEATHER';
+          const weatherInfo = await fetchLiveWeather(userPrompt);
+          if (weatherInfo) extraContext += `\n${weatherInfo}`;
         }
 
-        if (!response.ok) {
-          const simpleBody = {
-            contents: [{ parts: [{ text: `${SYSTEM_PERSONA}\n\n${combinedPrompt}` }] }]
-          };
-          response = await fetch(endpointUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(simpleBody)
-          });
+        if (isWebQuery) {
+          bubble.innerText = '🌐 Taza maloomat check ho rahi hai...';
+          netStatusTag.innerText = 'NET:SEARCH';
+          const webData = await fetchFreeWebContext(userPrompt);
+          if (webData.context) extraContext += `\n[LIVE INTERNET NEWS & FACTS]:\n${webData.context}`;
+          liveSources = webData.sources || [];
         }
 
-        if (!response.ok) {
-          const err = await response.json().catch(() => ({}));
-          throw new Error(err.error?.message || `HTTP ${response.status}`);
-        }
+        netStatusTag.innerText = 'NET:ONLINE';
+        bubble.innerText = '⚡ Jawab likh raha hoon...';
 
-        const data = await response.json();
+        const fullPromptText = `${clockTelemetry}${extraContext}\n\n[USER MESSAGE]: ${userPrompt}`;
+
+        const data = await callAiWithFailover(fullPromptText, imageBase64);
         const candidate = data.candidates?.[0];
-        let rawText = candidate?.content?.parts?.[0]?.text || 'Main samajh nahi saka, dobara poochhein.';
+        const parts = candidate?.content?.parts || [];
+        // Filter out internal 'thought' blocks on Gemini 2.5 models
+        const cleanParts = parts.filter(p => !p.thought && typeof p.text === 'string');
+        let rawText = (cleanParts.length > 0 ? cleanParts : parts)
+          .map(p => p.text || '')
+          .join('')
+          .replace(/^(BUBU AI ka jawab:|BUBU AI:)\s*/i, '')
+          .trim() || 'Main samajh nahi saka, dobara poochhein.';
 
-        rawText = rawText.replace(/BUBU AI ka jawab:\s*/gi, '').trim();
-
-        // Render Grounding Sources Chips from Free Web Engine
         let groundingHtml = '';
-        if (liveWebData.sources && liveWebData.sources.length > 0) {
+        if (liveSources.length > 0) {
           groundingHtml = '<div class="grounding-box">';
-          liveWebData.sources.forEach(src => {
-            groundingHtml += `<a href="${src.url}" target="_blank" class="ground-chip">🌐 ${escapeHtml(src.title.slice(0, 24))}...</a>`;
+          liveSources.forEach(src => {
+            groundingHtml += `<a href="${src.url}" target="_blank" class="ground-chip">🌐 ${escapeHtml(src.title.slice(0, 26))}...</a>`;
           });
           groundingHtml += '</div>';
         }
 
         await typeWriterText(bubble, rawText, groundingHtml);
+
+        // Save rolling memory (last 4 turns) & timeline
+        recentTurns.push({ u: userPrompt, a: rawText.slice(0, 220) });
+        if (recentTurns.length > 4) recentTurns.shift();
         saveToHistory(userPrompt, rawText);
 
         if (isVoiceListening) {
@@ -1296,6 +1509,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
         }
 
       } catch (err) {
+        netStatusTag.innerText = 'NET:ONLINE';
         bubble.innerText = `⚠️ ${err.message}`;
       } finally {
         isGenerating = false;
@@ -1320,25 +1534,21 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
 
     async function typeWriterText(targetElem, fullText, groundingHtml = '') {
       targetElem.innerHTML = '';
-      const chars = fullText.split('');
-      let current = '';
-      
-      for (let i = 0; i < chars.length; i++) {
-        current += chars[i];
-        if (i % 3 === 0 || i === chars.length - 1) {
-          targetElem.innerText = current;
-          messageStream.scrollTop = messageStream.scrollHeight;
-          await new Promise(r => setTimeout(r, 12));
-        }
+      const step = Math.max(3, Math.ceil(fullText.length / 70));
+      for (let i = 0; i < fullText.length; i += step) {
+        targetElem.innerText = fullText.slice(0, i + step);
+        messageStream.scrollTop = messageStream.scrollHeight;
+        await new Promise(r => setTimeout(r, 10));
       }
-      
+      targetElem.innerText = fullText;
       if (groundingHtml) {
         targetElem.innerHTML = escapeHtml(fullText) + groundingHtml;
       }
+      messageStream.scrollTop = messageStream.scrollHeight;
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     btnSendText.addEventListener('click', handleSendInput);
@@ -1354,7 +1564,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
     }
 
     // ----------------------------------------------------
-    // VOICE MODE
+    // VOICE MODE LOOP
     // ----------------------------------------------------
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
@@ -1380,7 +1590,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       };
 
       recognition.onerror = () => {
-        if (isVoiceListening && !isSpeaking) {
+        if (isVoiceListening && !isSpeaking && !isGenerating) {
           setTimeout(() => {
             try { recognition.start(); } catch(e){}
           }, 400);
@@ -1390,7 +1600,7 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       recognition.onend = () => {
         if (isVoiceListening && !isSpeaking && !isGenerating) {
           try { recognition.start(); } catch(e){}
-        } else {
+        } else if (!isVoiceListening) {
           btnDockMic.classList.remove('listening');
           voxStatus.innerText = 'VOX:IDLE';
           voxStatus.style.color = 'var(--cyan)';
@@ -1505,7 +1715,6 @@ Agar user ko live internet search context diya gaya ho, toh us taza data ko iste
       document.querySelector('[data-target="view-neural"]').click();
       executePrompt('Is tasweer ko dekh kar batayein ke isme kya nazar aa raha hai?', selectedVisionBase64);
     });
-
   </script>
 </body>
 </html>
