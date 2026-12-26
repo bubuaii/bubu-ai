@@ -1,780 +1,1098 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>BUBU AI</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050811">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="BUBU AI — futuristic Roman Urdu / English voice assistant">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="BUBU AI">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json" id="mf">
-<link rel="icon" href="data:," id="fav">
-<link rel="apple-touch-icon" href="" id="ati">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#030712" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>BUBU AI // QUANTUM HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#050811;--bg2:#0a1124;--cy:#00f0ff;--vi:#9b5cff;--mg:#ff3df2;
-  --tx:#d8e6ff;--dim:#6f82a8;--line:rgba(0,240,255,.16);--line2:rgba(155,92,255,.24);
-  --glass:rgba(12,20,42,.58);--ok:#37ffb0;--err:#ff5a7a;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Roboto Mono",monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
-  --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --bg:#030712;
+  --bg-panel:rgba(8,15,30,0.72);
+  --cyan:#00f0ff;
+  --cyan-glow:rgba(0,240,255,0.35);
+  --magenta:#ff0055;
+  --magenta-glow:rgba(255,0,85,0.35);
+  --amber:#ffb703;
+  --green:#00ff88;
+  --text:#e2f1ff;
+  --text-dim:#627d98;
+  --font-hud:'Orbitron',sans-serif;
+  --font-body:'Rajdhani',sans-serif;
+  --font-mono:'Share Tech Mono',monospace;
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0;padding:0}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-   radial-gradient(900px 500px at 50% 18%,rgba(0,240,255,.10),transparent 60%),
-   radial-gradient(700px 500px at 85% 75%,rgba(155,92,255,.12),transparent 60%),
-   radial-gradient(600px 400px at 10% 85%,rgba(255,61,242,.05),transparent 60%),
-   repeating-linear-gradient(0deg,rgba(0,240,255,.025) 0 1px,transparent 1px 4px);}
-#app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;display:flex;flex-direction:column;z-index:1;
-  padding:var(--sat) var(--sar) 0 var(--sal);max-width:760px;margin:0 auto}
-.micro{font:500 8.5px/1.2 var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font-body);
+  min-height:100vh;min-height:100dvh;overflow:hidden;position:fixed;width:100%;
+}
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,0.25) 50%);
+  background-size:100% 3px;opacity:0.6;
+}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:98;
+  background:radial-gradient(circle at center,transparent 40%,rgba(2,4,10,0.85) 100%);
+}
+.app-frame{
+  display:flex;flex-direction:column;height:100vh;height:100dvh;
+  position:relative;z-index:1;padding-bottom:var(--safe-bottom);
+}
+.hud-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;background:rgba(4,9,20,0.85);
+  border-bottom:1px solid rgba(0,240,255,0.2);backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite;
+}
+.brand-title{
+  font-family:var(--font-hud);font-size:14px;letter-spacing:2px;
+  color:#fff;text-shadow:0 0 8px var(--cyan-glow);
+}
+.brand-sub{font-family:var(--font-mono);font-size:10px;color:var(--cyan);letter-spacing:1px;}
+.telemetry{display:flex;gap:10px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim);}
+.telemetry span b{color:var(--cyan);font-weight:normal;}
+.views-container{flex:1;position:relative;overflow:hidden;}
+.view{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  opacity:0;transition:opacity 0.25s ease;
+}
+.view.active{display:flex;opacity:1;}
+#view-neural{padding:8px 12px;display:flex;flex-direction:column;gap:8px;}
+.core-stage{
+  position:relative;height:32vh;min-height:190px;max-height:260px;
+  background:radial-gradient(circle at center,rgba(0,240,255,0.06) 0%,transparent 70%);
+  border:1px solid rgba(0,240,255,0.15);border-radius:12px;overflow:hidden;
+}
+#core-canvas{width:100%;height:100%;display:block;}
+.core-hud-overlay{
+  position:absolute;inset:0;pointer-events:none;
+  display:flex;flex-direction:column;justify-content:space-between;padding:8px;
+}
+.hud-corner{font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:1px;opacity:0.75;}
+.hud-corner.top-left{align-self:flex-start;}
+.hud-corner.top-right{align-self:flex-end;}
+.hud-corner.bottom{align-self:center;font-size:11px;letter-spacing:2px;display:flex;align-items:center;gap:6px;}
+.hud-corner.bottom .pulse{
+  width:6px;height:6px;background:var(--cyan);border-radius:50%;
+  box-shadow:0 0 6px var(--cyan);animation:pulse 1s infinite;
+}
+.reticle{
+  position:absolute;width:40px;height:40px;border:1px solid rgba(0,240,255,0.25);
+  top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+}
+.chat-stream{
+  flex:1;overflow-y:auto;padding:8px 4px;display:flex;
+  flex-direction:column;gap:10px;scroll-behavior:smooth;
+  user-select:text;
+}
+.chat-stream::-webkit-scrollbar{width:3px;}
+.chat-stream::-webkit-scrollbar-thumb{background:rgba(0,240,255,0.25);border-radius:3px;}
+.msg{
+  display:flex;flex-direction:column;max-width:88%;animation:slideIn 0.25s ease forwards;
+}
+.msg.bubu{align-self:flex-start;}
+.msg.user{align-self:flex-end;}
+.msg-meta{
+  font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
+  margin-bottom:3px;display:flex;gap:6px;align-items:center;
+}
+.msg.user .msg-meta{justify-content:flex-end;}
+.msg-badge{
+  padding:1px 5px;border-radius:3px;font-size:8px;letter-spacing:1px;
+}
+.msg.bubu .msg-badge{background:rgba(0,240,255,0.15);color:var(--cyan);border:1px solid rgba(0,240,255,0.3);}
+.msg.user .msg-badge{background:rgba(255,0,85,0.15);color:var(--magenta);border:1px solid rgba(255,0,85,0.3);}
+.msg-bubble{
+  padding:10px 13px;border-radius:10px;font-size:14px;line-height:1.45;
+  position:relative;backdrop-filter:blur(8px);word-break:break-word;
+}
+.msg.bubu .msg-bubble{
+  background:rgba(8,22,40,0.85);border:1px solid rgba(0,240,255,0.25);
+  border-left:3px solid var(--cyan);box-shadow:0 0 15px rgba(0,240,255,0.08);
+}
+.msg.user .msg-bubble{
+  background:rgba(35,10,25,0.85);border:1px solid rgba(255,0,85,0.25);
+  border-right:3px solid var(--magenta);box-shadow:0 0 15px rgba(255,0,85,0.08);color:#fff;
+}
+.msg-bubble img{max-width:100%;border-radius:6px;margin-top:6px;border:1px solid rgba(0,240,255,0.3);}
 
-/* HUD */
-.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px 8px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(0,240,255,.06),transparent)}
-.hud-l{min-width:0}
-.hud-title{font:600 11px/1.2 var(--mono);letter-spacing:.16em;color:#bff9ff;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px rgba(0,240,255,.5)}
-.hud-title span{color:var(--vi)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);flex:none;animation:blink 2.4s infinite}
-body.offline .dot{background:var(--err);box-shadow:0 0 8px var(--err)}
-.hud-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
-.tm{display:flex;gap:2px;align-items:center;height:14px}
-.tm i{display:block;width:3px;height:14px;border-radius:2px;background:linear-gradient(180deg,var(--cy),var(--vi));transform-origin:50% 100%;transform:scaleY(.2);opacity:.9}
-@keyframes blink{50%{opacity:.35}}
+/* LIVE WEB SOURCES HUD CHIPS */
+.sources-panel{
+  margin-top:8px;padding-top:6px;border-top:1px dashed rgba(0,240,255,0.2);
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+}
+.sources-title{
+  font-family:var(--font-mono);font-size:9px;color:var(--green);
+  letter-spacing:1px;width:100%;margin-bottom:2px;display:flex;align-items:center;gap:4px;
+}
+.source-chip{
+  background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);
+  color:#00ff88;font-family:var(--font-mono);font-size:10px;
+  padding:2px 7px;border-radius:4px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.source-chip:hover{background:rgba(0,255,136,0.25);border-color:#00ff88;}
 
-/* Stage */
-.stage{position:relative;flex:0 0 clamp(160px,31dvh,300px);margin:0 10px}
-body.typing .stage{flex-basis:84px}
-#core{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.corner{position:absolute;width:14px;height:14px;border:1px solid var(--cy);opacity:.5;pointer-events:none}
-.corner.tl{top:4px;left:4px;border-right:0;border-bottom:0}.corner.tr{top:4px;right:4px;border-left:0;border-bottom:0}
-.corner.bl{bottom:4px;left:4px;border-right:0;border-top:0}.corner.br{bottom:4px;right:4px;border-left:0;border-top:0}
-.stage-tag{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:600 9.5px var(--mono);letter-spacing:.24em;color:var(--cy);text-shadow:0 0 8px rgba(0,240,255,.6);pointer-events:none;white-space:nowrap}
-body[data-state=thinking] .stage-tag{color:var(--vi);text-shadow:0 0 8px rgba(155,92,255,.7)}
-body[data-state=speaking] .stage-tag{color:var(--mg);text-shadow:0 0 8px rgba(255,61,242,.6)}
-.stage-l,.stage-r{position:absolute;top:8px;pointer-events:none}.stage-l{left:12px}.stage-r{right:12px;text-align:right}
-body.typing .stage-tag,body.typing .stage-l,body.typing .stage-r{display:none}
-
-/* Chat */
-.chat{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 12px 8px;display:flex;flex-direction:column;gap:10px;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16px);mask-image:linear-gradient(to bottom,transparent 0,#000 16px);scrollbar-width:thin;scrollbar-color:rgba(0,240,255,.3) transparent}
-.msg{max-width:88%;padding:8px 11px 10px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:rise .28s ease-out both;position:relative;word-wrap:break-word;overflow-wrap:anywhere}
-.msg.bubu{align-self:flex-start;border-top-left-radius:4px;box-shadow:0 0 18px rgba(0,240,255,.06),inset 0 0 0 1px rgba(0,240,255,.03)}
-.msg.user{align-self:flex-end;border-top-right-radius:4px;border-color:var(--line2);background:linear-gradient(135deg,rgba(155,92,255,.20),rgba(12,20,42,.55))}
-.msg.err{border-color:rgba(255,90,122,.5)}.msg.err .body{color:#ffb4c3}
-.msg.flash{animation:flash 1.2s}
-.meta{display:flex;align-items:center;gap:8px;margin-bottom:4px;font:500 8.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.who{color:var(--cy);font-weight:700}.user .who{color:var(--vi)}
-.tag{color:var(--dim);border:1px solid rgba(255,255,255,.1);padding:1px 5px;border-radius:3px}
-.time{color:var(--dim);margin-left:auto}
-.mini{color:var(--dim);font:600 8.5px var(--mono);letter-spacing:.1em;padding:1px 4px;border:1px solid rgba(0,240,255,.25);border-radius:3px}
-.mini:active{color:var(--cy)}
-.body{font-size:14.5px;line-height:1.48;white-space:pre-wrap}
-.body code{font-family:var(--mono);font-size:12.5px;background:rgba(0,240,255,.09);padding:1px 4px;border-radius:4px}
-.body.typing::after{content:"▍";color:var(--cy);animation:blink .7s steps(2) infinite;margin-left:1px}
-.thumb{display:block;max-width:120px;max-height:90px;border-radius:8px;border:1px solid var(--line);margin:2px 0 6px}
-.dots{display:inline-flex;gap:5px;padding:5px 0}.dots i{width:6px;height:6px;border-radius:50%;background:var(--vi);animation:dot 1s infinite ease-in-out}
-.dots i:nth-child(2){animation-delay:.15s;background:var(--cy)}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-@keyframes flash{0%,60%{box-shadow:0 0 0 2px var(--cy),0 0 24px var(--cy)}}
-
-/* Composer / wave */
-.composer{display:flex;align-items:center;gap:8px;padding:6px 12px 6px}
-.composer input{flex:1;min-width:0;height:40px;border-radius:20px;border:1px solid var(--line);background:rgba(8,14,30,.7);padding:0 16px;font-size:16px;outline:0;transition:border-color .2s,box-shadow .2s}
-.composer input:focus{border-color:rgba(0,240,255,.6);box-shadow:0 0 14px rgba(0,240,255,.18)}
-.composer input::placeholder{color:#4d6088}
-.send{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,240,255,.4);display:grid;place-items:center;color:var(--cy);background:rgba(0,240,255,.08);flex:none}
-.send:active{background:rgba(0,240,255,.25)}.send:disabled{opacity:.35}
-.chip{position:relative;flex:none;width:40px;height:40px}
-.chip img{width:40px;height:40px;object-fit:cover;border-radius:10px;border:1px solid var(--vi)}
-.chip button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--bg2);border:1px solid var(--vi);font-size:10px;line-height:16px}
-.chip[hidden]{display:none}
-.wavebar{position:relative;height:38px;margin:0 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line2)}
-#wave{position:absolute;inset:0;width:100%;height:100%}
-.wl{position:absolute;left:2px;top:2px}.wr{position:absolute;right:2px;top:2px}
-
-/* Dock */
-.dock{position:relative;display:grid;grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;align-items:end;padding:6px 6px calc(8px + var(--sab));
-  border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(10,17,36,.85),rgba(5,8,17,.97));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 2px;color:var(--dim);font:600 8.5px var(--mono);letter-spacing:.07em;transition:color .2s;white-space:nowrap}
-.tab svg,.mic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.tab.active{color:var(--cy)}.tab.active svg{filter:drop-shadow(0 0 5px var(--cy))}
-.tab.active::after{content:"";width:16px;height:2px;background:var(--cy);box-shadow:0 0 8px var(--cy);border-radius:2px}
-.micwrap{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--cy);font:600 8.5px var(--mono);letter-spacing:.12em}
-.mic{position:relative;width:62px;height:62px;border-radius:50%;margin-top:-26px;border:1px solid rgba(0,240,255,.55);color:#eaffff;display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 38%,rgba(0,240,255,.30),rgba(155,92,255,.20) 62%,rgba(5,8,17,.95));
-  box-shadow:0 0 22px rgba(0,240,255,.35),inset 0 0 16px rgba(155,92,255,.4);transition:transform .15s,box-shadow .3s,border-color .3s}
-.mic:active{transform:scale(.93)}
-.mic svg{width:26px;height:26px;stroke-width:1.7}
-.mic::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(0,240,255,.35);animation:spin 14s linear infinite}
-.mic::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--cy);opacity:0;pointer-events:none}
-.mic.on{border-color:var(--mg);box-shadow:0 0 32px var(--cy),0 0 60px rgba(255,61,242,.35),inset 0 0 18px rgba(255,61,242,.5)}
-.mic.on::after{animation:ping 1.3s ease-out infinite}
-body[data-state=thinking] .mic{border-color:var(--vi);box-shadow:0 0 26px var(--vi),inset 0 0 16px rgba(155,92,255,.6)}
-@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.7);opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* Sheets */
-.scrim{position:fixed;inset:0;background:rgba(2,4,10,.6);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:min(100%,680px);max-height:88vh;max-height:88dvh;z-index:30;display:flex;flex-direction:column;
-  transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden;
-  background:linear-gradient(180deg,rgba(14,22,46,.97),rgba(6,10,22,.99));border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 50px rgba(0,240,255,.12)}
-.sheet.open{transform:none;visibility:visible}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.sheet-h b{font:700 11px var(--mono);letter-spacing:.2em;color:var(--cy)}
-.x{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);color:var(--dim)}
-.sheet-b{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px calc(18px + var(--sab))}
-.sec{font:700 9px var(--mono);letter-spacing:.22em;color:var(--vi);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
-.sec::after{content:"";flex:1;height:1px;background:var(--line2)}.sec:first-child{margin-top:2px}
-.fld{display:block;margin-bottom:10px}.fld>span{display:block;font:500 9px var(--mono);letter-spacing:.14em;color:var(--dim);margin-bottom:4px;text-transform:uppercase}
-.inp{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(5,9,20,.8);padding:0 12px;font-size:16px;outline:0}
-.inp:focus{border-color:rgba(0,240,255,.6)}
-.row{display:flex;gap:8px;align-items:center}.row>.inp{flex:1}
-.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13.5px}
-.tg small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
-.sw{position:relative;width:44px;height:24px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer;z-index:1}
-.sw i{position:absolute;inset:0;border-radius:12px;background:#111a33;border:1px solid var(--line);transition:.2s}
-.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:.2s}
-.sw input:checked+i{background:rgba(0,240,255,.2);border-color:var(--cy)}.sw input:checked+i::after{transform:translateX(20px);background:var(--cy);box-shadow:0 0 8px var(--cy)}
-.btn{height:38px;padding:0 14px;border-radius:10px;border:1px solid rgba(0,240,255,.35);color:var(--cy);background:rgba(0,240,255,.06);font:700 10px var(--mono);letter-spacing:.12em;flex:none}
-.btn:active{background:rgba(0,240,255,.22)}.btn.v{border-color:rgba(155,92,255,.5);color:#c7adff;background:rgba(155,92,255,.08)}
-.btn.d{border-color:rgba(255,90,122,.5);color:#ff90a8;background:rgba(255,90,122,.07)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
-.note{font-size:11px;color:var(--dim);line-height:1.5;margin-top:8px}
-.srch{margin-bottom:10px}.acts{display:flex;gap:8px;margin-bottom:12px;align-items:center}.acts .micro{margin-left:auto}
-.tl-day{font:700 9px var(--mono);letter-spacing:.2em;color:var(--vi);margin:14px 0 6px}
-.tl-i{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:rgba(10,17,36,.6)}
-.tl-i.u{border-color:var(--line2)}
-.tl-i .m{display:flex;gap:8px;font:500 8.5px var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:3px}.tl-i .m b{color:var(--cy)}.tl-i.u .m b{color:var(--vi)}
-.tl-i p{margin:0;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-mark{background:rgba(0,240,255,.25);color:#fff;border-radius:2px}
-.empty{text-align:center;color:var(--dim);font:500 11px var(--mono);letter-spacing:.1em;padding:30px 0}
-.vprev{height:210px;border:1px dashed var(--line2);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:rgba(5,9,20,.6);margin-bottom:12px;position:relative}
-.vprev img{max-width:100%;max-height:100%;object-fit:contain}
-.vprev .micro{position:absolute}.vprev img[hidden]{display:none}
-
-/* Toast */
-.toast{position:fixed;left:50%;top:calc(var(--sat) + 52px);transform:translate(-50%,-14px);max-width:min(92vw,520px);z-index:60;padding:9px 14px;border-radius:12px;font-size:12.5px;line-height:1.4;
-  background:rgba(10,17,36,.95);border:1px solid var(--cy);box-shadow:0 0 22px rgba(0,240,255,.25);opacity:0;pointer-events:none;transition:.25s;text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}.toast.err{border-color:var(--err);box-shadow:0 0 22px rgba(255,90,122,.25)}
-@media (max-width:480px){.msg{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}}
-@media (prefers-reduced-motion:reduce){.mic::before,.dot{animation:none}}
+.cursor{display:inline-block;width:6px;height:12px;background:var(--cyan);margin-left:2px;animation:blink 0.8s infinite;}
+.hud-input-bar{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;
+  background:rgba(8,15,30,0.9);border:1px solid rgba(0,240,255,0.25);
+  border-radius:10px;backdrop-filter:blur(10px);
+}
+.hud-input-bar input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:#fff;font-family:var(--font-body);font-size:15px;
+}
+.hud-input-bar input::placeholder{color:var(--text-dim);font-family:var(--font-mono);font-size:12px;}
+.icon-btn{
+  background:transparent;border:none;color:var(--cyan);
+  width:36px;height:36px;display:grid;place-items:center;border-radius:8px;cursor:pointer;
+}
+.icon-btn:active{transform:scale(0.92);background:rgba(0,240,255,0.1);}
+.send-btn{background:rgba(0,240,255,0.15);border:1px solid var(--cyan);}
+.send-btn svg{fill:var(--cyan);}
+.audio-bar-box{
+  height:18px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 8px;font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
+}
+.audio-bar-canvas{width:65%;height:14px;}
+.dock{
+  display:flex;justify-content:space-around;align-items:center;
+  background:rgba(4,9,20,0.95);border-top:1px solid rgba(0,240,255,0.2);
+  padding:6px 4px 8px;backdrop-filter:blur(15px);position:relative;z-index:10;
+}
+.dock-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--text-dim);cursor:pointer;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  padding:4px 10px;border-radius:6px;transition:all 0.2s;position:relative;
+}
+.dock-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;transition:stroke 0.2s;}
+.dock-item.active{color:var(--cyan);}
+.dock-item.active svg{stroke:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));}
+.dock-item.active::after{
+  content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);border-radius:2px;
+}
+.mic-orb-btn{
+  position:relative;top:-12px;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#00f0ff,#004466 70%);
+  border:2px solid var(--cyan);box-shadow:0 0 20px var(--cyan-glow);
+  display:grid;place-items:center;cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.mic-orb-btn svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;}
+.mic-orb-btn.listening{
+  background:radial-gradient(circle at 30% 30%,#ff0055,#660022 70%);
+  border-color:var(--magenta);box-shadow:0 0 25px var(--magenta-glow);
+  animation:orbPulse 0.9s infinite alternate;
+}
+.mic-orb-btn.loop-active{
+  border-color:var(--green);box-shadow:0 0 22px rgba(0,255,136,0.6);
+}
+.panel-view{
+  padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px;user-select:text;
+}
+.panel-card{
+  background:var(--bg-panel);border:1px solid rgba(0,240,255,0.2);
+  border-radius:10px;padding:14px;backdrop-filter:blur(10px);
+}
+.panel-title{
+  font-family:var(--font-hud);font-size:12px;color:var(--cyan);
+  letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.panel-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.panel-field label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);}
+.panel-field input,.panel-field select,.panel-field textarea{
+  background:rgba(3,7,18,0.7);border:1px solid rgba(0,240,255,0.25);
+  border-radius:6px;padding:8px 10px;color:#fff;font-family:var(--font-mono);
+  font-size:12px;outline:none;
+}
+.panel-field input:focus,.panel-field select:focus{
+  border-color:var(--cyan);box-shadow:0 0 8px var(--cyan-glow);
+}
+.btn-primary{
+  background:rgba(0,240,255,0.15);border:1px solid var(--cyan);
+  color:var(--cyan);font-family:var(--font-hud);font-size:11px;
+  letter-spacing:1px;padding:10px;border-radius:6px;cursor:pointer;
+  display:flex;justify-content:center;align-items:center;gap:8px;
+}
+.btn-primary:active{background:var(--cyan);color:#000;}
+.btn-danger{
+  background:rgba(255,0,85,0.15);border:1px solid var(--magenta);
+  color:var(--magenta);font-family:var(--font-hud);font-size:11px;
+  letter-spacing:1px;padding:10px;border-radius:6px;cursor:pointer;
+}
+.toast{
+  position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:rgba(4,10,24,0.95);border:1px solid var(--cyan);
+  padding:8px 16px;border-radius:20px;font-family:var(--font-mono);font-size:11px;
+  color:var(--cyan);box-shadow:0 0 15px var(--cyan-glow);z-index:999;
+  opacity:0;pointer-events:none;transition:all 0.25s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes orbPulse{0%{transform:scale(1);}100%{transform:scale(1.12);}}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes slideIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
-<body data-state="idle">
-<div id="app">
-  <header class="hud">
-    <div class="hud-l">
-      <div class="hud-title"><i class="dot"></i><b>BUBU AI</b><span>//</span><em id="hudTxt" style="font-style:normal">QUANTUM CONNECTED</em></div>
-      <div class="micro" id="microL" style="margin-top:4px">STATE:IDLE · KEY:— · VOX:WEB</div>
+<body>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div id="toast" class="toast">SYSTEM INITIALIZED</div>
+
+<div class="app-frame">
+  <header class="hud-header">
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <div>
+        <div class="brand-title">BUBU AI <span style="font-size:10px;color:var(--cyan)">// QUANTUM</span></div>
+        <div class="brand-sub" id="hdr-state">STATE:IDLE &bull; SEARCH:LIVE</div>
+      </div>
     </div>
-    <div class="hud-r">
-      <div class="tm" id="tm"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="micro" id="microR">LAT --ms</div>
+    <div class="telemetry">
+      <span>WEB:<b id="hdr-search" style="color:var(--green)">ONLINE</b></span>
+      <span>VOX:<b id="hdr-vox-mode">TAP</b></span>
     </div>
   </header>
 
-  <section class="stage" id="stage">
-    <canvas id="core" aria-label="Orbital core visualization"></canvas>
-    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
-    <div class="micro stage-l">ORB // v2.5<br>DRAG TO ROTATE</div>
-    <div class="micro stage-r" id="stageR">HARMONIC 0.00</div>
-    <div class="stage-tag" id="stateTag">IDLE // BREATHING ORBIT</div>
-  </section>
+  <main class="views-container">
+    <section id="view-neural" class="view active">
+      <div class="core-stage">
+        <canvas id="core-canvas"></canvas>
+        <div class="reticle"></div>
+        <div class="core-hud-overlay">
+          <div class="hud-corner top-left">ORB // V2.8<br>LIVE WEB GROUNDING</div>
+          <div class="hud-corner top-right" id="core-fps">SEARCH: ACTIVE<br>VOX: AUTO-LOOP</div>
+          <div class="hud-corner bottom">
+            <div class="pulse"></div>
+            <span id="core-status-text">IDLE // TAP MIC FOR HANDS-FREE</span>
+          </div>
+        </div>
+      </div>
 
-  <main class="chat" id="chat" aria-live="polite"></main>
+      <div class="chat-stream" id="chat-stream">
+        <div class="msg bubu">
+          <div class="msg-meta"><span class="msg-badge">BUBU</span><span>BOOT</span></div>
+          <div class="msg-bubble">Salaam boss! Bubu live internet search aur continuous hands-free voice ke sath taiyar hai. Mic dabao aur baat shuru karo!</div>
+        </div>
+      </div>
 
-  <form class="composer" id="composer" autocomplete="off">
-    <div class="chip" id="attChip" hidden><img id="attImg" alt="attachment"><button type="button" id="attX" aria-label="Remove image">✕</button></div>
-    <input id="txt" type="text" placeholder="Likho ya mic dabao…" enterkeyhint="send" autocapitalize="sentences" aria-label="Message">
-    <button class="send" id="sendBtn" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-  </form>
+      <div class="audio-bar-box">
+        <span>VOX // SPECTRUM</span>
+        <canvas class="audio-bar-canvas" id="audio-canvas"></canvas>
+        <span id="audio-pwr">00%</span>
+      </div>
 
-  <div class="wavebar"><canvas id="wave"></canvas><span class="micro wl" id="wl">VOX // SIM</span><span class="micro wr" id="wr">00%</span></div>
+      <div class="hud-input-bar">
+        <input type="text" id="user-input" placeholder="Kuch bhi pucho ya mic dabao..." autocomplete="off" />
+        <button class="icon-btn" id="attach-btn" title="Attach Vision">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </button>
+        <input type="file" id="camera-file" accept="image/*" capture="environment" style="display:none;" />
+        <button class="icon-btn send-btn" id="send-btn" title="Transmitting">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="view-timeline" class="view panel-view">
+      <div class="panel-card">
+        <div class="panel-title">TIMELINE ARCHIVES</div>
+        <div id="timeline-list" style="display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow-y:auto;font-family:var(--font-mono);font-size:12px;"></div>
+      </div>
+      <button class="btn-danger" id="clear-history-btn">PURGE ARCHIVES</button>
+    </section>
+
+    <section id="view-vision" class="view panel-view">
+      <div class="panel-card">
+        <div class="panel-title">OPTICAL NEURAL FEED</div>
+        <div style="position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--cyan);min-height:220px;background:#000;display:grid;place-items:center;">
+          <video id="live-video" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover;display:none;"></video>
+          <canvas id="snapshot-canvas" style="display:none;"></canvas>
+          <div id="vision-placeholder" style="color:var(--text-dim);font-family:var(--font-mono);font-size:12px;text-align:center;padding:20px;">
+            CAMERA OFFLINE<br><span style="color:var(--cyan)">INITIALIZE SENSORS BELOW</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+          <button class="btn-primary" id="btn-start-cam">ACTIVATE CAM</button>
+          <button class="btn-primary" id="btn-capture-cam" style="border-color:var(--magenta);color:var(--magenta);">ANALYZE FEED</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-system" class="view panel-view">
+      <div class="panel-card">
+        <div class="panel-title">NEURAL API CONFIGURATION</div>
+        <div class="panel-field">
+          <label>GEMINI API KEY</label>
+          <input type="password" id="cfg-gemini-key" placeholder="AIzaSy..." />
+        </div>
+        <div class="panel-field">
+          <label>PRIMARY GEMINI MODEL</label>
+          <select id="cfg-gemini-model">
+            <option value="gemini-flash-lite-latest" selected>gemini-flash-lite-latest (Super Fast + Web Search)</option>
+            <option value="gemini-flash-latest">gemini-flash-latest (Standard)</option>
+            <option value="gemini-pro-latest">gemini-pro-latest (Deep Research)</option>
+          </select>
+        </div>
+        <div class="panel-field">
+          <label>GOOGLE LIVE WEB SEARCH</label>
+          <select id="cfg-search-enabled">
+            <option value="true" selected>ENABLED (Real-time Internet & Sources)</option>
+            <option value="false">DISABLED (Offline Knowledge Only)</option>
+          </select>
+        </div>
+        <div class="panel-field">
+          <label>ELEVENLABS API KEY (OPTIONAL)</label>
+          <input type="password" id="cfg-eleven-key" placeholder="Optional" />
+        </div>
+        <div class="panel-field">
+          <label>ELEVENLABS VOICE ID</label>
+          <input type="text" id="cfg-eleven-voice" value="21m00Tcm4TlvDq8ikWAM" />
+        </div>
+        <button class="btn-primary" id="cfg-save-btn" style="margin-top:8px;">SAVE KEYS & CONFIG</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">BUBU SYSTEM PROMPT</div>
+        <div class="panel-field">
+          <textarea id="cfg-sys-prompt" rows="4">You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. When asked for live info, facts, news or prices, fetch fresh internet data and provide exact info cleanly.</textarea>
+        </div>
+        <button class="btn-primary" id="cfg-prompt-save-btn">UPDATE PERSONALITY</button>
+      </div>
+    </section>
+  </main>
 
   <nav class="dock">
-    <button class="tab active" data-tab="chat"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.8 8.3l3 8M16.6 7.8l-3.7 8.6M8 7h8"/></svg>NEURAL LINK</button>
-    <button class="tab" data-tab="timeline"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>TIMELINE</button>
-    <div class="micwrap"><button class="mic" id="micBtn" aria-label="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>MIC</div>
-    <button class="tab" data-tab="vision"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="3" r="3"/></svg>VISION</button>
-    <button class="tab" data-tab="system"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>SYSTEM</button>
+    <button class="dock-item active" data-tab="neural">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg>
+      <span>NEURAL</span>
+    </button>
+    <button class="dock-item" data-tab="timeline">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>TIMELINE</span>
+    </button>
+    <button class="mic-orb-btn" id="dock-mic" title="Hands-Free Voice Loop">
+      <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/></svg>
+    </button>
+    <button class="dock-item" data-tab="vision">
+      <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>VISION</span>
+    </button>
+    <button class="dock-item" data-tab="system">
+      <svg viewBox="0 0 24 24"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/></svg>
+      <span>SYSTEM</span>
+    </button>
   </nav>
 </div>
 
-<div class="scrim" id="scrim"></div>
-
-<!-- TIMELINE -->
-<section class="sheet" id="sh-timeline" role="dialog" aria-label="Timeline">
-  <div class="sheet-h"><b>TIMELINE // SESSION LOG</b><button class="x" data-close aria-label="Close">✕</button></div>
-  <div class="sheet-b">
-    <input class="inp srch" id="tlSearch" type="search" placeholder="Search memory…" aria-label="Search timeline">
-    <div class="acts"><button class="btn" id="tlExport">EXPORT JSON</button><button class="btn d" id="tlClear">CLEAR</button><span class="micro" id="tlCount">0 RECORDS</span></div>
-    <div id="tlList"></div>
-  </div>
-</section>
-
-<!-- VISION -->
-<section class="sheet" id="sh-vision" role="dialog" aria-label="Vision">
-  <div class="sheet-h"><b>VISION // OPTICAL INPUT</b><button class="x" data-close aria-label="Close">✕</button></div>
-  <div class="sheet-b">
-    <div class="vprev"><span class="micro" id="vEmpty">NO IMAGE ATTACHED</span><img id="vImg" alt="preview" hidden></div>
-    <div class="grid">
-      <button class="btn" id="vCam">📷 CAMERA</button>
-      <button class="btn v" id="vGal">🖼 GALLERY</button>
-      <button class="btn d" id="vClr">REMOVE</button>
-    </div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="vGo" style="flex:1">ANALYZE NOW ▶</button><button class="btn v" data-close>DONE</button></div>
-    <p class="note">The image is resized on-device (max 1024px) and sent to Gemini together with your next message. Type a question first, or tap ANALYZE NOW.</p>
-    <input type="file" accept="image/*" capture="environment" id="fCam" hidden>
-    <input type="file" accept="image/*" id="fGal" hidden>
-  </div>
-</section>
-
-<!-- SYSTEM -->
-<section class="sheet" id="sh-system" role="dialog" aria-label="System">
-  <div class="sheet-h"><b>SYSTEM // CONFIGURATION</b><button class="x" data-close aria-label="Close">✕</button></div>
-  <div class="sheet-b">
-    <div class="sec">GEMINI CORE</div>
-    <label class="fld"><span>Gemini API Key</span><div class="row"><input class="inp" id="fGem" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button class="btn" type="button" data-eye="fGem">SHOW</button></div></label>
-    <label class="fld"><span>Model</span><div class="row"><input class="inp" id="fModel" list="models" autocomplete="off" spellcheck="false" placeholder="gemini-flash-latest"><button class="btn v" type="button" id="btnDetect">AUTO DETECT</button></div><datalist id="models"><option value="gemini-flash-latest"><option value="gemini-flash-lite-latest"><option value="gemini-pro-latest"><option value="gemma-4-26b-a4b-it"></datalist></label>
-    <div class="tg"><div>Roman Urdu mode<small>Default replies in Roman Urdu (matches you if you write English)</small></div><label class="sw"><input type="checkbox" id="fUrdu"><i></i></label></div>
-
-    <div class="sec">VOICE OUTPUT</div>
-    <div class="tg"><div>Speak replies (TTS)<small>ElevenLabs if configured, else browser voice</small></div><label class="sw"><input type="checkbox" id="fTts"><i></i></label></div>
-    <label class="fld" style="margin-top:10px"><span>ElevenLabs API Key</span><div class="row"><input class="inp" id="fElKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…"><button class="btn" type="button" data-eye="fElKey">SHOW</button></div></label>
-    <label class="fld"><span>ElevenLabs Voice ID</span><input class="inp" id="fElVoice" autocomplete="off" spellcheck="false" placeholder="e.g. 21m00Tcm4TlvDq8ikWAM"></label>
-    <label class="fld"><span>ElevenLabs Model</span><select class="inp" id="fElModel"><option value="eleven_multilingual_v2">eleven_multilingual_v2 (quality)</option><option value="eleven_flash_v2_5">eleven_flash_v2_5 (fast)</option><option value="eleven_turbo_v2_5">eleven_turbo_v2_5</option></select></label>
-
-    <div class="sec">VOICE INPUT</div>
-    <label class="fld"><span>Recognition language</span><select class="inp" id="fStt"><option value="en-IN">English (India) — best for Roman Urdu</option><option value="ur-PK">Urdu (Pakistan)</option><option value="hi-IN">Hindi (India)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></label>
-    <div class="tg"><div>Live mic waveform<small>Turn OFF if mic recognition fails on your Android phone</small></div><label class="sw"><input type="checkbox" id="fViz"><i></i></label></div>
-
-    <div class="sec">DIAGNOSTICS</div>
-    <div class="grid">
-      <button class="btn" data-test="idle">IDLE</button><button class="btn" data-test="listening">LISTENING</button>
-      <button class="btn v" data-test="thinking">THINKING</button><button class="btn v" data-test="speaking">SPEAKING</button>
-      <button class="btn" id="tWake">WAKE TEST</button><button class="btn" id="tVoice">VOICE TEST</button>
-      <button class="btn v" id="tGem">GEMINI PING</button><button class="btn d" id="tWipe">WIPE KEYS</button>
-    </div>
-  </div>
-</section>
-
-<div class="toast" id="toast" role="status"></div>
-
 <script>
-(()=>{'use strict';
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const clamp=(v,a,b)=>v<a?a:v>b?b:v, TAU=Math.PI*2;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const pad=n=>String(n).padStart(2,'0');
-const fmtT=ts=>{const d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
-const fmtD=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-          set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage blocked/full','err')}}};
+/* BUBU AI ENGINE */
+const BUBU_STATE = { IDLE:'IDLE', LISTENING:'LISTENING', THINKING:'THINKING', SPEAKING:'SPEAKING' };
+let currentState = BUBU_STATE.IDLE;
+let isHandsFreeLoop = false; // Continuous Siri/ChatGPT style voice loop
 
-/* ================= SETTINGS ================= */
-const DEF={gemKey:'',model:'gemini-flash-latest',urdu:true,tts:true,elKey:'',elVoice:'',elModel:'eleven_multilingual_v2',sttLang:'en-IN',micViz:!/Android/i.test(navigator.userAgent)};
-let S=Object.assign({},DEF,LS.get('bubu.settings',{}));
-if(!S.model || S.model.includes('1.5') || S.model.includes('2.0') || S.model.includes('2.5') || S.model.includes('tts')) {
-  S.model = 'gemini-flash-latest';
-  LS.set('bubu.settings', S);
-}
-let history=LS.get('bubu.history',[]);
-const saveHist=()=>{if(history.length>400)history=history.slice(-400);LS.set('bubu.history',history)};
+const DEFAULT_MODELS = [
+  'gemini-flash-lite-latest',
+  'gemini-flash-latest',
+  'gemini-pro-latest'
+];
 
-/* ================= TOAST ================= */
-let toastT;function toast(msg,type){const t=$('#toast');t.textContent=msg;t.className='toast on'+(type==='err'?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),type==='err'?5200:2800)}
-
-/* ================= STATE ================= */
-let state='idle',busy=false,lastLat=null;
-const STATE_TXT={idle:'IDLE // BREATHING ORBIT',listening:'LISTENING // CAPTURE',thinking:'THINKING // COMPUTING',speaking:'SPEAKING // VOX LINK'};
-function setState(s){if(state===s)return;state=s;document.body.dataset.state=s;$('#stateTag').textContent=STATE_TXT[s];$('#micBtn').classList.toggle('on',s==='listening');updateHud()}
-let forceT;function forceState(s,ms=4000){clearTimeout(forceT);setState(s);forceT=setTimeout(()=>{if(state===s)setState('idle')},ms)}
-
-/* ================= AUDIO ENGINE ================= */
-const AU={ctx:null,an:null,td:null,fd:null,micSrc:null,micStream:null,src:null,live:false,
- ensure(){
-  if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
-   this.ctx=new C();this.an=this.ctx.createAnalyser();this.an.fftSize=256;this.an.smoothingTimeConstant=.75;
-   this.td=new Uint8Array(this.an.fftSize);this.fd=new Uint8Array(this.an.frequencyBinCount);}
-  if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});
-  return this.ctx;},
- attachMic(stream){const c=this.ensure();if(!c)return;this.detachMic();this.micStream=stream;this.micSrc=c.createMediaStreamSource(stream);this.micSrc.connect(this.an);this.live=true},
- detachMic(){if(this.micSrc){try{this.micSrc.disconnect()}catch(e){}this.micSrc=null}
-  if(this.micStream){this.micStream.getTracks().forEach(t=>t.stop());this.micStream=null}
-  if(!this.src)this.live=false},
- decode(ab){const c=this.ensure();return new Promise((res,rej)=>c.decodeAudioData(ab,res,rej))},
- play(buf){return new Promise(res=>{const c=this.ensure();const s=c.createBufferSource();s.buffer=buf;s.connect(this.an);s.connect(c.destination);
-   this.src=s;this.live=true;s.onended=()=>{if(this.src===s){this.src=null;this.live=!!this.micSrc}res()};s.start(0)})},
- stop(){if(this.src){const s=this.src;this.src=null;s.onended=null;try{s.stop()}catch(e){}try{s.disconnect()}catch(e){}this.live=!!this.micSrc}}
+let appConfig = {
+  geminiKey: localStorage.getItem('bubu_gemini_key') || '',
+  geminiModel: localStorage.getItem('bubu_gemini_model') || 'gemini-flash-lite-latest',
+  searchEnabled: localStorage.getItem('bubu_search_enabled') !== 'false',
+  elevenKey: localStorage.getItem('bubu_eleven_key') || '',
+  elevenVoice: localStorage.getItem('bubu_eleven_voice') || '21m00Tcm4TlvDq8ikWAM',
+  systemPrompt: localStorage.getItem('bubu_prompt') || 'You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. Keep answers crisp, direct and energetic.'
 };
-let level=0,sim={kick:0};
-function simLevel(t){
- switch(state){
-  case 'listening':return .22+.16*Math.abs(Math.sin(t*5.3)*Math.sin(t*2.1))+.05*Math.sin(t*13);
-  case 'thinking':return .28+.12*Math.sin(t*9)+.05*Math.sin(t*23);
-  case 'speaking':return .2+.35*Math.abs(Math.sin(t*7.1)*Math.sin(t*3.3))+sim.kick*.4;
-  default:return .06+.03*Math.sin(t*1.3);}}
-function updateLevel(dt,t){
- let tg;
- if(AU.live&&AU.an){AU.an.getByteTimeDomainData(AU.td);let s=0;for(let i=0;i<AU.td.length;i++){const v=(AU.td[i]-128)/128;s+=v*v}
-  tg=Math.min(1,Math.sqrt(s/AU.td.length)*3.4);AU.an.getByteFrequencyData(AU.fd)}
- else tg=clamp(simLevel(t),0,1);
- sim.kick=Math.max(0,sim.kick-dt*3);
- level+=(tg-level)*(1-Math.exp(-dt*(tg>level?18:7)));
+
+let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
+let isProcessing = false;
+let pendingImageBase64 = null;
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
 }
 
-/* ================= CANVAS CORE ================= */
-const core={cv:$('#core'),w:0,h:0,R:0,yaw:0,pitch:.42,inert:0,kick:0,drag:false};
-core.g=core.cv.getContext('2d');
-let dprBase=Math.min(window.devicePixelRatio||1,2),dprScale=1,quality=1,dpr=dprBase;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches?.5:1;
-const TG={
- idle:     {radius:.62,spin:.22,wave:.035,gain:.15,pulse:0,bias:0,  biasAmt:0,  osc:0,glow:.45,bright:.78,breathe:.05},
- listening:{radius:.80,spin:.50,wave:.05, gain:.35,pulse:1,bias:0,  biasAmt:1,  osc:0,glow:.85,bright:1,  breathe:.02},
- thinking: {radius:.58,spin:3.0,wave:.09, gain:.10,pulse:0,bias:0,  biasAmt:1,  osc:1,glow:.95,bright:1,  breathe:.03},
- speaking: {radius:.70,spin:.70,wave:.04, gain:.55,pulse:.5,bias:.8,biasAmt:.55,osc:0,glow:1,  bright:1,  breathe:.01}};
-const P=Object.assign({},TG.idle);
-const NPAL=14,SPR=[],STR=[];
-(function(){const A=[0,240,255],B=[155,92,255],C=[255,61,242];
- for(let i=0;i<NPAL;i++){const m=i/(NPAL-1);let a,b,k;if(m<.5){a=A;b=B;k=m*2}else{a=B;b=C;k=(m-.5)*2}
-  const r=Math.round(a[0]+(b[0]-a[0])*k),g=Math.round(a[1]+(b[1]-a[1])*k),bl=Math.round(a[2]+(b[2]-a[2])*k);
-  STR.push(`rgb(${r},${g},${bl})`);
-  const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);
-  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,`rgba(${r},${g},${bl},.95)`);gr.addColorStop(.4,`rgba(${r},${g},${bl},.28)`);gr.addColorStop(1,`rgba(${r},${g},${bl},0)`);
-  x.fillStyle=gr;x.fillRect(0,0,64,64);SPR.push(c)}})();
+function updateHUDState(state){
+  currentState = state;
+  const sub = document.getElementById('hdr-state');
+  const coreSub = document.getElementById('core-status-text');
+  const micBtn = document.getElementById('dock-mic');
 
-const mulInto=(o,a,b)=>{for(let r=0;r<3;r++)for(let c=0;c<3;c++)o[r*3+c]=a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c]};
-const rotX=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]};
-const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]};
-const rotZ=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
-const RINGS=[],RN=6,SEGMAX=64;
-for(let i=0;i<RN;i++){const T=new Float32Array(9),tmp=new Float32Array(9);
- mulInto(tmp,rotX(.35+i*.52),rotY(i*.9));mulInto(T,tmp,rotZ(i*.35));
- const n=26,off=[],big=[];for(let j=0;j<n;j++){off.push(j/n*TAU+(Math.random()-.5)*.18);big.push(j%7===0)}
- RINGS.push({T,M:new Float32Array(9),rf:.60+i*.085,n,off,big,sp:(i%2?-1:1)*(.45+i*.08),ang:Math.random()*TAU,base:i%2?.5:0})}
-const SHELLMAX=80,SHELL=[];for(let i=0;i<SHELLMAX;i++){const y=1-2*(i+.5)/SHELLMAX,r=Math.sqrt(1-y*y),th=i*2.399963;SHELL.push({x:Math.cos(th)*r,y,z:Math.sin(th)*r,lon:th,lat:Math.asin(y)})}
-const DUSTN=36,DUST=[];for(let i=0;i<DUSTN;i++){const u=Math.random()*2-1,th=Math.random()*TAU,r=Math.sqrt(1-u*u),d=1.1+Math.random()*.7;DUST.push({x:Math.cos(th)*r*d,y:u*d,z:Math.sin(th)*r*d,s:Math.random()})}
-const G=new Float32Array(9),G2=new Float32Array(9);
-let _x=0,_y=0,_z=0,_s=1,FOC=1;
-function p3(M,x,y,z){_x=M[0]*x+M[1]*y+M[2]*z;_y=M[3]*x+M[4]*y+M[5]*z;_z=M[6]*x+M[7]*y+M[8]*z;_s=FOC/(FOC+_z)}
-const palIdx=m=>Math.round(clamp(m,0,1)*(NPAL-1));
+  sub.textContent = `STATE:${state} • SEARCH:LIVE`;
+  
+  if(state === BUBU_STATE.LISTENING){
+    coreSub.textContent = 'LISTENING // SPEAK NOW';
+    micBtn.classList.add('listening');
+  } else if(state === BUBU_STATE.THINKING){
+    coreSub.textContent = 'SEARCHING & COMPUTING // LIVE INTEL';
+    micBtn.classList.remove('listening');
+  } else if(state === BUBU_STATE.SPEAKING){
+    coreSub.textContent = 'SPEAKING // TRANSMITTING AUDIO';
+    micBtn.classList.remove('listening');
+  } else {
+    coreSub.textContent = isHandsFreeLoop ? 'VOICE LOOP ACTIVE // READY' : 'IDLE // TAP MIC FOR HANDS-FREE';
+    micBtn.classList.remove('listening');
+  }
 
-function drawCore(t,dt){
- const g=core.g,T=TG[state],k=1-Math.exp(-dt*3.2);
- for(const key in T)P[key]+=(T[key]-P[key])*k;
- const W=core.w,H=core.h;g.clearRect(0,0,W,H);if(!W)return;
- core.kick=Math.max(0,core.kick-dt*1.4);
- const R=core.R,cx=W/2,cy=H/2;FOC=R*4;
- core.yaw+=(P.spin*RM*dt*.6+core.inert*dt);core.inert*=Math.exp(-dt*2.2);
- if(!core.drag)core.pitch+=(.42+.12*Math.sin(t*.3)-core.pitch)*Math.min(1,dt*.8);
- mulInto(G,rotX(core.pitch),rotY(core.yaw));
- mulInto(G2,rotX(core.pitch*.6+.2),rotY(-core.yaw*1.6));
- const breathe=1+P.breathe*Math.sin(t*(state==='idle'?1.4:3.2));
- const A=P.wave+level*P.gain*.6+core.kick*.12;
- const rad=R*P.radius*breathe;
- g.globalCompositeOperation='lighter';
- const gl=rad*(.95+level*.6);g.globalAlpha=clamp(.32*P.glow*(.6+level),0,.8);
- g.drawImage(SPR[palIdx(.18+P.bias*P.biasAmt*.6)],cx-gl,cy-gl,gl*2,gl*2);
- const pu=P.pulse*(.6+level*.8)+core.kick;
- if(pu>.02){g.lineWidth=dpr*1.2;g.strokeStyle=STR[palIdx(state==='speaking'?.8:0)];
-  for(let q=0;q<2;q++){const ph=(t*.75+q*.5)%1;g.globalAlpha=clamp((1-ph)*.36*pu,0,.7);g.beginPath();g.arc(cx,cy,R*(.72+ph*.62),0,TAU);g.stroke()}}
- if(core.kick>.02){g.globalAlpha=core.kick*.55;g.strokeStyle=STR[2];g.lineWidth=dpr*1.5;g.beginPath();g.arc(cx,cy,R*(.45+(1-core.kick)*1.1),0,TAU);g.stroke()}
- const SN=quality>.9?SHELLMAX:44,shR=R*(.18+.3*P.radius)*breathe;
- for(let i=0;i<SN;i++){const p=SHELL[i];const w=1+A*1.3*Math.sin(4*p.lon+t*2.2)*Math.cos(p.lat*2+t*.7);
-  p3(G2,p.x*shR*w,p.y*shR*w,p.z*shR*w);const sx=cx+_x*_s,sy=cy+_y*_s;
-  const a=clamp(.35+.65*(.5-.5*_z/R),.15,1)*P.bright;const sz=(2.6+level*2.2)*dpr*_s*(1+.5*Math.sin(t*3+i));
-  g.globalAlpha=a*.85;g.drawImage(SPR[palIdx(.15+(i%5)*.07+P.bias*P.biasAmt*.5)],sx-sz,sy-sz,sz*2,sz*2)}
- const SEG=quality>.9?SEGMAX:36;g.lineWidth=dpr;
- for(let i=0;i<RN;i++){const rg=RINGS[i];mulInto(rg.M,G,rg.T);const M=rg.M;
-  rg.ang+=rg.sp*P.spin*RM*dt;
-  const tgt=P.bias*(1-P.osc)+P.osc*.5*(.5+.5*Math.sin(t*5+i*1.1));
-  const idx=palIdx(rg.base+(tgt-rg.base)*P.biasAmt);
-  g.strokeStyle=STR[idx];g.globalAlpha=.3*P.bright;g.beginPath();
-  for(let s=0;s<=SEG;s++){const th=s/SEG*TAU;const w=1+A*(Math.sin(3*th+t*1.8+i)*.6+Math.sin(5*th-t*2.6+i*2)*.4);const r=rad*rg.rf*w;
-   p3(M,r*Math.cos(th),r*Math.sin(th),0);s?g.lineTo(cx+_x*_s,cy+_y*_s):g.moveTo(cx+_x*_s,cy+_y*_s)}
-  g.stroke();
-  const spr=SPR[idx];
-  for(let j=0;j<rg.n;j++){const th=rg.ang+rg.off[j];const w=1+A*(Math.sin(3*th+t*1.8+i)*.6+Math.sin(5*th-t*2.6+i*2)*.4);const r=rad*rg.rf*w;
-   p3(M,r*Math.cos(th),r*Math.sin(th),0);
-   const a=clamp(.3+.7*(.5-.5*_z/R),.12,1)*P.bright;const sz=(rg.big[j]?6.2:3.4)*dpr*_s*(1+level*.55);
-   g.globalAlpha=a;g.drawImage(spr,cx+_x*_s-sz,cy+_y*_s-sz,sz*2,sz*2)}}
- if(quality>.9){const dr=R*.95;for(let i=0;i<DUSTN;i++){const p=DUST[i];p3(G,p.x*dr,p.y*dr,p.z*dr);const sz=(1.6+p.s*1.4)*dpr*_s;
-  g.globalAlpha=.18+.2*Math.sin(t*1.5+i);g.drawImage(SPR[i%2?1:9],cx+_x*_s-sz,cy+_y*_s-sz,sz*2,sz*2)}}
- g.globalAlpha=1;g.globalCompositeOperation='source-over';
-}
-
-(function(){let lx=0,ly=0,sx=0,sy=0,id=null;const cv=core.cv;
- cv.addEventListener('pointerdown',e=>{id=e.pointerId;cv.setPointerCapture(id);core.drag=true;lx=sx=e.clientX;ly=sy=e.clientY;cv.style.cursor='grabbing'});
- cv.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;core.yaw+=dx*.01;core.inert=dx*.6;core.pitch=clamp(core.pitch+dy*.01,-1.2,1.4)});
- const up=e=>{if(e.pointerId!==id)return;core.drag=false;id=null;cv.style.cursor='grab';if(Math.hypot(e.clientX-sx,e.clientY-sy)<6){core.kick=1;sim.kick=1}};
- cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)})();
-
-/* ================= WAVE BAR ================= */
-const wv={cv:$('#wave'),w:0,h:0,bars:new Float32Array(48)};wv.g=wv.cv.getContext('2d');
-function drawWave(t,dt){
- const g=wv.g,W=wv.w,H=wv.h;g.clearRect(0,0,W,H);if(!W)return;
- const mid=H/2,live=AU.live&&AU.an,N=wv.bars.length;
- for(let i=0;i<N;i++){let v;
-  if(live){const bi=Math.floor(Math.pow(i/N,1.4)*AU.fd.length*.75);v=AU.fd[bi]/255}
-  else v=level*(.5+.5*Math.sin(i*.35+t*3))*(.6+.4*Math.sin(i*.11-t*1.7));
-  wv.bars[i]+=(v-wv.bars[i])*.35;
-  const bh=Math.max(1,wv.bars[i]*H*.85*(.4+.6*Math.sin(Math.PI*(i+.5)/N))),x=(i+.5)/N*W;
-  g.globalAlpha=.55;g.fillStyle='#9b5cff';g.fillRect(x-W/N*.3,mid-bh/2,W/N*.6,bh)}
- g.globalAlpha=1;g.lineJoin='round';
- const PTS=72;
- const line=(color,lw,amp,shift,ph)=>{g.strokeStyle=color;g.lineWidth=lw*dpr;g.beginPath();
-  for(let i=0;i<=PTS;i++){const u=i/PTS;let s;
-   if(live){s=(AU.td[Math.min(AU.td.length-1,Math.floor(u*(AU.td.length-1)+shift))]-128)/128*2.2}
-   else s=Math.sin(u*14+t*5+ph)*.5+Math.sin(u*31-t*8+ph*2)*.3+Math.sin(u*5+t*2)*.2;
-   const env=Math.pow(Math.sin(Math.PI*u),.8);
-   const y=mid+s*amp*env*(live?1:level*1.9)*mid*.9+(live?0:Math.sin(u*9+t*2+ph)*.8*dpr*env);
-   i?g.lineTo(u*W,y):g.moveTo(u*W,y)}g.stroke()};
- g.globalCompositeOperation='lighter';
- line('rgba(155,92,255,.8)',1.2,.7,10,1.7);
- line('rgba(0,240,255,.95)',1.6,1,0,0);
- g.globalCompositeOperation='source-over';
-}
-
-/* ================= SIZING / LOOP ================= */
-function sizeCanvas(cv,store){const r=cv.getBoundingClientRect();store.w=Math.max(1,Math.round(r.width*dpr));store.h=Math.max(1,Math.round(r.height*dpr));cv.width=store.w;cv.height=store.h}
-function resizeAll(){dpr=Math.max(1,dprBase*dprScale);sizeCanvas(core.cv,core);core.R=Math.min(core.w,core.h)*.42;sizeCanvas(wv.cv,wv)}
-const ro=new ResizeObserver(()=>resizeAll());ro.observe($('#stage'));ro.observe($('.wavebar'));
-let raf=0,lastT=0,acc=0,accN=0,hudAcc=0;
-const tmBars=$$('#tm i');
-function frame(ts){
- raf=requestAnimationFrame(frame);
- if(ts-lastT<14)return;
- const dt=Math.min(.05,(ts-lastT)/1000);lastT=ts;const t=ts/1000;
- updateLevel(dt,t);drawCore(t,dt);drawWave(t,dt);
- for(let i=0;i<5;i++)tmBars[i].style.transform='scaleY('+clamp(.15+level*1.5*(.55+.45*Math.sin(t*6+i*1.3)),.12,1).toFixed(2)+')';
- hudAcc+=dt;if(hudAcc>.2){hudAcc=0;$('#wr').textContent=pad(Math.round(level*99))+'%';$('#wl').textContent='VOX // '+(AU.live?'LIVE':'SIM');$('#stageR').innerHTML='HARMONIC '+(P.wave+level*P.gain).toFixed(2)+'<br>Q:'+(quality>.9?'HI':'LO')}
- acc+=dt;accN++;if(accN>=90){const avg=acc/accN;acc=accN=0;if(avg>.028&&quality>.9){quality=.6;dprScale=.75;resizeAll()}}
-}
-function startLoop(){if(!raf){lastT=performance.now();raf=requestAnimationFrame(frame)}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else startLoop()});
-
-/* ================= HUD ================= */
-function updateHud(){
- const on=navigator.onLine;document.body.classList.toggle('offline',!on);
- $('#hudTxt').textContent=on?'QUANTUM CONNECTED':'SIGNAL LOST';
- $('#microL').textContent=`STATE:${state.toUpperCase()} · KEY:${S.gemKey?'OK':'—'} · VOX:${S.tts?(S.elKey&&S.elVoice?'11L':'WEB'):'OFF'}`;
- $('#microR').textContent='LAT '+(lastLat==null?'--':lastLat)+'ms';
-}
-addEventListener('online',updateHud);addEventListener('offline',updateHud);
-
-/* ================= CHAT RENDER ================= */
-const chat=$('#chat');let stick=true;
-chat.addEventListener('scroll',()=>{stick=chat.scrollHeight-chat.scrollTop-chat.clientHeight<70},{passive:true});
-const toBottom=()=>{if(stick)chat.scrollTop=chat.scrollHeight};
-const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^\s*[*-]\s+/gm,'• ').replace(/\n/g,'<br>');
-function typewrite(el,text){return new Promise(res=>{
- const plain=text.replace(/\*\*/g,'').replace(/`/g,'');const n=plain.length,dur=clamp(n*20,400,4200),t0=performance.now();let last=-1;
- el.classList.add('typing');
- const step=now=>{const k=Math.min(1,(now-t0)/dur),c=Math.floor(k*n);if(c!==last){last=c;el.textContent=plain.slice(0,c);toBottom()}
-  if(k<1)requestAnimationFrame(step);else{el.classList.remove('typing');el.innerHTML=fmt(text);toBottom();res()}};
- requestAnimationFrame(step)})}
-function renderMsg(m,typed){
- const el=document.createElement('article');el.className='msg '+m.role+(m.error?' err':'');el.dataset.id=m.id;
- el.innerHTML=`<div class="meta"><span class="who">${m.role==='user'?'YOU':'BUBU'}</span>${m.tag?`<span class="tag">${esc(m.tag)}</span>`:''}${m.role==='bubu'&&!m.error&&!m.ephemeral?'<button class="mini" data-act="speak" type="button">▶ VOX</button>':''}<span class="time">${fmtT(m.ts)}</span></div>${m.img?`<img class="thumb" alt="" src="${m.img}">`:''}<div class="body"></div>`;
- chat.appendChild(el);const body=el.querySelector('.body');
- let p=Promise.resolve();
- if(typed)p=typewrite(body,m.text);else body.innerHTML=fmt(m.text);
- toBottom();return p;}
-function addMsg(o,typed){const m=Object.assign({id:uid(),ts:Date.now()},o);if(!m.ephemeral){history.push(m);saveHist()}return {m,done:renderMsg(m,typed)}}
-chat.addEventListener('click',e=>{const b=e.target.closest('[data-act=speak]');if(!b)return;const id=b.closest('.msg').dataset.id;const m=history.find(x=>x.id===id);if(m){AU.ensure();speak(m.text)}});
-function showThinking(){const el=document.createElement('article');el.className='msg bubu';el.id='thinkEl';el.innerHTML='<div class="meta"><span class="who">BUBU</span><span class="tag">PROCESSING</span></div><div class="dots"><i></i><i></i><i></i></div>';chat.appendChild(el);stick=true;toBottom()}
-const hideThinking=()=>{const e=$('#thinkEl');if(e)e.remove()};
-
-/* ================= GEMINI CALL (CLEAN DIRECT) ================= */
-function sysPrompt(){
- const lang=S.urdu?`Default to natural Roman Urdu (Urdu written in Latin letters, e.g. "Bilkul boss, abhi kar deta hoon."). If the user clearly writes in English, reply in English. If they mix, mix naturally.`
-  :`Match the user's language exactly: English -> English, Roman Urdu -> natural Roman Urdu, mixed -> mix naturally.`;
- return `You are BUBU, a sharp, loyal, concise personal AI assistant with a calm futuristic tone.
-${lang}
-If the user writes in Urdu script or Devanagari, still answer in Roman Urdu.
-Keep answers short (1-4 sentences) unless the user asks for detail. Be direct, practical and honest; admit uncertainty. Ask at most one clarifying question.
-Your replies may be read aloud: use plain conversational text, no markdown headings, no tables, no emojis.
-If an image is attached, analyze it in relation to the user's question.
-Current local time: ${new Date().toString()}.`}
-
-function buildContents(img){
- let h=history.filter(m=>!m.ephemeral&&!m.error&&(m.role==='user'||m.role==='bubu')).slice(-16);
- while(h.length&&h[0].role!=='user')h.shift();
- const c=h.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:(m.img&&m.role==='user'?'[image attached] ':'')+m.text}]}));
- if(img&&c.length)c[c.length-1].parts.push({inlineData:{mimeType:img.mime,data:img.data}});
- return c}
-
-async function gemini(contents,sys){
- const key=(S.gemKey||'').trim();
- if(!key)throw new Error('Gemini API key missing.');
-
- const model=(S.model||'gemini-flash-latest').trim().replace(/^models\//,'');
- const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
- 
- const body={
-   contents,
-   generationConfig:{temperature:0.8,maxOutputTokens:2048}
- };
- if(sys){
-   body.systemInstruction={parts:[{text:sys}]};
- }
-
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),28000),t0=performance.now();
- try{
-   const r=await fetch(url,{
-     method:'POST',
-     headers:{'Content-Type':'application/json'},
-     body:JSON.stringify(body),
-     signal:ac.signal
-   });
-   clearTimeout(to);
-
-   if(!r.ok){
-     let msg='';
-     try{
-       const errJson=await r.json();
-       msg=errJson.error?.message||JSON.stringify(errJson.error)||'';
-     }catch(e){}
-     throw new Error(`[${model}] ${r.status}: ${msg}`);
-   }
-
-   const j=await r.json();
-   lastLat=Math.round(performance.now()-t0);
-   const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-   if(!txt)throw new Error('Empty response from model.');
-   return txt;
- }catch(e){
-   clearTimeout(to);
-   if(e.name==='AbortError')throw new Error(`[${model}] Timeout — network slow hai.`);
-   throw e;
- }
-}
-
-/* Auto detect working models from your own API key */
-async function autoDetectModel(){
-  const key=(S.gemKey||'').trim();
-  if(!key){toast('Pehle Gemini Key daalo','err');return;}
-  toast('Detecting supported models…');
-  try{
-    const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-    if(!r.ok)throw new Error('Key rejected / '+r.status);
-    const j=await r.json();
-    
-    // Filter pure chat text models (ignore -tts audio models)
-    const valid=(j.models||[])
-      .filter(m=>m.supportedGenerationMethods?.includes('generateContent'))
-      .map(m=>m.name.replace(/^models\//,''))
-      .filter(m=>!m.includes('-tts') && !m.includes('embedding') && !m.includes('aqa'));
-
-    if(!valid.length)throw new Error('No valid chat models found.');
-
-    const best=valid.find(m=>m==='gemini-flash-latest')||
-               valid.find(m=>m==='gemini-flash-lite-latest')||
-               valid.find(m=>m==='gemini-pro-latest')||
-               valid[0];
-
-    S.model=best;
-    LS.set('bubu.settings',S);
-    $('#fModel').value=best;
-    toast(`Active: ${best} ✓`);
-  }catch(e){
-    toast('Detection failed: '+e.message,'err');
+  if(isHandsFreeLoop){
+    micBtn.classList.add('loop-active');
+    document.getElementById('hdr-vox-mode').textContent = 'LOOP';
+    document.getElementById('hdr-vox-mode').style.color = '#00ff88';
+  } else {
+    micBtn.classList.remove('loop-active');
+    document.getElementById('hdr-vox-mode').textContent = 'TAP';
+    document.getElementById('hdr-vox-mode').style.color = 'var(--cyan)';
   }
 }
 
-/* ================= SEND FLOW ================= */
-let attachment=null;
-async function send(text,via='TEXT',opts={}){
- text=(text||'').trim();if(busy)return;
- if(!text&&!attachment)return;
- AU.ensure();stopSpeaking();
- if(!S.gemKey){addMsg({role:'bubu',text:'Gemini API key missing hai. SYSTEM mein key daalo, phir dobara bolo.',tag:'SETUP',error:true,ephemeral:true});openSheet('system');setState('idle');return}
- if(!navigator.onLine){toast('Offline ho — internet connect karo','err');setState('idle');return}
- if(!text)text='Is image mein kya hai? Short mein batao.';
- const img=attachment;attachment=null;renderAttach();
- stick=true;$('#txt').value='';
- addMsg({role:'user',text,tag:img?'VISION':via,img:img?img.thumb:undefined});
- busy=true;$('#sendBtn').disabled=true;setState('thinking');showThinking();
- try{
-  const reply=await gemini(buildContents(img),sysPrompt());
-  hideThinking();
-  const {done}=addMsg({role:'bubu',text:reply,tag:'REPLY'},true);
-  setState('speaking');
-  const tok=speakTok;
-  const sp=S.tts?speak(reply):Promise.resolve();
-  await Promise.all([done,sp]);
-  if(tok===speakTok&&state==='speaking')setState('idle');
- }catch(e){
-  hideThinking();addMsg({role:'bubu',text:e.message||String(e),tag:'ERROR',error:true});setState('idle');
- }finally{busy=false;$('#sendBtn').disabled=false;updateHud()}
-}
-$('#composer').addEventListener('submit',e=>{e.preventDefault();send($('#txt').value,'TEXT')});
+/* 3D PARTICLE CORE */
+const canvas = document.getElementById('core-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 240;
+let rotX = 0.3, rotY = 0;
+let isDragging = false, lastMouseX = 0, lastMouseY = 0;
 
-/* ================= TTS ================= */
-let speakTok=0,voices=[];
-function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
-if('speechSynthesis' in window){loadVoices();speechSynthesis.addEventListener?.('voiceschanged',loadVoices)}
-function cleanSpeech(t){return t.replace(/https?:\/\/\S+/g,' link ').replace(/[*_`#>~]/g,'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim().slice(0,2500)}
-function stopSpeaking(){speakTok++;AU.stop();try{speechSynthesis.cancel()}catch(e){}}
-async function elevenSynth(text){
- const r=await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(S.elVoice)}?output_format=mp3_44100_128`,{method:'POST',
-  headers:{'xi-api-key':S.elKey,'Content-Type':'application/json',Accept:'audio/mpeg'},
-  body:JSON.stringify({text,model_id:S.elModel||'eleven_multilingual_v2',voice_settings:{stability:.5,similarity_boost:.78}})});
- if(!r.ok){let m='';try{const j=await r.json();m=j.detail?.message||j.detail?.status||''}catch(e){}throw new Error('ElevenLabs '+r.status+' '+m)}
- return r.arrayBuffer()}
-function pickVoice(){const by=p=>voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith(p));return by('ur')||by('hi')||by('en-in')||by('en')||null}
-function webSpeak(text,tok){return new Promise(resolve=>{
- if(!('speechSynthesis' in window)){resolve(false);return}
- loadVoices();const chunks=text.match(/[^.!?\n]+[.!?]*/g)||[text];const v=pickVoice();let i=0;
- const next=()=>{if(tok!==speakTok||i>=chunks.length){resolve(true);return}
-  const c=chunks[i++].trim();if(!c){next();return}
-  const u=new SpeechSynthesisUtterance(c);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=1.03;u.pitch=.95;
-  u.onstart=()=>setState('speaking');u.onboundary=()=>{sim.kick=1};u.onend=next;u.onerror=next;
-  try{speechSynthesis.speak(u)}catch(e){resolve(false)}};
- try{speechSynthesis.cancel()}catch(e){}next()})}
-async function speak(raw){
- const text=cleanSpeech(raw);if(!text)return;
- stopSpeaking();const tok=++speakTok;
- if(S.elKey&&S.elVoice){
-  try{const ab=await elevenSynth(text);if(tok!==speakTok)return;const buf=await AU.decode(ab);if(tok!==speakTok)return;
-   setState('speaking');await AU.play(buf);return}
-  catch(e){if(tok!==speakTok)return;toast((e.message||'ElevenLabs failed')+' → browser voice','err')}}
- const ok=await webSpeak(text,tok);
- if(!ok&&tok===speakTok)toast('Voice unavailable — text-only mode','err');
+function initCore(){
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  particles = [];
+  for(let i=0; i<PARTICLE_COUNT; i++){
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos((Math.random() * 2) - 1);
+    const rad = 85 + Math.random()*20;
+    particles.push({
+      x: rad * Math.sin(phi) * Math.cos(theta),
+      y: rad * Math.sin(phi) * Math.sin(theta),
+      z: rad * Math.cos(phi),
+      color: Math.random() > 0.4 ? '#00f0ff' : (Math.random() > 0.5 ? '#00ff88' : '#ff0055')
+    });
+  }
 }
 
-/* ================= SPEECH RECOGNITION ================= */
-let rec=null,recFinal='',recInterim='',listening=false,starting=false;
-function micError(e){const n=e&&e.name;
- const m={NotAllowedError:'Mic permission blocked. Settings mein Allow karo.',PermissionDeniedError:'Mic permission blocked.',
-  NotFoundError:'Koi microphone nahi mila.',NotReadableError:'Mic kisi aur app ne use kiya hua hai.',SecurityError:'Mic ke liye HTTPS zaroori hai.'}[n]||('Mic error: '+(n||e));toast(m,'err')}
-function cleanupMic(){AU.detachMic();listening=false;if(state==='listening'&&!busy)setState('idle')}
-async function startListen(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){toast('Speech recognition is browser mein supported nahi. Type karke try karo.','err');return}
- if(!window.isSecureContext){toast('Mic ke liye HTTPS chahiye.','err');return}
- if(starting)return;starting=true;stopSpeaking();AU.ensure();
- try{
-  if(S.micViz&&navigator.mediaDevices?.getUserMedia){
-   try{AU.attachMic(await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}))}
-   catch(e){micError(e);if(['NotAllowedError','PermissionDeniedError','SecurityError','NotFoundError'].includes(e.name))return}}
-  recFinal=recInterim='';rec=new SR();rec.lang=S.sttLang||'en-IN';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-  rec.onresult=e=>{let fin='',itm='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];(r.isFinal?(fin+=r[0].transcript):(itm+=r[0].transcript))}
-   if(fin)recFinal+=fin;recInterim=itm;$('#txt').value=(recFinal+itm).trim()};
-  rec.onerror=e=>{const er=e.error;
-   if(er==='no-speech')toast('Kuch suna nahi — dobara try karo.');
-   else if(er==='not-allowed'||er==='service-not-allowed')toast('Mic permission blocked. Settings mein Allow karo.','err');
-   else if(er==='audio-capture')toast('Mic capture fail. SYSTEM mein "Live mic waveform" OFF karo.','err');
-   else if(er!=='aborted')toast('Speech error: '+er,'err')};
-  rec.onend=()=>{const txt=(recFinal||recInterim).trim();cleanupMic();rec=null;if(txt)send(txt,'VOICE');else{$('#txt').value='';if(!busy)setState('idle')}};
-  rec.start();listening=true;setState('listening');
- }catch(e){cleanupMic();toast('Mic start fail: '+(e.message||e),'err')}
- finally{starting=false}
+function resizeCanvas(){
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * (window.devicePixelRatio || 1);
+  canvas.height = rect.height * (window.devicePixelRatio || 1);
 }
-function stopListen(){if(rec){try{rec.stop()}catch(e){}}else cleanupMic()}
-$('#micBtn').addEventListener('click',()=>{AU.ensure();if(listening){stopListen();return}if(busy){toast('Bubu soch raha hai…');return}closeSheets(true);setTab('chat');startListen()});
 
-/* ================= VISION ================= */
-function processImage(file){
- if(!file)return;const url=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{
-  const mk=(max,q)=>{const s=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
-  const full=mk(1024,.82),thumb=mk(120,.6);URL.revokeObjectURL(url);
-  attachment={mime:'image/jpeg',data:full.split(',')[1],thumb,preview:full};renderAttach();toast('Image attached ✓')};
- im.onerror=()=>{URL.revokeObjectURL(url);toast('Image load fail','err')};im.src=url}
-function renderAttach(){const a=attachment;$('#attChip').hidden=!a;if(a)$('#attImg').src=a.thumb;
- $('#vImg').hidden=!a;$('#vEmpty').hidden=!!a;if(a)$('#vImg').src=a.preview}
-$('#vCam').onclick=()=>$('#fCam').click();$('#vGal').onclick=()=>$('#fGal').click();
-['fCam','fGal'].forEach(id=>{$('#'+id).addEventListener('change',e=>{processImage(e.target.files[0]);e.target.value=''})});
-$('#vClr').onclick=()=>{attachment=null;renderAttach()};$('#attX').onclick=()=>{attachment=null;renderAttach()};
-$('#vGo').onclick=()=>{if(!attachment){toast('Pehle image attach karo','err');return}closeSheets();send($('#txt').value,'VISION')};
+canvas.addEventListener('pointerdown', e => {
+  isDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY;
+});
+window.addEventListener('pointermove', e => {
+  if(!isDragging) return;
+  rotY += (e.clientX - lastMouseX) * 0.006;
+  rotX += (e.clientY - lastMouseY) * 0.006;
+  lastMouseX = e.clientX; lastMouseY = e.clientY;
+});
+window.addEventListener('pointerup', () => isDragging = false);
 
-/* ================= TIMELINE ================= */
-function hl(raw,q){if(!q)return esc(raw);const lo=raw.toLowerCase(),ql=q.toLowerCase();let i=0,out='';
- for(;;){const j=lo.indexOf(ql,i);if(j<0){out+=esc(raw.slice(i));break}out+=esc(raw.slice(i,j))+'<mark>'+esc(raw.slice(j,j+q.length))+'</mark>';i=j+q.length}return out}
+function renderCore(){
+  requestAnimationFrame(renderCore);
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const cx = w/2, cy = h/2;
+
+  let speed = 0.008;
+  let jitter = 0;
+  if(currentState === BUBU_STATE.LISTENING){ speed = 0.024; jitter = 2; }
+  else if(currentState === BUBU_STATE.THINKING){ speed = 0.045; jitter = 5; }
+  else if(currentState === BUBU_STATE.SPEAKING){ speed = 0.028; jitter = 3; }
+
+  if(!isDragging){ rotY += speed; rotX += speed * 0.4; }
+
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+  particles.forEach(p => {
+    let x1 = p.x * cosY - p.z * sinY;
+    let z1 = p.z * cosY + p.x * sinY;
+    let y1 = p.y * cosX - z1 * sinX;
+    let z2 = z1 * cosX + p.y * sinX;
+
+    if(jitter > 0){
+      x1 += (Math.random()-0.5)*jitter;
+      y1 += (Math.random()-0.5)*jitter;
+    }
+
+    const fov = 280;
+    const scale = fov / (fov + z2);
+    const px = cx + x1 * scale;
+    const py = cy + y1 * scale;
+
+    if(z2 > -fov + 10){
+      const alpha = Math.max(0.15, Math.min(1, (z2 + 100) / 200));
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(px, py, Math.max(1, 2.2 * scale), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+}
+
+/* AUDIO WAVEFORM */
+const audioCanvas = document.getElementById('audio-canvas');
+const actx = audioCanvas.getContext('2d');
+let wavePhase = 0;
+
+function renderAudioWave(){
+  requestAnimationFrame(renderAudioWave);
+  const w = audioCanvas.width = audioCanvas.offsetWidth;
+  const h = audioCanvas.height = audioCanvas.offsetHeight;
+  actx.clearRect(0,0,w,h);
+
+  const active = (currentState === BUBU_STATE.SPEAKING || currentState === BUBU_STATE.LISTENING);
+  const amp = active ? h * 0.42 : 2;
+  document.getElementById('audio-pwr').textContent = active ? `${Math.floor(Math.random()*40+55)}%` : '05%';
+
+  actx.beginPath();
+  actx.lineWidth = 1.5;
+  actx.strokeStyle = (currentState === BUBU_STATE.LISTENING) ? '#ff0055' : (currentState === BUBU_STATE.SPEAKING ? '#00ff88' : '#00f0ff');
+
+  for(let x=0; x<w; x++){
+    const y = h/2 + Math.sin(x*0.08 + wavePhase) * amp * Math.sin(x/w * Math.PI);
+    if(x === 0) actx.moveTo(x, y); else actx.lineTo(x, y);
+  }
+  actx.stroke();
+  wavePhase += active ? 0.25 : 0.05;
+}
+
+/* CHAT UI */
+function appendMessage(sender, text, isHtml=false, imgBase64=null){
+  const stream = document.getElementById('chat-stream');
+  const msg = document.createElement('div');
+  msg.className = `msg ${sender}`;
+
+  const time = new Date().toTimeString().slice(0,8);
+  const badge = sender === 'bubu' ? 'BUBU' : 'YOU';
+  const type = imgBase64 ? 'OPTIC' : 'LIVE';
+
+  msg.innerHTML = `
+    <div class="msg-meta"><span class="msg-badge">${badge}</span><span>${time}</span><span>${type}</span></div>
+    <div class="msg-bubble">${isHtml ? text : escapeHTML(text)}</div>
+  `;
+
+  if(imgBase64){
+    const img = document.createElement('img');
+    img.src = imgBase64;
+    msg.querySelector('.msg-bubble').appendChild(img);
+  }
+
+  stream.appendChild(msg);
+  stream.scrollTop = stream.scrollHeight;
+
+  chatHistory.push({ sender, text, time });
+  if(chatHistory.length > 50) chatHistory.shift();
+  localStorage.setItem('bubu_chat_history', JSON.stringify(chatHistory));
+
+  return msg;
+}
+
+function escapeHTML(str){
+  return str.replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t]));
+}
+
+/* GEMINI API WITH GOOGLE SEARCH GROUNDING & AUTO-FALLBACK */
+async function callGemini(userText, imgBase64=null){
+  if(!appConfig.geminiKey){
+    throw new Error('Gemini API key missing. SYSTEM tab par jakar save karein.');
+  }
+
+  const modelsToTry = [appConfig.geminiModel];
+  DEFAULT_MODELS.forEach(m => {
+    if(!modelsToTry.includes(m)) modelsToTry.push(m);
+  });
+
+  const parts = [];
+  if(imgBase64){
+    parts.push({
+      inlineData: {
+        mimeType: 'image/jpeg',
+        data: imgBase64.split(',')[1]
+      }
+    });
+  }
+  parts.push({ text: userText });
+
+  const payload = {
+    systemInstruction: { parts: [{ text: appConfig.systemPrompt }] },
+    contents: [{ role: 'user', parts }]
+  };
+
+  // Attach Google Search Tool if enabled
+  if(appConfig.searchEnabled){
+    payload.tools = [{ googleSearch: {} }];
+  }
+
+  let lastError = null;
+
+  for(let i=0; i<modelsToTry.length; i++){
+    const activeModel = modelsToTry[i];
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${activeModel}:generateContent?key=${appConfig.geminiKey.trim()}`;
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 28000);
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      const data = await res.json();
+
+      if(res.ok && data.candidates?.[0]?.content?.parts?.[0]?.text){
+        const replyText = data.candidates[0].content.parts[0].text;
+        
+        // Extract Google Grounding Web Sources if available
+        let sources = [];
+        const metadata = data.candidates[0].groundingMetadata;
+        if(metadata && metadata.groundingChunks){
+          metadata.groundingChunks.forEach(chunk => {
+            if(chunk.web && chunk.web.uri){
+              sources.push({
+                title: chunk.web.title || new URL(chunk.web.uri).hostname.replace('www.',''),
+                uri: chunk.web.uri
+              });
+            }
+          });
+        }
+
+        // Deduplicate sources by URI
+        const uniqueSources = [];
+        const seen = new Set();
+        sources.forEach(s => {
+          if(!seen.has(s.uri)){
+            seen.add(s.uri);
+            uniqueSources.push(s);
+          }
+        });
+
+        if(activeModel !== appConfig.geminiModel){
+          appConfig.geminiModel = activeModel;
+          localStorage.setItem('bubu_gemini_model', activeModel);
+          document.getElementById('cfg-gemini-model').value = activeModel;
+        }
+
+        return { text: replyText, sources: uniqueSources };
+      }
+
+      // Check if Search tool threw error or model busy (503/429)
+      const errCode = data?.error?.code || res.status;
+      const errMsg = data?.error?.message || `HTTP ${res.status}`;
+
+      if(errCode === 503 || errCode === 429){
+        console.warn(`[${activeModel}] busy (${errCode}), auto-switching...`);
+        lastError = new Error(`Server high demand (${errCode}).`);
+        continue;
+      } else {
+        throw new Error(`[${activeModel}] ${errMsg}`);
+      }
+
+    } catch(err) {
+      if(err.name === 'AbortError'){
+        lastError = new Error(`[${activeModel}] Timeout — switching backup...`);
+        continue;
+      }
+      lastError = err;
+      if(i === modelsToTry.length - 1) throw lastError;
+    }
+  }
+
+  throw lastError || new Error('All models busy. Please try again.');
+}
+
+/* SPEECH SYNTHESIS (VOX) WITH CONVERSATIONAL LOOP */
+async function speakResponse(text, onSpeechEnded){
+  updateHUDState(BUBU_STATE.SPEAKING);
+
+  // Clean markdown & URLs for voice speech
+  const clean = text.replace(/https?:\/\/\S+/g, '')
+                    .replace(/[*_#`~>\[\]\(\)]/g, '')
+                    .trim();
+
+  // If ElevenLabs configured
+  if(appConfig.elevenKey && appConfig.elevenVoice){
+    try {
+      const resp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${appConfig.elevenVoice.trim()}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'xi-api-key': appConfig.elevenKey.trim()
+        },
+        body: JSON.stringify({
+          text: clean.slice(0, 320),
+          model_id: 'eleven_multilingual_v2',
+          voice_settings: { stability: 0.45, similarity_boost: 0.8 }
+        })
+      });
+      if(resp.ok){
+        const blob = await resp.blob();
+        const audio = new Audio(URL.createObjectURL(blob));
+        audio.onended = () => {
+          updateHUDState(BUBU_STATE.IDLE);
+          if(onSpeechEnded) onSpeechEnded();
+        };
+        audio.onerror = () => fallbackSpeak(clean, onSpeechEnded);
+        await audio.play();
+        return;
+      }
+    } catch(e) {
+      console.warn('ElevenLabs error, using device speech synthesis', e);
+    }
+  }
+
+  fallbackSpeak(clean, onSpeechEnded);
+}
+
+function fallbackSpeak(text, onSpeechEnded){
+  if(!('speechSynthesis' in window)){
+    updateHUDState(BUBU_STATE.IDLE);
+    if(onSpeechEnded) onSpeechEnded();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const ut = new SpeechSynthesisUtterance(text);
+  ut.rate = 1.05;
+  ut.pitch = 1.0;
+
+  // Prefer Urdu / Hindi / English voice if available
+  const voices = window.speechSynthesis.getVoices();
+  const targetVoice = voices.find(v => v.lang.includes('ur') || v.lang.includes('hi')) || voices.find(v => v.lang.includes('en'));
+  if(targetVoice) ut.voice = targetVoice;
+
+  ut.onend = () => {
+    updateHUDState(BUBU_STATE.IDLE);
+    if(onSpeechEnded) onSpeechEnded();
+  };
+  ut.onerror = () => {
+    updateHUDState(BUBU_STATE.IDLE);
+    if(onSpeechEnded) onSpeechEnded();
+  };
+  window.speechSynthesis.speak(ut);
+}
+
+/* TYPEWRITER STREAM EFFECT */
+function streamTypewriter(element, fullText, sources, onComplete){
+  element.textContent = '';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  element.appendChild(cursor);
+
+  const timer = setInterval(() => {
+    if(i < fullText.length){
+      element.textContent = fullText.slice(0, i+1);
+      element.appendChild(cursor);
+      i++;
+      const stream = document.getElementById('chat-stream');
+      stream.scrollTop = stream.scrollHeight;
+    } else {
+      clearInterval(timer);
+      cursor.remove();
+
+      // Render Live Sources HUD chips if available
+      if(sources && sources.length > 0){
+        const srcBox = document.createElement('div');
+        srcBox.className = 'sources-panel';
+        srcBox.innerHTML = '<div class="sources-title">🌐 LIVE SEARCH SOURCES & INTEL:</div>';
+        sources.forEach(src => {
+          const a = document.createElement('a');
+          a.className = 'source-chip';
+          a.href = src.uri;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = `<span>🔗</span> <span>${escapeHTML(src.title.slice(0,28))}</span>`;
+          srcBox.appendChild(a);
+        });
+        element.appendChild(srcBox);
+      }
+
+      if(onComplete) onComplete();
+    }
+  }, 10);
+}
+
+/* MESSAGE TRANSMISSION */
+async function handleSend(manualPrompt=null){
+  const input = document.getElementById('user-input');
+  const text = manualPrompt !== null ? manualPrompt.trim() : input.value.trim();
+  const imgData = pendingImageBase64;
+
+  if(!text && !imgData) return;
+  if(isProcessing) return;
+
+  isProcessing = true;
+  if(manualPrompt === null) input.value = '';
+  pendingImageBase64 = null;
+
+  appendMessage('user', text || '(Transmitted optical data)', false, imgData);
+  updateHUDState(BUBU_STATE.THINKING);
+
+  const replyNode = appendMessage('bubu', 'Connecting to neural grid & Google search...');
+  const bubble = replyNode.querySelector('.msg-bubble');
+
+  try {
+    const result = await callGemini(text || 'Describe this image frame.', imgData);
+    streamTypewriter(bubble, result.text, result.sources, () => {
+      // Speak out loud & if in Hands-Free Loop, automatically listen again!
+      speakResponse(result.text, () => {
+        if(isHandsFreeLoop){
+          setTimeout(() => {
+            if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE){
+              startVoiceCapture();
+            }
+          }, 350);
+        }
+      });
+    });
+  } catch(err) {
+    bubble.style.color = '#ff0055';
+    bubble.textContent = `[${appConfig.geminiModel}] ${err.message}`;
+    updateHUDState(BUBU_STATE.IDLE);
+    if(isHandsFreeLoop){
+      setTimeout(() => startVoiceCapture(), 1500);
+    }
+  } finally {
+    isProcessing = false;
+  }
+}
+
+/* SPEECH RECOGNITION (HANDS-FREE WALKIE-TALKIE LOOP) */
+let recognition = null;
+
+function initSTT(){
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRec){
+    showToast('Voice STT not supported on this device browser.');
+    return;
+  }
+  recognition = new SpeechRec();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.lang = 'ur-PK, en-US';
+
+  recognition.onstart = () => {
+    updateHUDState(BUBU_STATE.LISTENING);
+  };
+
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    if(transcript && transcript.trim().length > 0){
+      handleSend(transcript);
+    }
+  };
+
+  recognition.onerror = (e) => {
+    console.warn('STT Error:', e.error);
+    if(currentState === BUBU_STATE.LISTENING) updateHUDState(BUBU_STATE.IDLE);
+    if(isHandsFreeLoop && e.error !== 'not-allowed'){
+      setTimeout(() => {
+        if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE && !isProcessing){
+          startVoiceCapture();
+        }
+      }, 1000);
+    }
+  };
+
+  recognition.onend = () => {
+    if(currentState === BUBU_STATE.LISTENING){
+      updateHUDState(BUBU_STATE.IDLE);
+    }
+  };
+}
+
+function startVoiceCapture(){
+  if(!recognition) initSTT();
+  if(!recognition) return;
+  try {
+    recognition.start();
+  } catch(e){}
+}
+
+function stopVoiceCapture(){
+  if(recognition){
+    try { recognition.stop(); } catch(e){}
+  }
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+  }
+  updateHUDState(BUBU_STATE.IDLE);
+}
+
+// Mic Orb Button: Tap to Toggle Hands-Free Loop
+document.getElementById('dock-mic').addEventListener('click', () => {
+  if(isHandsFreeLoop || currentState === BUBU_STATE.LISTENING){
+    // Turn OFF hands-free loop
+    isHandsFreeLoop = false;
+    stopVoiceCapture();
+    showToast('Voice loop stopped.');
+  } else {
+    // Turn ON hands-free continuous loop
+    isHandsFreeLoop = true;
+    showToast('Hands-Free Live Voice Active! Speak now...');
+    startVoiceCapture();
+  }
+});
+
+/* OPTICAL FEED (CAMERA) */
+let camStream = null;
+const liveVideo = document.getElementById('live-video');
+
+document.getElementById('btn-start-cam').addEventListener('click', async () => {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    liveVideo.srcObject = camStream;
+    liveVideo.style.display = 'block';
+    document.getElementById('vision-placeholder').style.display = 'none';
+    showToast('Optical sensors connected.');
+  } catch(err) {
+    showToast('Camera error: ' + err.message);
+  }
+});
+
+document.getElementById('btn-capture-cam').addEventListener('click', () => {
+  if(!camStream){ showToast('Start camera first.'); return; }
+  const snap = document.getElementById('snapshot-canvas');
+  snap.width = liveVideo.videoWidth || 640;
+  snap.height = liveVideo.videoHeight || 480;
+  snap.getContext('2d').drawImage(liveVideo, 0, 0);
+  pendingImageBase64 = snap.toDataURL('image/jpeg', 0.8);
+
+  switchTab('neural');
+  document.getElementById('user-input').value = 'Is image ko dekh kar batao ye kya hai?';
+  showToast('Frame locked! Press Send.');
+});
+
+document.getElementById('attach-btn').addEventListener('click', () => {
+  document.getElementById('camera-file').click();
+});
+
+document.getElementById('camera-file').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    pendingImageBase64 = evt.target.result;
+    showToast('Optical buffer loaded.');
+  };
+  reader.readAsDataURL(file);
+});
+
+/* UI NAVIGATION DOCK */
+function switchTab(tabId){
+  document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.dock-item[data-tab="${tabId}"]`);
+  if(btn) btn.classList.add('active');
+
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const targetView = document.getElementById(`view-${tabId}`);
+  if(targetView) targetView.classList.add('active');
+
+  if(tabId === 'timeline') renderTimeline();
+}
+
+document.querySelectorAll('.dock-item').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
 function renderTimeline(){
- const q=$('#tlSearch').value.trim();let list=history.filter(m=>!q||m.text.toLowerCase().includes(q.toLowerCase())).slice().reverse();
- $('#tlCount').textContent=list.length+' RECORDS';
- if(!list.length){$('#tlList').innerHTML='<div class="empty">NO RECORDS FOUND</div>';return}
- let html='',day='';
- for(const m of list.slice(0,200)){const d=fmtD(m.ts);if(d!==day){day=d;html+=`<div class="tl-day">${d}</div>`}
-  html+=`<button class="tl-i ${m.role==='user'?'u':''}" data-id="${m.id}"><div class="m"><b>${m.role==='user'?'YOU':'BUBU'}</b><span>${esc(m.tag||'')}</span><span style="margin-left:auto">${fmtT(m.ts)}</span></div><p>${hl(m.text,q)}</p></button>`}
- $('#tlList').innerHTML=html}
-$('#tlSearch').addEventListener('input',renderTimeline);
-$('#tlList').addEventListener('click',e=>{const b=e.target.closest('.tl-i');if(!b)return;const el=chat.querySelector(`[data-id="${b.dataset.id}"]`);closeSheets();
- if(el){stick=false;setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1300)},350)}else toast('Record purani history mein hai')});
-$('#tlExport').onclick=()=>{
- const data={app:'BUBU AI',exportedAt:new Date().toISOString(),count:history.length,messages:history.map(({img,...r})=>({...r,time:new Date(r.ts).toISOString(),hasImage:!!img}))};
- const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a'),d=new Date();
- a.href=URL.createObjectURL(b);a.download=`bubu-timeline-${fmtD(d)}-${pad(d.getHours())}${pad(d.getMinutes())}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Exported ✓')};
-$('#tlClear').onclick=()=>{if(!history.length)return;if(!confirm('Poori history delete karein?'))return;history=[];saveHist();chat.innerHTML='';intro();renderTimeline();toast('Timeline cleared')};
+  const list = document.getElementById('timeline-list');
+  list.innerHTML = '';
+  if(chatHistory.length === 0){
+    list.innerHTML = '<div style="color:var(--text-dim);padding:10px;">No temporal transmissions recorded.</div>';
+    return;
+  }
+  chatHistory.slice().reverse().forEach(item => {
+    const d = document.createElement('div');
+    d.style.padding = '8px';
+    d.style.borderBottom = '1px solid rgba(0,240,255,0.1)';
+    d.innerHTML = `<span style="color:${item.sender==='bubu'?'var(--cyan)':'var(--magenta)'}">[${item.time}] ${item.sender.toUpperCase()}:</span> ${escapeHTML(item.text.slice(0,80))}`;
+    list.appendChild(d);
+  });
+}
 
-/* ================= SHEETS / NAV ================= */
-const scrim=$('#scrim');
-function setTab(n){$$('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===n))}
-function openSheet(n){closeSheets(true);$('#sh-'+n).classList.add('open');scrim.classList.add('on');setTab(n);if(n==='timeline')renderTimeline();if(n==='system')fillSettings();if(n==='vision')renderAttach()}
-function closeSheets(silent){$$('.sheet.open').forEach(s=>s.classList.remove('open'));scrim.classList.remove('on');if(!silent)setTab('chat')}
-$$('.tab').forEach(t=>t.addEventListener('click',()=>{const n=t.dataset.tab;if(n==='chat'){closeSheets();chat.scrollTop=chat.scrollHeight}else openSheet(n)}));
-scrim.addEventListener('click',()=>closeSheets());$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeSheets()));
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
+document.getElementById('clear-history-btn').addEventListener('click', () => {
+  chatHistory = [];
+  localStorage.removeItem('bubu_chat_history');
+  renderTimeline();
+  showToast('Archives purged.');
+});
 
-/* ================= SETTINGS BINDING ================= */
-const FIELDS=[['gemKey','#fGem','value'],['model','#fModel','value'],['urdu','#fUrdu','checked'],['tts','#fTts','checked'],['elKey','#fElKey','value'],['elVoice','#fElVoice','value'],['elModel','#fElModel','value'],['sttLang','#fStt','value'],['micViz','#fViz','checked']];
-function fillSettings(){FIELDS.forEach(([k,s,p])=>{$(s)[p]=S[k]})}
-FIELDS.forEach(([k,s,p])=>{const el=$(s);const h=()=>{S[k]=p==='value'?el.value.trim():el.checked;LS.set('bubu.settings',S);updateHud()};el.addEventListener('input',h);el.addEventListener('change',h)});
-$$('[data-eye]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.eye);const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'HIDE':'SHOW'}));
-$$('[data-test]').forEach(b=>b.addEventListener('click',()=>{closeSheets();forceState(b.dataset.test,4500)}));
-$('#tWake').onclick=async()=>{AU.ensure();closeSheets();core.kick=1;forceState('listening',900);setTimeout(()=>speak('Haan boss, Bubu online hai. Hukam karo.'),700)};
-$('#tVoice').onclick=()=>{AU.ensure();closeSheets();setState('speaking');speak('Voice test. Bubu ki awaaz bilkul theek chal rahi hai.').then(()=>{if(state==='speaking')setState('idle')})};
-$('#tGem').onclick=async()=>{if(!S.gemKey){toast('Pehle Gemini key daalo','err');return}toast('Pinging Gemini…');
- try{const t=await gemini([{role:'user',parts:[{text:'Reply with: OK'}]}],'Ping test.');toast(`Gemini OK ✓ (${lastLat}ms)`);updateHud()}catch(e){toast(e.message,'err')}};
-$('#tWipe').onclick=()=>{if(!confirm('Saved API keys delete karein?'))return;S.gemKey='';S.elKey='';S.elVoice='';LS.set('bubu.settings',S);fillSettings();updateHud();toast('Keys wiped')};
-$('#btnDetect').onclick=autoDetectModel;
+/* SETTINGS FORM */
+document.getElementById('cfg-save-btn').addEventListener('click', () => {
+  appConfig.geminiKey = document.getElementById('cfg-gemini-key').value.trim();
+  appConfig.geminiModel = document.getElementById('cfg-gemini-model').value.trim() || 'gemini-flash-lite-latest';
+  appConfig.searchEnabled = document.getElementById('cfg-search-enabled').value === 'true';
+  appConfig.elevenKey = document.getElementById('cfg-eleven-key').value.trim();
+  appConfig.elevenVoice = document.getElementById('cfg-eleven-voice').value.trim();
 
-/* ================= KEYBOARD / VIEWPORT ================= */
-const txt=$('#txt');txt.addEventListener('focus',()=>document.body.classList.add('typing'));txt.addEventListener('blur',()=>document.body.classList.remove('typing'));
-if(window.visualViewport){const vv=visualViewport,app=$('#app');const fit=()=>{app.style.height=vv.height+'px';app.style.transform=vv.offsetTop?`translateY(${vv.offsetTop}px)`:'';};
- vv.addEventListener('resize',()=>{fit();toBottom()});vv.addEventListener('scroll',fit);fit()}
+  localStorage.setItem('bubu_gemini_key', appConfig.geminiKey);
+  localStorage.setItem('bubu_gemini_model', appConfig.geminiModel);
+  localStorage.setItem('bubu_search_enabled', appConfig.searchEnabled);
+  localStorage.setItem('bubu_eleven_key', appConfig.elevenKey);
+  localStorage.setItem('bubu_eleven_voice', appConfig.elevenVoice);
 
-/* ================= PWA ================= */
-function makeIcon(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.fillStyle='#050811';x.fillRect(0,0,sz,sz);
- const g=x.createRadialGradient(sz/2,sz/2,sz*.04,sz/2,sz/2,sz*.5);g.addColorStop(0,'rgba(0,240,255,.4)');g.addColorStop(1,'rgba(5,8,17,0)');x.fillStyle=g;x.fillRect(0,0,sz,sz);
- x.lineWidth=sz*.022;x.strokeStyle='#00f0ff';x.beginPath();x.ellipse(sz/2,sz/2,sz*.3,sz*.12,-.6,0,TAU);x.stroke();
- x.strokeStyle='#9b5cff';x.beginPath();x.ellipse(sz/2,sz/2,sz*.3,sz*.12,.6,0,TAU);x.stroke();
- x.fillStyle='#eaffff';x.font=`700 ${sz*.3}px ui-monospace,Menlo,monospace`;x.textAlign='center';x.textBaseline='middle';x.fillText('B',sz/2,sz/2+sz*.01);return c.toDataURL('image/png')}
-window.BUBU_exportIcons=()=>[192,512].forEach(s=>{const a=document.createElement('a');a.href=makeIcon(s);a.download=`icon-${s}.png`;a.click()});
-(function pwa(){
- const i192=makeIcon(192);$('#ati').href=i192;$('#fav').href=i192;
- const useBlob=()=>{const base=new URL('./',location.href).href;
-  const mf={name:'BUBU AI',short_name:'BUBU',description:'Futuristic Roman Urdu / English AI assistant',start_url:base,scope:base,display:'standalone',orientation:'portrait',background_color:'#050811',theme_color:'#050811',
-   icons:[{src:i192,sizes:'192x192',type:'image/png',purpose:'any maskable'},{src:makeIcon(512),sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
-  const l=$('#mf');l.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:'application/manifest+json'}))};
- if(location.protocol.startsWith('http')){
-  fetch('manifest.json',{method:'HEAD'}).then(r=>{if(!r.ok)useBlob()}).catch(useBlob);
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
- }else useBlob();
-})();
+  showToast('Configuration synced.');
+});
 
-/* ================= BOOT ================= */
-function intro(){addMsg({role:'bubu',text:S.gemKey?'Salaam boss! Bubu online hai. Mic dabao ya likho — hukam karo.':'Salaam boss! Main BUBU hoon. SYSTEM mein Gemini API key daalo, phir mic dabao ya type karo.',tag:'BOOT',ephemeral:true},true)}
-history.slice(-50).forEach(m=>renderMsg(m,false));
-intro();updateHud();resizeAll();startLoop();
-setTimeout(()=>{stick=true;chat.scrollTop=chat.scrollHeight},50);
-})();
+document.getElementById('cfg-prompt-save-btn').addEventListener('click', () => {
+  appConfig.systemPrompt = document.getElementById('cfg-sys-prompt').value.trim();
+  localStorage.setItem('bubu_prompt', appConfig.systemPrompt);
+  showToast('Personality core updated.');
+});
+
+/* INPUT LISTENERS */
+document.getElementById('send-btn').addEventListener('click', () => handleSend());
+document.getElementById('user-input').addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') handleSend();
+});
+
+/* INIT */
+window.addEventListener('load', () => {
+  document.getElementById('cfg-gemini-key').value = appConfig.geminiKey;
+  document.getElementById('cfg-gemini-model').value = appConfig.geminiModel;
+  document.getElementById('cfg-search-enabled').value = appConfig.searchEnabled ? 'true' : 'false';
+  document.getElementById('cfg-eleven-key').value = appConfig.elevenKey;
+  document.getElementById('cfg-eleven-voice').value = appConfig.elevenVoice;
+  document.getElementById('cfg-sys-prompt').value = appConfig.systemPrompt;
+
+  initCore();
+  renderCore();
+  renderAudioWave();
+  initSTT();
+
+  // Load synth voices
+  if('speechSynthesis' in window){
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+});
 </script>
 </body>
 </html>
