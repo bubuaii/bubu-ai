@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>BUBU AI // V4.2</title>
+  <title>BUBU AI // V4.3</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,7 +114,7 @@
       font-weight: 600;
     }
 
-    /* MAIN CONTAINER */
+    /* MAIN STAGE */
     .main-stage {
       flex: 1;
       position: relative;
@@ -543,6 +543,12 @@
       letter-spacing: 1px;
     }
 
+    .key-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
     .hud-input {
       width: 100%;
       background: rgba(0, 0, 0, 0.4);
@@ -556,6 +562,17 @@
 
     .hud-input:focus {
       border-color: var(--cyan);
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--cyan);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 4px;
     }
 
     .hud-btn {
@@ -610,8 +627,8 @@
     <div class="brand">
       <div class="status-orb" id="statusOrb"></div>
       <div class="brand-text">
-        <h1>BUBU AI <span>// V4.2</span></h1>
-        <div class="sub-meta" id="subStatus">ENGINE:READY • RESILIENT</div>
+        <h1>BUBU AI <span>// V4.3</span></h1>
+        <div class="sub-meta" id="subStatus">ENGINE:READY • AUTO-CLEAN</div>
       </div>
     </div>
     <div class="sys-telemetry">
@@ -655,7 +672,7 @@
             <span>SYSTEM READY</span>
           </div>
           <div class="msg-card">
-            BUBU v4.2 Online. System connected hai. Kuch bhi likhein ya mic tap karein.
+            BUBU v4.3 Online. Likhein ya mic dabayein.
           </div>
         </div>
       </div>
@@ -677,7 +694,7 @@
           <span id="logCount">0 EVENTS</span>
         </div>
         <div id="timelineList" style="display:flex; flex-direction:column; gap:8px; font-size:11px; color:var(--text-muted);">
-          <div>[SYSTEM] Core Engine v4.2 active.</div>
+          <div>[SYSTEM] Core Engine v4.3 active with Auto-Sanitizer.</div>
         </div>
       </div>
       <button class="hud-btn" onclick="clearLogs()">CLEAR AUDIT LOGS</button>
@@ -707,17 +724,21 @@
       <div class="panel-card">
         <div class="panel-title"><span>API KEY VERIFICATION</span></div>
         <div class="hud-input-group">
-          <label>GEMINI API KEY</label>
-          <input type="password" class="hud-input" id="apiKeyInput" placeholder="AIzaSy... (Paste key yahan)">
+          <label>GEMINI API KEY (AIzaSy...)</label>
+          <div class="key-input-wrap">
+            <input type="password" class="hud-input" id="apiKeyInput" placeholder="AIzaSy..." oninput="inspectKeyLive()">
+            <button class="eye-toggle-btn" id="eyeToggleBtn" onclick="toggleKeyVisibility()" title="Show/Hide">👁️</button>
+          </div>
+          <div id="keyLiveMeta" style="font-size:10px;margin-top:4px;color:var(--text-muted);">Length: 0 chars</div>
         </div>
-        <button class="hud-btn" style="border-color:var(--emerald);color:var(--emerald);" onclick="testMultiEndpoints()">⚡ VERIFY & LOCK ACTIVE MODEL</button>
+        <button class="hud-btn" style="border-color:var(--emerald);color:var(--emerald);" onclick="testCleanedKey()">⚡ VERIFY & CONNECT LIVE KEY</button>
         <div id="keyTestResult" style="margin-top:8px;font-size:11px;display:none;padding:8px;border:1px solid var(--border);background:rgba(0,0,0,0.4);line-height:1.5;"></div>
       </div>
 
       <div class="panel-card">
         <div class="panel-title"><span>CONNECTED ENDPOINT</span></div>
         <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">ACTIVE MODEL: <span id="activeModelTag" style="color:var(--cyan);font-weight:bold;">AUTO</span></div>
-        <div style="font-size:11px;color:var(--text-muted);">API ROUTE: <span id="activeVerTag" style="color:var(--emerald);font-weight:bold;">RESILIENT</span></div>
+        <div style="font-size:11px;color:var(--text-muted);">STATUS: <span id="activeRouteTag" style="color:var(--emerald);font-weight:bold;">STANDBY</span></div>
       </div>
 
       <div class="panel-card">
@@ -776,7 +797,7 @@
 
   <!-- SCRIPT ENGINE -->
   <script>
-    const CURRENT_BUILD = "bubu_v4_2_resilient";
+    const CURRENT_BUILD = "bubu_v4_3_autoclean";
     if (localStorage.getItem('bubu_v_tag') !== CURRENT_BUILD) {
       localStorage.setItem('bubu_v_tag', CURRENT_BUILD);
       if ('caches' in window) {
@@ -789,13 +810,12 @@
     let cameraStreamObj = null;
     let conversationHistory = [];
 
-    // Verified endpoints prioritized by Google's latest free-tier allocations
+    // Prioritized Google endpoints
     const CANDIDATE_ENDPOINTS = [
       { ver: 'v1beta', model: 'gemini-2.0-flash' },
-      { ver: 'v1',     model: 'gemini-1.5-flash' },
       { ver: 'v1beta', model: 'gemini-2.0-flash-lite' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash-latest' },
-      { ver: 'v1',     model: 'gemini-1.5-pro' }
+      { ver: 'v1',     model: 'gemini-1.5-flash' },
+      { ver: 'v1beta', model: 'gemini-1.5-flash-latest' }
     ];
 
     const DEFAULT_SYSTEM_INSTRUCTION = `Aap BUBU AI hain — aik loyal, sharp aur hyper-intelligent sci-fi assistant.
@@ -807,12 +827,313 @@ Jawab direct, informative aur helpful dain.`;
       initWaveCanvas();
       initSpeechRecognition();
       loadStoredSettings();
-      logEvent('SYSTEM_READY', 'BUBU Engine v4.2 ready.');
+      inspectKeyLive();
+      logEvent('SYSTEM_READY', 'BUBU Engine v4.3 active.');
       
       document.getElementById('userInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') handleSend();
       });
     });
+
+    // MASTER SANITIZER: Automatically cleans invisible spaces, quotes, and extracts exact AIzaSy key
+    function sanitizeApiKey(raw) {
+      if (!raw) return '';
+      // Strip out quotes, whitespace, carriage returns, invisible non-breaking spaces
+      let cleaned = raw.replace(/['" \n\r\t\u00A0\u200B-\u200D\uFEFF]/g, '');
+      const match = cleaned.match(/AIzaSy[A-Za-z0-9_-]{33}/);
+      if (match) return match[0];
+      const partial = cleaned.match(/AIzaSy[A-Za-z0-9_-]+/);
+      if (partial) return partial[0];
+      return cleaned;
+    }
+
+    // LIVE INSPECTOR UI
+    function inspectKeyLive() {
+      const input = document.getElementById('apiKeyInput');
+      const meta = document.getElementById('keyLiveMeta');
+      const raw = input.value;
+      const clean = sanitizeApiKey(raw);
+
+      if (!raw) {
+        meta.style.color = 'var(--text-muted)';
+        meta.textContent = 'Length: 0 chars (Awaiting key)';
+        return;
+      }
+
+      if (clean.startsWith('AIzaSy') && clean.length === 39) {
+        meta.style.color = '#10b981';
+        meta.textContent = `✅ Cleaned Key: ${clean.substring(0,8)}...${clean.substring(35)} (39 chars - PERFECT)`;
+      } else if (clean.startsWith('AIzaSy')) {
+        meta.style.color = '#ffb703';
+        meta.textContent = `⚠️ Key starts with AIzaSy but length is ${clean.length} (Expected 39)`;
+      } else {
+        meta.style.color = '#ff0055';
+        meta.textContent = `❌ Warning: Key must start with "AIzaSy" (Current starts with: "${raw.substring(0,6)}")`;
+      }
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      const btn = document.getElementById('eyeToggleBtn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🔒';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    // DIRECT MULTI-ENDPOINT TESTER
+    async function testCleanedKey() {
+      const raw = document.getElementById('apiKeyInput').value;
+      const key = sanitizeApiKey(raw);
+      const output = document.getElementById('keyTestResult');
+      output.style.display = 'block';
+      output.style.color = '#ffb703';
+
+      if (!key) {
+        output.style.color = '#ff0055';
+        output.textContent = '❌ Pehle API Key box me paste karein!';
+        return;
+      }
+
+      // Auto-correct the input field value to the clean key
+      document.getElementById('apiKeyInput').value = key;
+      inspectKeyLive();
+
+      output.innerHTML = `Cleaned key: <b>${key.substring(0,8)}...${key.substring(key.length-4)}</b><br>Testing connection with Google Gemini endpoints...`;
+
+      let lastErrorText = '';
+
+      for (let item of CANDIDATE_ENDPOINTS) {
+        output.innerHTML += `<br>→ Testing [${item.model}]...`;
+        const testUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
+
+        try {
+          const res = await fetch(testUrl, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key 
+            },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: 'ping' }] }]
+            })
+          });
+
+          const data = await res.json();
+
+          if (res.ok) {
+            localStorage.setItem('bubu_key', key);
+            localStorage.setItem('bubu_active_model', item.model);
+            localStorage.setItem('bubu_api_ver', item.ver);
+
+            document.getElementById('activeModelTag').textContent = item.model;
+            document.getElementById('activeRouteTag').textContent = 'CONNECTED (' + item.ver + ')';
+
+            output.style.color = '#10b981';
+            output.innerHTML = `✅ <b>100% VERIFIED & CONNECTED!</b><br>Active Model: <b>${item.model}</b><br>Key successfully accepted by Google. Ab <b>SAVE CONFIGURATION</b> dabayein!`;
+            logEvent('KEY_VERIFIED', `Connected to ${item.model}`);
+            return;
+          } else {
+            lastErrorText = `[${item.model}] HTTP ${res.status}: ${data.error?.message || 'Error'}`;
+          }
+        } catch (e) {
+          lastErrorText = e.message;
+        }
+      }
+
+      output.style.color = '#ff0055';
+      output.innerHTML = `❌ <b>Connection Failed:</b><br>${lastErrorText}<br><br>💡 <b>Quick Fix:</b><br>1. <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#00f3ff;">aistudio.google.com/app/apikey</a> open karein.<br>2. Blue button <b>"Create API key"</b> dabayein.<br>3. <b>"Create API key in new project"</b> select karein.<br>4. Copy karke yahan paste karein.`;
+    }
+
+    // CALL GEMINI WITH RESILIENT FALLBACKS
+    async function callGeminiApi(userPrompt, imageBase64 = null) {
+      const raw = localStorage.getItem('bubu_key') || document.getElementById('apiKeyInput').value;
+      const key = sanitizeApiKey(raw);
+      if (!key) {
+        throw new Error("API Key missing hai! SYSTEM tab me apni key paste karein.");
+      }
+
+      const customInstruction = localStorage.getItem('bubu_instruction') || DEFAULT_SYSTEM_INSTRUCTION;
+      const needsWebSearch = /(aaj|today|current|price|news|score|weather|taza|update|latest|match|kab hai|kaun hai)/i.test(userPrompt);
+
+      let savedModel = localStorage.getItem('bubu_active_model') || 'gemini-2.0-flash';
+      let savedVer = localStorage.getItem('bubu_api_ver') || 'v1beta';
+
+      let attempts = [{ ver: savedVer, model: savedModel }];
+      CANDIDATE_ENDPOINTS.forEach(c => {
+        if (!attempts.some(a => a.model === c.model)) attempts.push(c);
+      });
+
+      let lastError = null;
+
+      for (let target of attempts) {
+        updateHudStatus(`NEURAL [${target.model}]`, 'BUSY');
+        const url = `https://generativelanguage.googleapis.com/${target.ver}/models/${target.model}:generateContent?key=${encodeURIComponent(key)}`;
+
+        const contents = [];
+        conversationHistory.slice(-6).forEach(msg => {
+          contents.push({
+            role: msg.role === 'user' ? 'user' : 'model',
+            parts: [{ text: msg.text }]
+          });
+        });
+
+        const currentParts = [];
+        if (imageBase64) {
+          currentParts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+        }
+        currentParts.push({ text: userPrompt });
+        contents.push({ role: 'user', parts: currentParts });
+
+        const payload = {
+          systemInstruction: { parts: [{ text: customInstruction }] },
+          contents: contents
+        };
+
+        if (needsWebSearch && target.ver === 'v1beta') {
+          payload.tools = [{ googleSearch: {} }];
+        }
+
+        try {
+          let res = await fetch(url, {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'x-goog-api-key': key 
+            },
+            body: JSON.stringify(payload)
+          });
+
+          // Auto-recovery if Google Search grounding tool caused quota 429
+          if (!res.ok && payload.tools) {
+            delete payload.tools;
+            res = await fetch(url, {
+              method: 'POST',
+              headers: { 
+                'Content-Type': 'application/json',
+                'x-goog-api-key': key 
+              },
+              body: JSON.stringify(payload)
+            });
+          }
+
+          if (res.status === 429) {
+            console.warn(`429 on ${target.model}. Trying fallback...`);
+            continue;
+          }
+
+          if (!res.ok) {
+            const errJson = await res.json().catch(() => ({}));
+            throw new Error(errJson.error?.message || `HTTP ${res.status}`);
+          }
+
+          const data = await res.json();
+          const candidate = data.candidates?.[0];
+          const text = candidate?.content?.parts?.map(p => p.text).join('') || "No response received.";
+
+          const sources = [];
+          if (candidate?.groundingMetadata?.groundingChunks) {
+            candidate.groundingMetadata.groundingChunks.forEach(chunk => {
+              if (chunk.web?.uri) {
+                sources.push({
+                  title: chunk.web.title || chunk.web.uri.split('/')[2],
+                  url: chunk.web.uri
+                });
+              }
+            });
+          }
+
+          localStorage.setItem('bubu_active_model', target.model);
+          localStorage.setItem('bubu_api_ver', target.ver);
+
+          updateHudStatus('ENGINE:READY • AUTO-CLEAN', 'ONLINE');
+          return { text, sources, modelUsed: target.model };
+
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      updateHudStatus('STATE:ERROR', 'ERROR');
+      throw lastError || new Error("All endpoints failed. Please verify API key.");
+    }
+
+    // CHAT MESSAGE HANDLER
+    async function handleSend() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      input.value = '';
+      appendMessage('user', text);
+      conversationHistory.push({ role: 'user', text });
+
+      const botCardId = appendMessage('bot', 'Processing quantum request...', true);
+
+      try {
+        const response = await callGeminiApi(text);
+        updateBotMessage(botCardId, response.text, response.sources);
+        conversationHistory.push({ role: 'bot', text: response.text });
+        logEvent('NEURAL_RESP', `Received from ${response.modelUsed}`);
+
+        if (isVoiceLoopActive) {
+          speakText(response.text);
+        }
+      } catch (err) {
+        updateBotMessage(botCardId, `[Neural Error]: ${err.message}`);
+        logEvent('ERROR', err.message);
+      }
+    }
+
+    function appendMessage(role, text, isTemp = false) {
+      const container = document.getElementById('chatStream');
+      const timeStr = new Date().toTimeString().split(' ')[0];
+      const msgId = 'msg_' + Date.now();
+
+      const group = document.createElement('div');
+      group.className = `msg-group ${role}`;
+      group.id = msgId;
+
+      group.innerHTML = `
+        <div class="msg-meta">
+          <span class="tag">${role === 'user' ? 'YOU' : 'BUBU'}</span>
+          <span>${timeStr} ${role === 'user' ? 'TEXT' : 'AI'}</span>
+        </div>
+        <div class="msg-card">${text}</div>
+      `;
+
+      container.appendChild(group);
+      container.scrollTop = container.scrollHeight;
+      return msgId;
+    }
+
+    function updateBotMessage(msgId, text, sources = []) {
+      const group = document.getElementById(msgId);
+      if (!group) return;
+
+      const card = group.querySelector('.msg-card');
+      card.innerHTML = text.replace(/\n/g, '<br>');
+
+      if (sources && sources.length > 0) {
+        const tray = document.createElement('div');
+        tray.className = 'sources-tray';
+        sources.slice(0, 4).forEach(s => {
+          const chip = document.createElement('a');
+          chip.className = 'source-chip';
+          chip.href = s.url;
+          chip.target = '_blank';
+          chip.innerHTML = `🌐 ${s.title}`;
+          tray.appendChild(chip);
+        });
+        card.appendChild(tray);
+      }
+
+      const container = document.getElementById('chatStream');
+      container.scrollTop = container.scrollHeight;
+    }
 
     // NAVIGATION TABS
     function switchNav(targetViewId) {
@@ -932,250 +1253,6 @@ Jawab direct, informative aur helpful dain.`;
         requestAnimationFrame(drawWave);
       }
       drawWave();
-    }
-
-    // MULTI-ENDPOINT DIRECT PING TESTER
-    async function testMultiEndpoints() {
-      const key = document.getElementById('apiKeyInput').value.trim();
-      const output = document.getElementById('keyTestResult');
-      output.style.display = 'block';
-      output.style.color = '#ffb703';
-      output.innerHTML = 'Testing endpoints with your Google API Key...';
-
-      if (!key) {
-        output.style.color = '#ff0055';
-        output.textContent = '❌ Pehle API Key box me paste karein!';
-        return;
-      }
-
-      let lastErrorText = '';
-
-      for (let item of CANDIDATE_ENDPOINTS) {
-        output.innerHTML += `<br>→ Testing [${item.model}] via /${item.ver}...`;
-        const testUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${key}`;
-
-        try {
-          const res = await fetch(testUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: 'ping' }] }]
-            })
-          });
-
-          const data = await res.json();
-
-          if (res.ok) {
-            localStorage.setItem('bubu_key', key);
-            localStorage.setItem('bubu_active_model', item.model);
-            localStorage.setItem('bubu_api_ver', item.ver);
-
-            document.getElementById('activeModelTag').textContent = item.model;
-            document.getElementById('activeVerTag').textContent = item.ver;
-
-            output.style.color = '#10b981';
-            output.innerHTML = `✅ <b>VERIFIED & CONNECTED!</b><br>Active Model: <b>${item.model}</b> (${item.ver})<br>Google ne key approve kar di hai. Ab <b>SAVE CONFIGURATION</b> dabayein!`;
-            logEvent('KEY_VERIFIED', `Connected to ${item.model}`);
-            return;
-          } else {
-            lastErrorText = `[${item.model}] HTTP ${res.status}: ${data.error?.message || 'Error'}`;
-          }
-        } catch (e) {
-          lastErrorText = e.message;
-        }
-      }
-
-      output.style.color = '#ff0055';
-      output.innerHTML = `❌ <b>Connection Failed:</b><br>${lastErrorText}<br><br>💡 <b>Hal:</b> Agar key nayi hai toh Google AI Studio (<a href="https://aistudio.google.com/" target="_blank" style="color:#00f3ff;">aistudio.google.com</a>) me ja kar confirm karein ke key "Create API key in new project" se bani hai.`;
-    }
-
-    // ROBUST RESILIENT CHAT CALLER
-    async function callGeminiApi(userPrompt, imageBase64 = null) {
-      const key = localStorage.getItem('bubu_key') || document.getElementById('apiKeyInput').value.trim();
-      if (!key) {
-        throw new Error("API Key missing hai! SYSTEM tab me apni key paste karein.");
-      }
-
-      const customInstruction = localStorage.getItem('bubu_instruction') || DEFAULT_SYSTEM_INSTRUCTION;
-      const needsWebSearch = /(aaj|today|current|price|news|score|weather|taza|update|latest|match|kab hai|kaun hai)/i.test(userPrompt);
-
-      let savedModel = localStorage.getItem('bubu_active_model');
-      let savedVer = localStorage.getItem('bubu_api_ver');
-
-      // Build ordered attempts (saved one first, then candidates)
-      let attempts = [];
-      if (savedModel && savedVer) {
-        attempts.push({ ver: savedVer, model: savedModel });
-      }
-      CANDIDATE_ENDPOINTS.forEach(c => {
-        if (!attempts.some(a => a.model === c.model && a.ver === c.ver)) {
-          attempts.push(c);
-        }
-      });
-
-      let lastError = null;
-
-      for (let target of attempts) {
-        updateHudStatus(`NEURAL [${target.model}]`, 'BUSY');
-        const url = `https://generativelanguage.googleapis.com/${target.ver}/models/${target.model}:generateContent?key=${key}`;
-
-        const contents = [];
-        conversationHistory.slice(-6).forEach(msg => {
-          contents.push({
-            role: msg.role === 'user' ? 'user' : 'model',
-            parts: [{ text: msg.text }]
-          });
-        });
-
-        const currentParts = [];
-        if (imageBase64) {
-          currentParts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
-        }
-        currentParts.push({ text: userPrompt });
-        contents.push({ role: 'user', parts: currentParts });
-
-        const payload = {
-          systemInstruction: { parts: [{ text: customInstruction }] },
-          contents: contents
-        };
-
-        // Attach search tool only on v1beta and when prompt asks for live info
-        if (needsWebSearch && target.ver === 'v1beta') {
-          payload.tools = [{ googleSearch: {} }];
-        }
-
-        try {
-          let res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          // CRITICAL AUTO-RECOVERY: If search tool caused 429 or error, immediately retry without tools!
-          if (!res.ok && payload.tools) {
-            delete payload.tools;
-            res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-          }
-
-          if (res.status === 429) {
-            console.warn(`429 on ${target.model}. Trying fallback...`);
-            continue;
-          }
-
-          if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            throw new Error(errJson.error?.message || `HTTP ${res.status}`);
-          }
-
-          const data = await res.json();
-          const candidate = data.candidates?.[0];
-          const text = candidate?.content?.parts?.map(p => p.text).join('') || "No response received.";
-
-          // Extract Grounding Sources if available
-          const sources = [];
-          if (candidate?.groundingMetadata?.groundingChunks) {
-            candidate.groundingMetadata.groundingChunks.forEach(chunk => {
-              if (chunk.web?.uri) {
-                sources.push({
-                  title: chunk.web.title || chunk.web.uri.split('/')[2],
-                  url: chunk.web.uri
-                });
-              }
-            });
-          }
-
-          // Cache this working endpoint
-          localStorage.setItem('bubu_active_model', target.model);
-          localStorage.setItem('bubu_api_ver', target.ver);
-
-          updateHudStatus('ENGINE:READY • RESILIENT', 'ONLINE');
-          return { text, sources, modelUsed: target.model };
-
-        } catch (err) {
-          lastError = err;
-        }
-      }
-
-      updateHudStatus('STATE:ERROR', 'ERROR');
-      throw lastError || new Error("All endpoints failed. Please verify API key.");
-    }
-
-    // CHAT MESSAGE HANDLER
-    async function handleSend() {
-      const input = document.getElementById('userInput');
-      const text = input.value.trim();
-      if (!text) return;
-
-      input.value = '';
-      appendMessage('user', text);
-      conversationHistory.push({ role: 'user', text });
-
-      const botCardId = appendMessage('bot', 'Processing quantum request...', true);
-
-      try {
-        const response = await callGeminiApi(text);
-        updateBotMessage(botCardId, response.text, response.sources);
-        conversationHistory.push({ role: 'bot', text: response.text });
-        logEvent('NEURAL_RESP', `Received from ${response.modelUsed}`);
-
-        if (isVoiceLoopActive) {
-          speakText(response.text);
-        }
-      } catch (err) {
-        updateBotMessage(botCardId, `[Neural Error]: ${err.message}`);
-        logEvent('ERROR', err.message);
-      }
-    }
-
-    function appendMessage(role, text, isTemp = false) {
-      const container = document.getElementById('chatStream');
-      const timeStr = new Date().toTimeString().split(' ')[0];
-      const msgId = 'msg_' + Date.now();
-
-      const group = document.createElement('div');
-      group.className = `msg-group ${role}`;
-      group.id = msgId;
-
-      group.innerHTML = `
-        <div class="msg-meta">
-          <span class="tag">${role === 'user' ? 'YOU' : 'BUBU'}</span>
-          <span>${timeStr} ${role === 'user' ? 'TEXT' : 'AI'}</span>
-        </div>
-        <div class="msg-card">${text}</div>
-      `;
-
-      container.appendChild(group);
-      container.scrollTop = container.scrollHeight;
-      return msgId;
-    }
-
-    function updateBotMessage(msgId, text, sources = []) {
-      const group = document.getElementById(msgId);
-      if (!group) return;
-
-      const card = group.querySelector('.msg-card');
-      card.innerHTML = text.replace(/\n/g, '<br>');
-
-      if (sources && sources.length > 0) {
-        const tray = document.createElement('div');
-        tray.className = 'sources-tray';
-        sources.slice(0, 4).forEach(s => {
-          const chip = document.createElement('a');
-          chip.className = 'source-chip';
-          chip.href = s.url;
-          chip.target = '_blank';
-          chip.innerHTML = `🌐 ${s.title}`;
-          tray.appendChild(chip);
-        });
-        card.appendChild(tray);
-      }
-
-      const container = document.getElementById('chatStream');
-      container.scrollTop = container.scrollHeight;
     }
 
     // SPEECH REC & CONTINUOUS LOOP
@@ -1313,16 +1390,15 @@ Jawab direct, informative aur helpful dain.`;
       const storedKey = localStorage.getItem('bubu_key') || '';
       const storedInstruction = localStorage.getItem('bubu_instruction') || '';
       const storedModel = localStorage.getItem('bubu_active_model') || '';
-      const storedVer = localStorage.getItem('bubu_api_ver') || '';
 
       if (storedKey) document.getElementById('apiKeyInput').value = storedKey;
       if (storedInstruction) document.getElementById('customPromptInput').value = storedInstruction;
       if (storedModel) document.getElementById('activeModelTag').textContent = storedModel;
-      if (storedVer) document.getElementById('activeVerTag').textContent = storedVer;
     }
 
     function saveSystemSettings() {
-      const key = document.getElementById('apiKeyInput').value.trim();
+      const raw = document.getElementById('apiKeyInput').value;
+      const key = sanitizeApiKey(raw);
       const instruction = document.getElementById('customPromptInput').value.trim();
 
       if (key) localStorage.setItem('bubu_key', key);
