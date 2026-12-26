@@ -248,7 +248,7 @@ mark{background:rgba(0,240,255,.25);color:#fff;border-radius:2px}
   <div class="sheet-b">
     <div class="sec">GEMINI CORE</div>
     <label class="fld"><span>Gemini API Key</span><div class="row"><input class="inp" id="fGem" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"><button class="btn" type="button" data-eye="fGem">SHOW</button></div></label>
-    <label class="fld"><span>Model</span><div class="row"><input class="inp" id="fModel" list="models" autocomplete="off" spellcheck="false" placeholder="gemini-2.0-flash"><button class="btn v" type="button" id="btnDetect">AUTO DETECT</button></div><datalist id="models"><option value="gemini-2.0-flash"><option value="gemini-1.5-flash"><option value="gemini-2.0-flash-lite"><option value="gemini-1.5-pro"></datalist></label>
+    <label class="fld"><span>Model</span><div class="row"><input class="inp" id="fModel" list="models" autocomplete="off" spellcheck="false" placeholder="gemini-flash-latest"><button class="btn v" type="button" id="btnDetect">AUTO DETECT</button></div><datalist id="models"><option value="gemini-flash-latest"><option value="gemini-flash-lite-latest"><option value="gemini-pro-latest"><option value="gemma-4-26b-a4b-it"></datalist></label>
     <div class="tg"><div>Roman Urdu mode<small>Default replies in Roman Urdu (matches you if you write English)</small></div><label class="sw"><input type="checkbox" id="fUrdu"><i></i></label></div>
 
     <div class="sec">VOICE OUTPUT</div>
@@ -286,9 +286,12 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
           set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('Storage blocked/full','err')}}};
 
 /* ================= SETTINGS ================= */
-const DEF={gemKey:'',model:'gemini-2.0-flash',urdu:true,tts:true,elKey:'',elVoice:'',elModel:'eleven_multilingual_v2',sttLang:'en-IN',micViz:!/Android/i.test(navigator.userAgent)};
+const DEF={gemKey:'',model:'gemini-flash-latest',urdu:true,tts:true,elKey:'',elVoice:'',elModel:'eleven_multilingual_v2',sttLang:'en-IN',micViz:!/Android/i.test(navigator.userAgent)};
 let S=Object.assign({},DEF,LS.get('bubu.settings',{}));
-if(!S.model||S.model==='gemini-2.5-flash')S.model='gemini-2.0-flash';
+if(!S.model || S.model.includes('1.5') || S.model.includes('2.0') || S.model.includes('2.5') || S.model.includes('tts')) {
+  S.model = 'gemini-flash-latest';
+  LS.set('bubu.settings', S);
+}
 let history=LS.get('bubu.history',[]);
 const saveHist=()=>{if(history.length>400)history=history.slice(-400);LS.set('bubu.history',history)};
 
@@ -496,7 +499,7 @@ chat.addEventListener('click',e=>{const b=e.target.closest('[data-act=speak]');i
 function showThinking(){const el=document.createElement('article');el.className='msg bubu';el.id='thinkEl';el.innerHTML='<div class="meta"><span class="who">BUBU</span><span class="tag">PROCESSING</span></div><div class="dots"><i></i><i></i><i></i></div>';chat.appendChild(el);stick=true;toBottom()}
 const hideThinking=()=>{const e=$('#thinkEl');if(e)e.remove()};
 
-/* ================= GEMINI CALL ================= */
+/* ================= GEMINI CALL (CLEAN DIRECT) ================= */
 function sysPrompt(){
  const lang=S.urdu?`Default to natural Roman Urdu (Urdu written in Latin letters, e.g. "Bilkul boss, abhi kar deta hoon."). If the user clearly writes in English, reply in English. If they mix, mix naturally.`
   :`Match the user's language exactly: English -> English, Roman Urdu -> natural Roman Urdu, mixed -> mix naturally.`;
@@ -519,43 +522,49 @@ async function gemini(contents,sys){
  const key=(S.gemKey||'').trim();
  if(!key)throw new Error('Gemini API key missing.');
 
- const candidateModels=[(S.model||'gemini-2.0-flash').trim(), 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro'].filter((v,i,a)=>a.indexOf(v)===i);
- const versions=['v1beta','v1'];
+ const model=(S.model||'gemini-flash-latest').trim().replace(/^models\//,'');
+ const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
  
- let lastErr=null;
- for(const ver of versions){
-   for(const m of candidateModels){
-     const cleanM=m.replace(/^models\//,'');
-     const url=`https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(cleanM)}:generateContent?key=${encodeURIComponent(key)}`;
-     const body={systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{temperature:.8,maxOutputTokens:2048}};
-     
-     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000),t0=performance.now();
-     try{
-       const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal});
-       clearTimeout(to);
-       if(!r.ok){
-         let msg='';try{msg=(await r.json()).error?.message||''}catch(e){}
-         lastErr=new Error(`[${cleanM}] ${r.status}: ${msg}`);
-         if(r.status===404)continue;
-         throw lastErr;
-       }
-       const j=await r.json();
-       lastLat=Math.round(performance.now()-t0);
-       if(S.model!==cleanM){S.model=cleanM;LS.set('bubu.settings',S);$('#fModel').value=cleanM;}
-       const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
-       if(!txt)throw new Error('Empty response from model.');
-       return txt;
-     }catch(e){
-       clearTimeout(to);
-       lastErr=e;
-       if(e.name==='AbortError')throw new Error('Gemini connection timeout.');
-     }
-   }
+ const body={
+   contents,
+   generationConfig:{temperature:0.8,maxOutputTokens:2048}
+ };
+ if(sys){
+   body.systemInstruction={parts:[{text:sys}]};
  }
- throw lastErr||new Error('All Gemini endpoints failed.');
+
+ const ac=new AbortController(),to=setTimeout(()=>ac.abort(),28000),t0=performance.now();
+ try{
+   const r=await fetch(url,{
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify(body),
+     signal:ac.signal
+   });
+   clearTimeout(to);
+
+   if(!r.ok){
+     let msg='';
+     try{
+       const errJson=await r.json();
+       msg=errJson.error?.message||JSON.stringify(errJson.error)||'';
+     }catch(e){}
+     throw new Error(`[${model}] ${r.status}: ${msg}`);
+   }
+
+   const j=await r.json();
+   lastLat=Math.round(performance.now()-t0);
+   const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+   if(!txt)throw new Error('Empty response from model.');
+   return txt;
+ }catch(e){
+   clearTimeout(to);
+   if(e.name==='AbortError')throw new Error(`[${model}] Timeout — network slow hai.`);
+   throw e;
+ }
 }
 
-/* Auto detect working models */
+/* Auto detect working models from your own API key */
 async function autoDetectModel(){
   const key=(S.gemKey||'').trim();
   if(!key){toast('Pehle Gemini Key daalo','err');return;}
@@ -564,10 +573,23 @@ async function autoDetectModel(){
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
     if(!r.ok)throw new Error('Key rejected / '+r.status);
     const j=await r.json();
-    const valid=(j.models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name.replace('models/',''));
-    if(!valid.length)throw new Error('No generateContent models found.');
-    const best=valid.find(m=>m.includes('2.0-flash'))||valid.find(m=>m.includes('1.5-flash'))||valid[0];
-    S.model=best;LS.set('bubu.settings',S);$('#fModel').value=best;
+    
+    // Filter pure chat text models (ignore -tts audio models)
+    const valid=(j.models||[])
+      .filter(m=>m.supportedGenerationMethods?.includes('generateContent'))
+      .map(m=>m.name.replace(/^models\//,''))
+      .filter(m=>!m.includes('-tts') && !m.includes('embedding') && !m.includes('aqa'));
+
+    if(!valid.length)throw new Error('No valid chat models found.');
+
+    const best=valid.find(m=>m==='gemini-flash-latest')||
+               valid.find(m=>m==='gemini-flash-lite-latest')||
+               valid.find(m=>m==='gemini-pro-latest')||
+               valid[0];
+
+    S.model=best;
+    LS.set('bubu.settings',S);
+    $('#fModel').value=best;
     toast(`Active: ${best} ✓`);
   }catch(e){
     toast('Detection failed: '+e.message,'err');
