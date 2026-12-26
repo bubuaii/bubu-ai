@@ -3,21 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <meta name="theme-color" content="#030712" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>BUBU AI // QUANTUM HUD</title>
+<title>BUBU AI // QUANTUM CONNECTED</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script>
+  // Force clean stale cache
+  const BUILD_VER = 'bubu_hud_3.6';
+  if(localStorage.getItem('bubu_build') !== BUILD_VER){
+    localStorage.setItem('bubu_build', BUILD_VER);
+    if('caches' in window){ caches.keys().then(k => k.forEach(n => caches.delete(n))); }
+  }
+</script>
 <style>
 :root{
   --bg:#030712;
   --bg-panel:rgba(8,15,30,0.85);
   --cyan:#00f0ff;
-  --cyan-glow:rgba(0,240,255,0.4);
+  --cyan-glow:rgba(0,240,255,0.35);
   --magenta:#ff0055;
-  --magenta-glow:rgba(255,0,85,0.4);
+  --magenta-glow:rgba(255,0,85,0.35);
   --green:#00ff88;
   --text:#e2f1ff;
   --text-dim:#627d98;
@@ -31,55 +42,66 @@ body{
   background:var(--bg);color:var(--text);font-family:var(--font-body);
   min-height:100vh;min-height:100dvh;overflow:hidden;position:fixed;width:100%;
 }
-
-/* APP FRAMEWORK */
 .app-frame{
   display:flex;flex-direction:column;height:100vh;height:100dvh;
   position:relative;z-index:2;padding-bottom:var(--safe-bottom);
 }
 
-/* HEADER HUD */
+/* HEADER */
 .hud-header{
   display:flex;align-items:center;justify-content:space-between;
-  padding:8px 16px;background:rgba(4,9,20,0.95);
-  border-bottom:1px solid rgba(0,240,255,0.25);backdrop-filter:blur(10px);
+  padding:8px 16px;background:rgba(4,9,20,0.92);
+  border-bottom:1px solid rgba(0,240,255,0.2);
 }
 .brand{display:flex;align-items:center;gap:10px;}
 .brand-dot{
-  width:10px;height:10px;border-radius:50%;background:var(--cyan);
+  width:9px;height:9px;border-radius:50%;background:var(--cyan);
   box-shadow:0 0 10px var(--cyan);animation:pulse 2s infinite;
 }
 .brand-title{
-  font-family:var(--font-hud);font-size:14px;letter-spacing:2px;
+  font-family:var(--font-hud);font-size:13px;letter-spacing:2px;
   color:#fff;text-shadow:0 0 8px var(--cyan-glow);
 }
-.brand-sub{font-family:var(--font-mono);font-size:10px;color:var(--cyan);letter-spacing:1px;}
+.brand-sub{font-family:var(--font-mono);font-size:10px;color:var(--cyan);letter-spacing:1px;margin-top:1px;}
 .telemetry{display:flex;gap:12px;font-family:var(--font-mono);font-size:10px;color:var(--text-dim);}
 .telemetry span b{color:var(--cyan);font-weight:normal;}
 
-/* VIEW SYSTEM (FIXED DISPLAY BUG) */
-.views-container{flex:1;position:relative;overflow:hidden;}
+/* STRICT TAB VIEWS - SYSTEM CAN NEVER OVERLAY NEURAL */
+.views-container{
+  flex:1;position:relative;overflow:hidden;width:100%;
+}
 .view{
-  position:absolute;inset:0;display:none !important;flex-direction:column;
+  position:absolute;inset:0;width:100%;height:100%;
+  display:none !important;flex-direction:column;
+  background:var(--bg);
 }
 .view.active{
   display:flex !important;
 }
 
+/* NEURAL VIEW */
 #view-neural{padding:8px 12px;display:flex;flex-direction:column;gap:8px;}
 
-/* 3D CORE HUD STAGE */
+/* 3D HUD ORBITAL CORE */
 .core-stage{
-  position:relative;height:33vh;min-height:200px;max-height:270px;
-  background:radial-gradient(circle at center,rgba(0,240,255,0.08) 0%,transparent 70%);
-  border:1px solid rgba(0,240,255,0.2);border-radius:12px;overflow:hidden;
+  position:relative;height:32vh;min-height:190px;max-height:260px;
+  background:radial-gradient(circle at center,rgba(0,240,255,0.06) 0%,transparent 70%);
+  border:1px solid rgba(0,240,255,0.15);border-radius:12px;overflow:hidden;
 }
 #core-canvas{width:100%;height:100%;display:block;touch-action:none;}
+
+/* HUD CORNER BRACKETS (ORIGINAL LOOK) */
+.bracket{position:absolute;width:14px;height:14px;border-color:var(--cyan);pointer-events:none;opacity:0.7;}
+.bracket.tl{top:6px;left:6px;border-top:1.5px solid var(--cyan);border-left:1.5px solid var(--cyan);}
+.bracket.tr{top:6px;right:6px;border-top:1.5px solid var(--cyan);border-right:1.5px solid var(--cyan);}
+.bracket.bl{bottom:6px;left:6px;border-bottom:1.5px solid var(--cyan);border-left:1.5px solid var(--cyan);}
+.bracket.br{bottom:6px;right:6px;border-bottom:1.5px solid var(--cyan);border-right:1.5px solid var(--cyan);}
+
 .core-hud-overlay{
   position:absolute;inset:0;pointer-events:none;
-  display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;
+  display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;
 }
-.hud-corner{font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:1px;opacity:0.8;}
+.hud-corner{font-family:var(--font-mono);font-size:9px;color:var(--cyan);letter-spacing:1px;opacity:0.75;}
 .hud-corner.top-left{align-self:flex-start;}
 .hud-corner.top-right{align-self:flex-end;}
 .hud-corner.bottom{align-self:center;font-size:11px;letter-spacing:2px;display:flex;align-items:center;gap:6px;}
@@ -87,24 +109,16 @@ body{
   width:6px;height:6px;background:var(--cyan);border-radius:50%;
   box-shadow:0 0 6px var(--cyan);animation:pulse 1s infinite;
 }
-.reticle{
-  position:absolute;width:40px;height:40px;border:1px solid rgba(0,240,255,0.25);
-  top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
-}
-.reticle::before,.reticle::after{
-  content:'';position:absolute;background:var(--cyan);opacity:0.6;
-}
-.reticle::before{width:8px;height:1px;top:50%;left:-12px;}
-.reticle::after{width:1px;height:8px;left:50%;top:-12px;}
 
 /* CHAT STREAM */
 .chat-stream{
-  flex:1;overflow-y:auto;padding:8px 4px;display:flex;
+  flex:1;overflow-y:auto;padding:6px 2px;display:flex;
   flex-direction:column;gap:10px;scroll-behavior:smooth;
   user-select:text;-webkit-user-select:text;
 }
 .chat-stream::-webkit-scrollbar{width:3px;}
-.chat-stream::-webkit-scrollbar-thumb{background:rgba(0,240,255,0.3);border-radius:3px;}
+.chat-stream::-webkit-scrollbar-thumb{background:rgba(0,240,255,0.25);border-radius:3px;}
+
 .msg{
   display:flex;flex-direction:column;max-width:88%;animation:slideIn 0.25s ease forwards;
 }
@@ -115,96 +129,81 @@ body{
   margin-bottom:3px;display:flex;gap:6px;align-items:center;
 }
 .msg.user .msg-meta{justify-content:flex-end;}
-.msg-badge{
-  padding:1px 5px;border-radius:3px;font-size:8px;letter-spacing:1px;
-}
-.msg.bubu .msg-badge{background:rgba(0,240,255,0.15);color:var(--cyan);border:1px solid rgba(0,240,255,0.4);}
-.msg.user .msg-badge{background:rgba(255,0,85,0.15);color:var(--magenta);border:1px solid rgba(255,0,85,0.4);}
+.msg-badge{padding:1px 5px;border-radius:3px;font-size:8px;letter-spacing:1px;}
+.msg.bubu .msg-badge{background:rgba(0,240,255,0.15);color:var(--cyan);border:1px solid rgba(0,240,255,0.3);}
+.msg.user .msg-badge{background:rgba(255,0,85,0.15);color:var(--magenta);border:1px solid rgba(255,0,85,0.3);}
+
 .msg-bubble{
-  padding:10px 13px;border-radius:10px;font-size:14px;line-height:1.45;
-  position:relative;backdrop-filter:blur(8px);word-break:break-word;
+  padding:10px 13px;border-radius:10px;font-size:14.5px;line-height:1.45;
+  word-break:break-word;
 }
 .msg.bubu .msg-bubble{
   background:rgba(8,22,40,0.85);border:1px solid rgba(0,240,255,0.25);
-  border-left:3px solid var(--cyan);box-shadow:0 0 15px rgba(0,240,255,0.1);color:#fff;
+  border-left:3px solid var(--cyan);box-shadow:0 0 15px rgba(0,240,255,0.08);color:#fff;
 }
 .msg.user .msg-bubble{
   background:rgba(35,10,25,0.85);border:1px solid rgba(255,0,85,0.25);
-  border-right:3px solid var(--magenta);box-shadow:0 0 15px rgba(255,0,85,0.1);color:#fff;
+  border-right:3px solid var(--magenta);box-shadow:0 0 15px rgba(255,0,85,0.08);color:#fff;
 }
 .msg-bubble img{max-width:100%;border-radius:6px;margin-top:6px;border:1px solid rgba(0,240,255,0.3);}
 
-/* SEARCH SOURCES CHIPS */
 .sources-panel{
   margin-top:8px;padding-top:6px;border-top:1px dashed rgba(0,240,255,0.2);
   display:flex;flex-wrap:wrap;gap:6px;align-items:center;
 }
-.sources-title{
-  font-family:var(--font-mono);font-size:9px;color:var(--green);
-  letter-spacing:1px;width:100%;margin-bottom:2px;
-}
 .source-chip{
-  background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.3);
+  background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.35);
   color:#00ff88;font-family:var(--font-mono);font-size:10px;
   padding:2px 7px;border-radius:4px;text-decoration:none;
-  display:inline-flex;align-items:center;gap:4px;
 }
-.cursor{display:inline-block;width:6px;height:12px;background:var(--cyan);margin-left:2px;animation:blink 0.8s infinite;}
 
-/* INPUT HUD BAR */
+/* INPUT BAR */
 .hud-input-bar{
-  display:flex;align-items:center;gap:8px;padding:8px 10px;
-  background:rgba(8,15,30,0.92);border:1px solid rgba(0,240,255,0.3);
-  border-radius:10px;backdrop-filter:blur(10px);
+  display:flex;align-items:center;gap:8px;padding:8px 12px;
+  background:rgba(8,15,30,0.92);border:1px solid rgba(0,240,255,0.25);
+  border-radius:12px;backdrop-filter:blur(10px);position:relative;z-index:10;
 }
 .hud-input-bar input{
   flex:1;background:transparent;border:none;outline:none;
   color:#fff;font-family:var(--font-body);font-size:15px;
-  user-select:text;-webkit-user-select:text;
+  user-select:text;-webkit-user-select:text;min-height:34px;
 }
 .hud-input-bar input::placeholder{color:var(--text-dim);font-family:var(--font-mono);font-size:12px;}
 .icon-btn{
   background:transparent;border:none;color:var(--cyan);
   width:36px;height:36px;display:grid;place-items:center;border-radius:8px;cursor:pointer;
-  touch-action:manipulation;
 }
-.icon-btn:active{transform:scale(0.92);background:rgba(0,240,255,0.15);}
 .send-btn{background:rgba(0,240,255,0.15);border:1px solid var(--cyan);}
 .send-btn svg{fill:var(--cyan);}
 
-/* AUDIO WAVEFORM */
+/* AUDIO BAR */
 .audio-bar-box{
   height:18px;display:flex;align-items:center;justify-content:space-between;
   padding:0 8px;font-family:var(--font-mono);font-size:9px;color:var(--text-dim);
 }
 .audio-bar-canvas{width:65%;height:14px;}
 
-/* DOCK NAVIGATION */
+/* DOCK */
 .dock{
   display:flex;justify-content:space-around;align-items:center;
-  background:rgba(4,9,20,0.95);border-top:1px solid rgba(0,240,255,0.25);
-  padding:6px 4px 8px;backdrop-filter:blur(15px);position:relative;z-index:10;
+  background:rgba(4,9,20,0.95);border-top:1px solid rgba(0,240,255,0.2);
+  padding:6px 4px 8px;position:relative;z-index:10;
 }
 .dock-item{
   display:flex;flex-direction:column;align-items:center;gap:3px;
   background:none;border:none;color:var(--text-dim);cursor:pointer;
   font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
-  padding:4px 10px;border-radius:6px;transition:all 0.2s;position:relative;
-  touch-action:manipulation;
+  padding:4px 10px;border-radius:6px;transition:all 0.2s;
 }
 .dock-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;}
 .dock-item.active{color:var(--cyan);}
 .dock-item.active svg{stroke:var(--cyan);filter:drop-shadow(0 0 6px var(--cyan));}
-.dock-item.active::after{
-  content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;
-  background:var(--cyan);box-shadow:0 0 8px var(--cyan);border-radius:2px;
-}
 
 .mic-orb-btn{
-  position:relative;top:-12px;width:58px;height:58px;border-radius:50%;
+  position:relative;top:-12px;width:56px;height:56px;border-radius:50%;
   background:radial-gradient(circle at 30% 30%,#00f0ff,#004466 70%);
   border:2px solid var(--cyan);box-shadow:0 0 20px var(--cyan-glow);
-  display:grid;place-items:center;cursor:pointer;touch-action:manipulation;
+  display:grid;place-items:center;cursor:pointer;
 }
 .mic-orb-btn svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;}
 .mic-orb-btn.listening{
@@ -216,14 +215,14 @@ body{
   border-color:var(--green);box-shadow:0 0 22px rgba(0,255,136,0.6);
 }
 
-/* PANELS (SETTINGS, TIMELINE, VISION) */
+/* PANELS */
 .panel-view{
-  padding:16px;overflow-y:auto;flex:1;gap:14px;
+  padding:16px;overflow-y:auto;flex:1;
   user-select:text;-webkit-user-select:text;
 }
 .panel-card{
-  background:var(--bg-panel);border:1px solid rgba(0,240,255,0.25);
-  border-radius:10px;padding:14px;backdrop-filter:blur(10px);margin-bottom:12px;
+  background:var(--bg-panel);border:1px solid rgba(0,240,255,0.2);
+  border-radius:10px;padding:14px;margin-bottom:12px;
 }
 .panel-title{
   font-family:var(--font-hud);font-size:12px;color:var(--cyan);
@@ -232,7 +231,7 @@ body{
 .panel-field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
 .panel-field label{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);}
 .panel-field input,.panel-field select,.panel-field textarea{
-  background:rgba(3,7,18,0.75);border:1px solid rgba(0,240,255,0.25);
+  background:rgba(3,7,18,0.7);border:1px solid rgba(0,240,255,0.25);
   border-radius:6px;padding:8px 10px;color:#fff;font-family:var(--font-mono);
   font-size:12px;outline:none;user-select:text;-webkit-user-select:text;
 }
@@ -243,7 +242,7 @@ body{
   background:rgba(0,240,255,0.15);border:1px solid var(--cyan);
   color:var(--cyan);font-family:var(--font-hud);font-size:11px;
   letter-spacing:1px;padding:10px;border-radius:6px;cursor:pointer;
-  display:flex;justify-content:center;align-items:center;gap:8px;touch-action:manipulation;
+  display:flex;justify-content:center;align-items:center;gap:8px;
 }
 .btn-primary:active{background:var(--cyan);color:#000;}
 .btn-danger{
@@ -261,8 +260,7 @@ body{
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-@keyframes orbPulse{0%{transform:scale(1);}100%{transform:scale(1.12);}}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+@keyframes orbPulse{0%{transform:scale(1);}100%{transform:scale(1.1);}}
 @keyframes slideIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 </style>
 </head>
@@ -285,17 +283,20 @@ body{
   </header>
 
   <main class="views-container">
-    <!-- NEURAL CHAT VIEW (DEFAULT ACTIVE) -->
+    <!-- NEURAL CHAT VIEW (ONLY THIS LOADS BY DEFAULT) -->
     <section id="view-neural" class="view active">
       <div class="core-stage">
+        <div class="bracket tl"></div>
+        <div class="bracket tr"></div>
+        <div class="bracket bl"></div>
+        <div class="bracket br"></div>
         <canvas id="core-canvas"></canvas>
-        <div class="reticle"></div>
         <div class="core-hud-overlay">
-          <div class="hud-corner top-left">ORB // V2.8<br>DRAG TO ROTATE</div>
-          <div class="hud-corner top-right">SEARCH: ACTIVE<br>VOX: AUTO-LOOP</div>
+          <div class="hud-corner top-left">ORB // V2.5<br>DRAG TO ROTATE</div>
+          <div class="hud-corner top-right">HARMONIC 0.04<br>Q: HI</div>
           <div class="hud-corner bottom">
             <div class="pulse"></div>
-            <span id="core-status-text">IDLE // TAP MIC FOR HANDS-FREE</span>
+            <span id="core-status-text">IDLE // BREATHING ORBIT</span>
           </div>
         </div>
       </div>
@@ -303,18 +304,18 @@ body{
       <div class="chat-stream" id="chat-stream">
         <div class="msg bubu">
           <div class="msg-meta"><span class="msg-badge">BUBU</span><span>BOOT</span></div>
-          <div class="msg-bubble">Salaam boss! Bubu online hai. Sci-Fi HUD active hai — mic dabao ya likho!</div>
+          <div class="msg-bubble">Salaam boss! Bubu online hai. Mic dabao ya likho — hukam karo.</div>
         </div>
       </div>
 
       <div class="audio-bar-box">
-        <span>VOX // SPECTRUM</span>
+        <span>VOX // SIM</span>
         <canvas class="audio-bar-canvas" id="audio-canvas"></canvas>
-        <span id="audio-pwr">00%</span>
+        <span id="audio-pwr">05%</span>
       </div>
 
       <div class="hud-input-bar">
-        <input type="text" id="user-input" placeholder="Kuch bhi pucho ya mic dabao..." autocomplete="off" />
+        <input type="text" id="user-input" placeholder="Likho ya mic dabao..." autocomplete="off" />
         <button class="icon-btn" id="attach-btn" title="Attach Vision">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         </button>
@@ -363,16 +364,9 @@ body{
         <div class="panel-field">
           <label>PRIMARY GEMINI MODEL</label>
           <select id="cfg-gemini-model">
-            <option value="gemini-flash-lite-latest" selected>gemini-flash-lite-latest (Fastest + Web Search)</option>
+            <option value="gemini-flash-lite-latest" selected>gemini-flash-lite-latest (Fastest + Google Search)</option>
             <option value="gemini-flash-latest">gemini-flash-latest (Standard)</option>
             <option value="gemini-pro-latest">gemini-pro-latest (Deep Research)</option>
-          </select>
-        </div>
-        <div class="panel-field">
-          <label>GOOGLE LIVE WEB SEARCH</label>
-          <select id="cfg-search-enabled">
-            <option value="true" selected>ENABLED (Real-time Internet & Sources)</option>
-            <option value="false">DISABLED</option>
           </select>
         </div>
         <div class="panel-field">
@@ -389,24 +383,23 @@ body{
       <div class="panel-card">
         <div class="panel-title">BUBU SYSTEM PROMPT</div>
         <div class="panel-field">
-          <textarea id="cfg-sys-prompt" rows="4">You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. When asked for live info, facts, news or prices, fetch fresh internet data and provide exact info cleanly.</textarea>
+          <textarea id="cfg-sys-prompt" rows="4">You are BUBU, a witty, ultra-smart sci-fi AI assistant. Reply in Roman Urdu by default; if spoken to in English, reply in English. Keep answers crisp, direct and energetic.</textarea>
         </div>
         <button class="btn-primary" id="cfg-prompt-save-btn">UPDATE PERSONALITY</button>
       </div>
     </section>
   </main>
 
-  <!-- BOTTOM SCI-FI DOCK -->
   <nav class="dock">
     <button class="dock-item active" data-tab="neural">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6m0 6v6M3 12h6m6 0h6"/></svg>
-      <span>NEURAL</span>
+      <span>NEURAL LINK</span>
     </button>
     <button class="dock-item" data-tab="timeline">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
       <span>TIMELINE</span>
     </button>
-    <button class="mic-orb-btn" id="dock-mic" title="Hands-Free Voice Loop">
+    <button class="mic-orb-btn" id="dock-mic" title="Voice Channel">
       <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4m-4 0h8"/></svg>
     </button>
     <button class="dock-item" data-tab="vision">
@@ -421,7 +414,7 @@ body{
 </div>
 
 <script>
-/* ================= BUBU AI ENGINE ================= */
+/* BUBU SCI-FI CORE ENGINE */
 const BUBU_STATE = { IDLE:'IDLE', LISTENING:'LISTENING', THINKING:'THINKING', SPEAKING:'SPEAKING' };
 let currentState = BUBU_STATE.IDLE;
 let isHandsFreeLoop = false;
@@ -431,10 +424,9 @@ const DEFAULT_MODELS = ['gemini-flash-lite-latest','gemini-flash-latest','gemini
 let appConfig = {
   geminiKey: localStorage.getItem('bubu_gemini_key') || '',
   geminiModel: localStorage.getItem('bubu_gemini_model') || 'gemini-flash-lite-latest',
-  searchEnabled: localStorage.getItem('bubu_search_enabled') !== 'false',
   elevenKey: localStorage.getItem('bubu_eleven_key') || '',
   elevenVoice: localStorage.getItem('bubu_eleven_voice') || '21m00Tcm4TlvDq8ikWAM',
-  systemPrompt: localStorage.getItem('bubu_prompt') || 'You are BUBU, a witty, ultra-smart sci-fi AI assistant with real-time Google search capabilities. Reply in conversational Roman Urdu by default; if spoken to in English, reply in English. Keep answers crisp, direct and energetic.'
+  systemPrompt: localStorage.getItem('bubu_prompt') || 'You are BUBU, a witty, ultra-smart sci-fi AI assistant. Reply in Roman Urdu by default; if spoken to in English, reply in English. Keep answers crisp, direct and energetic.'
 };
 
 let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
@@ -457,16 +449,16 @@ function updateHUDState(state){
   sub.textContent = `STATE:${state} • SEARCH:LIVE`;
 
   if(state === BUBU_STATE.LISTENING){
-    coreSub.textContent = 'LISTENING // SPEAK NOW';
+    coreSub.textContent = 'LISTENING // RESONANCE ORBIT';
     micBtn.classList.add('listening');
   } else if(state === BUBU_STATE.THINKING){
-    coreSub.textContent = 'SEARCHING & COMPUTING // LIVE INTEL';
+    coreSub.textContent = 'THINKING // NEURAL GRID';
     micBtn.classList.remove('listening');
   } else if(state === BUBU_STATE.SPEAKING){
-    coreSub.textContent = 'SPEAKING // TRANSMITTING AUDIO';
+    coreSub.textContent = 'SPEAKING // VOX ACTIVE';
     micBtn.classList.remove('listening');
   } else {
-    coreSub.textContent = isHandsFreeLoop ? 'VOICE LOOP ACTIVE // READY' : 'IDLE // TAP MIC FOR HANDS-FREE';
+    coreSub.textContent = isHandsFreeLoop ? 'VOICE LOOP // READY' : 'IDLE // BREATHING ORBIT';
     micBtn.classList.remove('listening');
   }
 
@@ -501,21 +493,21 @@ function initCore(){
       x: rad * Math.sin(phi) * Math.cos(theta),
       y: rad * Math.sin(phi) * Math.sin(theta),
       z: rad * Math.cos(phi),
-      color: Math.random() > 0.4 ? '#00f0ff' : (Math.random() > 0.5 ? '#00ff88' : '#ff0055')
+      color: Math.random() > 0.4 ? '#00f0ff' : '#ff0055'
     });
   }
 }
 
 function resizeCanvas(){
   const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width * (window.devicePixelRatio || 1);
-  canvas.height = rect.height * (window.devicePixelRatio || 1);
+  canvas.width = rect.width;
+  canvas.height = rect.height;
 }
 
 canvas.addEventListener('pointerdown', e => {
   isDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY;
 });
-window.addEventListener('pointermove', e => {
+canvas.addEventListener('pointermove', e => {
   if(!isDragging) return;
   rotY += (e.clientX - lastMouseX) * 0.006;
   rotX += (e.clientY - lastMouseY) * 0.006;
@@ -531,9 +523,9 @@ function renderCore(){
 
   let speed = 0.008;
   let jitter = 0;
-  if(currentState === BUBU_STATE.LISTENING){ speed = 0.024; jitter = 2; }
-  else if(currentState === BUBU_STATE.THINKING){ speed = 0.045; jitter = 5; }
-  else if(currentState === BUBU_STATE.SPEAKING){ speed = 0.028; jitter = 3; }
+  if(currentState === BUBU_STATE.LISTENING){ speed = 0.022; jitter = 2; }
+  else if(currentState === BUBU_STATE.THINKING){ speed = 0.04; jitter = 4; }
+  else if(currentState === BUBU_STATE.SPEAKING){ speed = 0.025; jitter = 2; }
 
   if(!isDragging){ rotY += speed; rotX += speed * 0.4; }
 
@@ -580,12 +572,12 @@ function renderAudioWave(){
   actx.clearRect(0,0,w,h);
 
   const active = (currentState === BUBU_STATE.SPEAKING || currentState === BUBU_STATE.LISTENING);
-  const amp = active ? h * 0.42 : 2;
-  document.getElementById('audio-pwr').textContent = active ? `${Math.floor(Math.random()*40+55)}%` : '05%';
+  const amp = active ? h * 0.4 : 2;
+  document.getElementById('audio-pwr').textContent = active ? `${Math.floor(Math.random()*40+50)}%` : '05%';
 
   actx.beginPath();
   actx.lineWidth = 1.5;
-  actx.strokeStyle = (currentState === BUBU_STATE.LISTENING) ? '#ff0055' : (currentState === BUBU_STATE.SPEAKING ? '#00ff88' : '#00f0ff');
+  actx.strokeStyle = (currentState === BUBU_STATE.LISTENING) ? '#ff0055' : '#00f0ff';
 
   for(let x=0; x<w; x++){
     const y = h/2 + Math.sin(x*0.08 + wavePhase) * amp * Math.sin(x/w * Math.PI);
@@ -603,7 +595,7 @@ function appendMessage(sender, text, isHtml=false, imgBase64=null){
 
   const time = new Date().toTimeString().slice(0,8);
   const badge = sender === 'bubu' ? 'BUBU' : 'YOU';
-  const type = imgBase64 ? 'OPTIC' : 'LIVE';
+  const type = imgBase64 ? 'OPTIC' : 'TEXT';
 
   msg.innerHTML = `
     <div class="msg-meta"><span class="msg-badge">${badge}</span><span>${time}</span><span>${type}</span></div>
@@ -630,10 +622,10 @@ function escapeHTML(str){
   return String(str).replace(/[&<>'"]/g, t => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[t]));
 }
 
-/* GEMINI API WITH GOOGLE SEARCH GROUNDING */
+/* GEMINI API (WITH LIVE SEARCH) */
 async function callGemini(userText, imgBase64=null){
   if(!appConfig.geminiKey){
-    throw new Error('Gemini API key missing. SYSTEM tab par save karein.');
+    throw new Error('Gemini key missing. SYSTEM tab par save karein.');
   }
 
   const modelsToTry = [appConfig.geminiModel];
@@ -641,9 +633,7 @@ async function callGemini(userText, imgBase64=null){
 
   const parts = [];
   if(imgBase64){
-    parts.push({
-      inlineData: { mimeType: 'image/jpeg', data: imgBase64.split(',')[1] }
-    });
+    parts.push({ inlineData: { mimeType: 'image/jpeg', data: imgBase64.split(',')[1] } });
   }
   parts.push({ text: userText });
 
@@ -652,12 +642,9 @@ async function callGemini(userText, imgBase64=null){
 
   const payload = {
     systemInstruction: { parts: [{ text: sysPrompt }] },
-    contents: [{ role: 'user', parts }]
+    contents: [{ role: 'user', parts }],
+    tools: [{ googleSearch: {} }] // Real-time web search
   };
-
-  if(appConfig.searchEnabled){
-    payload.tools = [{ googleSearch: {} }];
-  }
 
   let lastError = null;
 
@@ -667,7 +654,7 @@ async function callGemini(userText, imgBase64=null){
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 28000);
+      const timeoutId = setTimeout(() => controller.abort(), 26000);
 
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -713,7 +700,7 @@ async function callGemini(userText, imgBase64=null){
       const errMsg = data?.error?.message || `HTTP ${res.status}`;
 
       if(errCode === 503 || errCode === 429){
-        lastError = new Error(`Server high demand (${errCode}).`);
+        lastError = new Error(`Server busy (${errCode}). Switching channel...`);
         continue;
       } else {
         throw new Error(`[${activeModel}] ${errMsg}`);
@@ -725,25 +712,20 @@ async function callGemini(userText, imgBase64=null){
     }
   }
 
-  throw lastError || new Error('All models busy. Please try again.');
+  throw lastError || new Error('All channels busy. Please retry.');
 }
 
 /* SPEECH SYNTHESIS (VOX) */
 async function speakResponse(text, onSpeechEnded){
   updateHUDState(BUBU_STATE.SPEAKING);
 
-  const clean = text.replace(/https?:\/\/\S+/g, '')
-                    .replace(/[*_#`~>\[\]\(\)]/g, '')
-                    .trim();
+  const clean = text.replace(/https?:\/\/\S+/g, '').replace(/[*_#`~>\[\]\(\)]/g, '').trim();
 
   if(appConfig.elevenKey && appConfig.elevenVoice){
     try {
       const resp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${appConfig.elevenVoice.trim()}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'xi-api-key': appConfig.elevenKey.trim()
-        },
+        headers: { 'Content-Type': 'application/json', 'xi-api-key': appConfig.elevenKey.trim() },
         body: JSON.stringify({
           text: clean.slice(0, 320),
           model_id: 'eleven_multilingual_v2',
@@ -758,9 +740,7 @@ async function speakResponse(text, onSpeechEnded){
         await audio.play();
         return;
       }
-    } catch(e) {
-      console.warn('ElevenLabs error, using device voice', e);
-    }
+    } catch(e) { console.warn('ElevenLabs error, using device voice', e); }
   }
 
   fallbackSpeak(clean, onSpeechEnded);
@@ -786,35 +766,29 @@ function fallbackSpeak(text, onSpeechEnded){
   window.speechSynthesis.speak(ut);
 }
 
-/* TYPEWRITER WITH SOURCES */
+/* TYPEWRITER STREAM */
 function streamTypewriter(element, fullText, sources, onComplete){
   element.textContent = '';
   let i = 0;
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor';
-  element.appendChild(cursor);
-
   const timer = setInterval(() => {
     if(i < fullText.length){
       element.textContent = fullText.slice(0, i+1);
-      element.appendChild(cursor);
       i++;
       document.getElementById('chat-stream').scrollTop = document.getElementById('chat-stream').scrollHeight;
     } else {
       clearInterval(timer);
-      cursor.remove();
 
       if(sources && sources.length > 0){
         const srcBox = document.createElement('div');
         srcBox.className = 'sources-panel';
-        srcBox.innerHTML = '<div class="sources-title">🌐 LIVE SEARCH SOURCES:</div>';
+        srcBox.innerHTML = '<div style="font-family:var(--font-mono);font-size:9px;color:var(--green);width:100%;margin-bottom:2px;">🌐 LIVE WEB SOURCES:</div>';
         sources.forEach(src => {
           const a = document.createElement('a');
           a.className = 'source-chip';
           a.href = src.uri;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.innerHTML = `<span>🔗</span> <span>${escapeHTML(src.title.slice(0,28))}</span>`;
+          a.textContent = '🔗 ' + src.title.slice(0,28);
           srcBox.appendChild(a);
         });
         element.appendChild(srcBox);
@@ -822,7 +796,7 @@ function streamTypewriter(element, fullText, sources, onComplete){
 
       if(onComplete) onComplete();
     }
-  }, 10);
+  }, 11);
 }
 
 /* MESSAGE TRANSMISSION */
@@ -841,7 +815,7 @@ async function handleSend(manualPrompt=null){
   appendMessage('user', text || '(Transmitted optical data)', false, imgData);
   updateHUDState(BUBU_STATE.THINKING);
 
-  const replyNode = appendMessage('bubu', 'Connecting to neural grid & Google search...');
+  const replyNode = appendMessage('bubu', 'Connecting to neural grid...');
   const bubble = replyNode.querySelector('.msg-bubble');
 
   try {
@@ -850,9 +824,7 @@ async function handleSend(manualPrompt=null){
       speakResponse(result.text, () => {
         if(isHandsFreeLoop){
           setTimeout(() => {
-            if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE){
-              startVoiceCapture();
-            }
+            if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE) startVoiceCapture();
           }, 350);
         }
       });
@@ -861,21 +833,19 @@ async function handleSend(manualPrompt=null){
     bubble.style.color = '#ff0055';
     bubble.textContent = `[${appConfig.geminiModel}] ${err.message}`;
     updateHUDState(BUBU_STATE.IDLE);
-    if(isHandsFreeLoop){
-      setTimeout(() => startVoiceCapture(), 1500);
-    }
+    if(isHandsFreeLoop) setTimeout(() => startVoiceCapture(), 1500);
   } finally {
     isProcessing = false;
   }
 }
 
-/* HANDS-FREE VOICE LOOP */
+/* HANDS-FREE VOICE */
 let recognition = null;
 
 function initSTT(){
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SpeechRec){
-    showToast('Voice STT not supported on this device browser.');
+    showToast('Voice STT not supported on this device.');
     return;
   }
   recognition = new SpeechRec();
@@ -887,18 +857,14 @@ function initSTT(){
 
   recognition.onresult = (e) => {
     const transcript = e.results[0][0].transcript;
-    if(transcript && transcript.trim().length > 0){
-      handleSend(transcript);
-    }
+    if(transcript && transcript.trim().length > 0) handleSend(transcript);
   };
 
   recognition.onerror = () => {
     if(currentState === BUBU_STATE.LISTENING) updateHUDState(BUBU_STATE.IDLE);
     if(isHandsFreeLoop){
       setTimeout(() => {
-        if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE && !isProcessing){
-          startVoiceCapture();
-        }
+        if(isHandsFreeLoop && currentState === BUBU_STATE.IDLE && !isProcessing) startVoiceCapture();
       }, 1000);
     }
   };
@@ -927,12 +893,12 @@ document.getElementById('dock-mic').addEventListener('click', () => {
     showToast('Voice loop stopped.');
   } else {
     isHandsFreeLoop = true;
-    showToast('Hands-Free Live Voice Active! Speak now...');
+    showToast('Hands-Free Voice Active! Speak now...');
     startVoiceCapture();
   }
 });
 
-/* OPTICAL FEED (CAMERA) */
+/* OPTICAL CAMERA */
 let camStream = null;
 const liveVideo = document.getElementById('live-video');
 
@@ -955,7 +921,6 @@ document.getElementById('btn-capture-cam').addEventListener('click', () => {
   snap.height = liveVideo.videoHeight || 480;
   snap.getContext('2d').drawImage(liveVideo, 0, 0);
   pendingImageBase64 = snap.toDataURL('image/jpeg', 0.8);
-
   switchTab('neural');
   document.getElementById('user-input').value = 'Is image ko dekh kar batao ye kya hai?';
   showToast('Frame locked! Press Send.');
@@ -976,7 +941,7 @@ document.getElementById('camera-file').addEventListener('change', (e) => {
   reader.readAsDataURL(file);
 });
 
-/* DOCK TABS SWITCHER */
+/* DOCK NAVIGATION */
 function switchTab(tabId){
   document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
   const btn = document.querySelector(`.dock-item[data-tab="${tabId}"]`);
@@ -1020,13 +985,11 @@ document.getElementById('clear-history-btn').addEventListener('click', () => {
 document.getElementById('cfg-save-btn').addEventListener('click', () => {
   appConfig.geminiKey = document.getElementById('cfg-gemini-key').value.trim();
   appConfig.geminiModel = document.getElementById('cfg-gemini-model').value.trim() || 'gemini-flash-lite-latest';
-  appConfig.searchEnabled = document.getElementById('cfg-search-enabled').value === 'true';
   appConfig.elevenKey = document.getElementById('cfg-eleven-key').value.trim();
   appConfig.elevenVoice = document.getElementById('cfg-eleven-voice').value.trim();
 
   localStorage.setItem('bubu_gemini_key', appConfig.geminiKey);
   localStorage.setItem('bubu_gemini_model', appConfig.geminiModel);
-  localStorage.setItem('bubu_search_enabled', appConfig.searchEnabled);
   localStorage.setItem('bubu_eleven_key', appConfig.elevenKey);
   localStorage.setItem('bubu_eleven_voice', appConfig.elevenVoice);
 
@@ -1050,7 +1013,6 @@ document.getElementById('user-input').addEventListener('keydown', (e) => {
 window.addEventListener('load', () => {
   document.getElementById('cfg-gemini-key').value = appConfig.geminiKey;
   document.getElementById('cfg-gemini-model').value = appConfig.geminiModel;
-  document.getElementById('cfg-search-enabled').value = appConfig.searchEnabled ? 'true' : 'false';
   document.getElementById('cfg-eleven-key').value = appConfig.elevenKey;
   document.getElementById('cfg-eleven-voice').value = appConfig.elevenVoice;
   document.getElementById('cfg-sys-prompt').value = appConfig.systemPrompt;
