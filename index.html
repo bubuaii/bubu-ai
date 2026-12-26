@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#030712">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BUBU AI // V4.5</title>
+  <title>BUBU AI // V4.6</title>
   
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   
   <style>
     /* ----------------------------------------------------
-       BUBU AI // V4.5 PURE CYBERPUNK HUD THEME
+       BUBU AI // V4.6 PURE CYBERPUNK HUD THEME
        ---------------------------------------------------- */
     :root {
       --bg-space: #030712;
@@ -55,7 +55,6 @@
       line-height: 1.4;
     }
 
-    /* Grid Overlay Background */
     body::before {
       content: '';
       position: absolute;
@@ -68,7 +67,6 @@
       z-index: 1;
     }
 
-    /* Ambient Glow Core */
     body::after {
       content: '';
       position: absolute;
@@ -80,7 +78,6 @@
       z-index: 1;
     }
 
-    /* Root App Layout */
     #app {
       position: relative;
       width: 100%;
@@ -92,9 +89,7 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* ----------------------------------------------------
-       TOP HUD STATUS BAR
-       ---------------------------------------------------- */
+    /* TOP HUD STATUS BAR */
     .hud-header {
       flex-shrink: 0;
       padding: 10px 16px;
@@ -174,9 +169,7 @@
       background: rgba(0, 255, 136, 0.06);
     }
 
-    /* ----------------------------------------------------
-       VIEW ROUTING CONTAINER
-       ---------------------------------------------------- */
+    /* VIEW CONTAINER */
     .views-viewport {
       flex: 1;
       position: relative;
@@ -195,14 +188,11 @@
       display: flex !important;
     }
 
-    /* ----------------------------------------------------
-       VIEW: NEURAL LINK (CHAT & ORB)
-       ---------------------------------------------------- */
+    /* NEURAL LINK CHAT & ORB */
     #view-neural {
       justify-content: space-between;
     }
 
-    /* Top Stage: 3D Orb & Waveform */
     .hud-stage {
       flex-shrink: 0;
       position: relative;
@@ -216,7 +206,6 @@
       background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 75%);
     }
 
-    /* Reticle Corner Brackets */
     .hud-bracket {
       position: absolute;
       width: 12px;
@@ -250,7 +239,6 @@
       letter-spacing: 1px;
     }
 
-    /* Canvas 3D Orb Container */
     .orb-canvas-wrap {
       width: 140px;
       height: 140px;
@@ -266,7 +254,6 @@
       border-radius: 50%;
     }
 
-    /* Waveform visualizer */
     .waveform-bar-wrap {
       position: absolute;
       bottom: 8px;
@@ -287,7 +274,6 @@
       opacity: 0.85;
     }
 
-    /* Scrollable Message Stream */
     .message-stream {
       flex: 1;
       overflow-y: auto;
@@ -298,15 +284,6 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    .message-stream::-webkit-scrollbar {
-      width: 4px;
-    }
-    .message-stream::-webkit-scrollbar-thumb {
-      background: rgba(0, 240, 255, 0.2);
-      border-radius: 2px;
-    }
-
-    /* Message HUD Cards */
     .msg-row {
       display: flex;
       flex-direction: column;
@@ -363,7 +340,6 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
-    /* Grounding Search Chips */
     .grounding-box {
       margin-top: 8px;
       padding-top: 8px;
@@ -385,15 +361,8 @@
       border-radius: 3px;
       color: var(--cyan);
       text-decoration: none;
-      transition: all 0.2s;
     }
 
-    .ground-chip:hover {
-      background: rgba(0, 240, 255, 0.2);
-      color: #fff;
-    }
-
-    /* Live Input Console */
     .hud-console {
       flex-shrink: 0;
       padding: 10px 14px;
@@ -432,7 +401,6 @@
       font-family: var(--font-ui);
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .hud-input:focus {
@@ -451,7 +419,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .btn-send:active {
@@ -460,9 +427,7 @@
       color: #000;
     }
 
-    /* ----------------------------------------------------
-       VIEW: TIMELINE (HISTORY)
-       ---------------------------------------------------- */
+    /* TIMELINE */
     #view-timeline {
       padding: 16px;
       overflow-y: auto;
@@ -514,15 +479,9 @@
     .history-card .h-reply {
       font-size: 13px;
       color: var(--text-main);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
-    /* ----------------------------------------------------
-       VIEW: VISION (CAMERA ANALYSIS)
-       ---------------------------------------------------- */
+    /* VISION */
     #view-vision {
       padding: 16px;
       display: flex;
@@ -554,9 +513,7 @@
       display: none;
     }
 
-    /* ----------------------------------------------------
-       VIEW: SYSTEM (SETTINGS & APIS)
-       ---------------------------------------------------- */
+    /* SYSTEM CONFIG */
     #view-system {
       padding: 16px;
       overflow-y: auto;
@@ -603,11 +560,6 @@
       outline: none;
     }
 
-    .sys-input:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan-dim);
-    }
-
     .btn-action {
       width: 100%;
       height: 38px;
@@ -651,9 +603,7 @@
       overflow-y: auto;
     }
 
-    /* ----------------------------------------------------
-       BOTTOM DOCK CONTROLS (NAV & VOICE ORB)
-       ---------------------------------------------------- */
+    /* BOTTOM NAV DOCK */
     .hud-dock {
       flex-shrink: 0;
       height: 64px;
@@ -681,7 +631,6 @@
       font-size: 9px;
       cursor: pointer;
       padding: 6px 12px;
-      transition: color 0.2s;
     }
 
     .nav-tab svg {
@@ -694,7 +643,6 @@
       color: var(--cyan);
     }
 
-    /* Center Mic Trigger Orb */
     .dock-mic-wrap {
       position: relative;
       top: -16px;
@@ -715,10 +663,6 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .btn-dock-mic:active {
-      transform: scale(0.92);
-    }
-
     .btn-dock-mic.listening {
       background: radial-gradient(circle at 35% 35%, #ff0055 0%, #990033 100%);
       box-shadow: 0 0 24px var(--magenta-glow);
@@ -731,9 +675,6 @@
       stroke: currentColor;
     }
 
-    /* ----------------------------------------------------
-       KEYFRAME ANIMATIONS
-       ---------------------------------------------------- */
     @keyframes ledPulse {
       0%, 100% { opacity: 0.8; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.15); }
@@ -753,13 +694,12 @@
 <body>
 
   <div id="app">
-    <!-- Top HUD Header -->
     <header class="hud-header">
       <div class="brand-group">
         <div id="coreLed" class="core-pulse-led"></div>
         <div>
-          <div class="brand-title">BUBU AI <span>// V4.5</span></div>
-          <div id="engineStatusTag" class="brand-sub">ENGINE:AUTO-RESOLVE • UNIVERSAL-KEY</div>
+          <div class="brand-title">BUBU AI <span>// V4.6</span></div>
+          <div id="engineStatusTag" class="brand-sub">ENGINE:DYNAMIC-CORE • UNIVERSAL-KEY</div>
         </div>
       </div>
       <div class="telemetry-group">
@@ -768,12 +708,9 @@
       </div>
     </header>
 
-    <!-- Center Views Container -->
     <main class="views-viewport">
-      
-      <!-- VIEW 1: NEURAL LINK (CHAT & HUD STAGE) -->
+      <!-- NEURAL LINK -->
       <section id="view-neural" class="view active">
-        <!-- 3D Particle Orb Stage -->
         <div class="hud-stage">
           <div class="hud-bracket tl"></div>
           <div class="hud-bracket tr"></div>
@@ -787,13 +724,9 @@
             <canvas id="orbCanvas" width="140" height="140"></canvas>
           </div>
 
-          <!-- Dual Audio Waveform Visualizer -->
-          <div id="waveformBar" class="waveform-bar-wrap">
-            <!-- 24 Audio Columns Generated Dynamically -->
-          </div>
+          <div id="waveformBar" class="waveform-bar-wrap"></div>
         </div>
 
-        <!-- Chat Stream -->
         <div id="messageStream" class="message-stream">
           <div class="msg-row assistant">
             <div class="msg-header">
@@ -801,12 +734,11 @@
               <span>BUBU CORE // SYS_INIT</span>
             </div>
             <div class="msg-bubble">
-              Assalam-o-Alaikum! Main BUBU AI hoon. V4.5 Auto-Discovery Engine active hai. Main Roman Urdu aur English dono bol aur samajh sakta hoon. Aaj main aapki kya madad karoon?
+              Assalam-o-Alaikum! Main BUBU AI hoon. V4.6 Unified Engine active hai. Main Roman Urdu aur English dono bol aur samajh sakta hoon. Hukum karein!
             </div>
           </div>
         </div>
 
-        <!-- Input Console -->
         <div class="hud-console">
           <div class="input-wrapper">
             <span class="cmd-prefix">&gt;</span>
@@ -821,18 +753,16 @@
         </div>
       </section>
 
-      <!-- VIEW 2: TIMELINE (HISTORY) -->
+      <!-- TIMELINE -->
       <section id="view-timeline" class="view">
         <div class="timeline-title">
           <span>// NEURAL TRANSMISSION LOGS</span>
           <button id="btnClearHistory" class="btn-clear-history">PURGE LOGS</button>
         </div>
-        <div id="timelineContainer">
-          <!-- Populated from localStorage -->
-        </div>
+        <div id="timelineContainer"></div>
       </section>
 
-      <!-- VIEW 3: VISION (CAMERA ANALYSIS) -->
+      <!-- VISION -->
       <section id="view-vision" class="view">
         <div class="vision-target-box">
           <div class="hud-bracket tl"></div>
@@ -855,14 +785,14 @@
         </button>
       </section>
 
-      <!-- VIEW 4: SYSTEM (SETTINGS & API TEST) -->
+      <!-- SYSTEM -->
       <section id="view-system" class="view">
         <div class="panel-section">
           <div class="sec-title">
             <span>⚙</span>
-            <span>GEMINI NEURAL API CONFIG</span>
+            <span>GEMINI / GEMMA NEURAL API CONFIG</span>
           </div>
-          <label class="field-label">GOOGLE AI STUDIO API KEY (ALL KEY FORMATS ACCEPTED)</label>
+          <label class="field-label">GOOGLE AI STUDIO API KEY</label>
           <input type="password" id="sysApiKeyInput" class="sys-input" placeholder="Paste AQ... or AIza... Key Here" spellcheck="false">
           
           <button id="btnTestApi" class="btn-action" style="margin-bottom: 8px;">
@@ -886,10 +816,8 @@
           </div>
         </div>
       </section>
-
     </main>
 
-    <!-- Bottom Navigation Dock -->
     <nav class="hud-dock">
       <button class="nav-tab active" data-target="view-neural">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -908,7 +836,6 @@
         <span>TIMELINE</span>
       </button>
 
-      <!-- Center Hands-free Continuous Mic Orb -->
       <div class="dock-mic-wrap">
         <button id="btnDockMic" class="btn-dock-mic" title="Voice Mode Loop">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -945,33 +872,12 @@
     </nav>
   </div>
 
-  <!-- ----------------------------------------------------
-       BUBU AI CORE JAVASCRIPT ENGINE (V4.5)
-       ---------------------------------------------------- -->
   <script>
-    // System Instructions
-    const SYSTEM_PERSONA = `You are BUBU AI, a hyper-intelligent, dark sci-fi futuristic cyberpunk HUD AI assistant. 
-You speak fluent Roman Urdu by default, and seamlessly switch to English if the user speaks or writes in English. 
-Keep answers concise, direct, witty, and accurate. When live internet or news/weather/data is queried, use your real-time grounding facts cleanly.`;
+    const SYSTEM_PERSONA = `You are BUBU AI, a dark sci-fi futuristic cyberpunk HUD assistant. You speak fluent Roman Urdu by default, and switch to English when spoken or written in English. Keep answers concise, witty, accurate, and direct.`;
 
-    // Candidate Fallback Probes
-    const FALLBACK_PROBES = [
-      { ver: 'v1beta', model: 'gemini-2.0-flash-exp' },
-      { ver: 'v1beta', model: 'gemini-2.0-flash-001' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash-002' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash-001' },
-      { ver: 'v1beta', model: 'gemini-2.0-flash' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash' },
-      { ver: 'v1beta', model: 'gemini-1.5-flash-8b' },
-      { ver: 'v1',     model: 'gemini-1.5-flash' },
-      { ver: 'v1beta', model: 'gemini-2.0-flash-lite-preview-02-05' },
-      { ver: 'v1beta', model: 'gemini-1.5-pro-002' },
-      { ver: 'v1beta', model: 'gemini-1.5-pro' }
-    ];
-
-    // State Variables
+    // State
     let activeApiKey = localStorage.getItem('bubu_api_key') || '';
-    let activeModel = localStorage.getItem('bubu_active_model') || 'gemini-2.0-flash-exp';
+    let activeModel = localStorage.getItem('bubu_active_model') || 'gemma-4-31b-it';
     let activeVer = localStorage.getItem('bubu_active_ver') || 'v1beta';
     let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
     let isVoiceListening = false;
@@ -979,7 +885,7 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
     let isGenerating = false;
     let selectedVisionBase64 = null;
 
-    // DOM Elements
+    // Elements
     const views = document.querySelectorAll('.view');
     const navTabs = document.querySelectorAll('.nav-tab');
     const coreLed = document.getElementById('coreLed');
@@ -1001,9 +907,6 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
     const visionImgPreview = document.getElementById('visionImgPreview');
     const visionPlaceholder = document.getElementById('visionPlaceholder');
 
-    // ----------------------------------------------------
-    // INITIALIZATION
-    // ----------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       initNavigation();
       initWaveformBars();
@@ -1022,38 +925,24 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
     }
 
     function updateMetricTag() {
-      modelMetricTag.innerText = activeModel.toUpperCase().replace('GEMINI-', '');
+      modelMetricTag.innerText = activeModel.toUpperCase().replace('MODELS/', '');
     }
 
-    // ----------------------------------------------------
-    // NAVIGATION ROUTER
-    // ----------------------------------------------------
     function initNavigation() {
       navTabs.forEach(tab => {
         tab.addEventListener('click', () => {
           const targetId = tab.dataset.target;
-          
           navTabs.forEach(t => t.classList.remove('active'));
           tab.classList.add('active');
-
           views.forEach(v => {
-            if (v.id === targetId) {
-              v.classList.add('active');
-            } else {
-              v.classList.remove('active');
-            }
+            if (v.id === targetId) v.classList.add('active');
+            else v.classList.remove('active');
           });
-
-          if (targetId === 'view-timeline') {
-            renderTimeline();
-          }
+          if (targetId === 'view-timeline') renderTimeline();
         });
       });
     }
 
-    // ----------------------------------------------------
-    // WAVEFORM VISUALIZER
-    // ----------------------------------------------------
     function initWaveformBars() {
       const wrap = document.getElementById('waveformBar');
       wrap.innerHTML = '';
@@ -1069,26 +958,17 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
       cols.forEach((col, idx) => {
         const h = Math.max(3, Math.min(18, Math.sin(Date.now() * 0.008 + idx * 0.4) * 8 * intensity + (intensity * 10)));
         col.style.height = `${h}px`;
-        if (isVoiceListening) {
-          col.style.background = 'var(--magenta)';
-        } else if (isSpeaking) {
-          col.style.background = 'var(--green)';
-        } else {
-          col.style.background = 'var(--cyan)';
-        }
+        if (isVoiceListening) col.style.background = 'var(--magenta)';
+        else if (isSpeaking) col.style.background = 'var(--green)';
+        else col.style.background = 'var(--cyan)';
       });
     }
 
-    // ----------------------------------------------------
-    // 3D PARTICLE ORB RENDERER
-    // ----------------------------------------------------
     function initOrbVisualizer() {
       const canvas = document.getElementById('orbCanvas');
       const ctx = canvas.getContext('2d');
       const particles = [];
-      const particleCount = 45;
-
-      for (let i = 0; i < particleCount; i++) {
+      for (let i = 0; i < 45; i++) {
         particles.push({
           theta: Math.random() * Math.PI * 2,
           phi: Math.acos((Math.random() * 2) - 1),
@@ -1107,7 +987,6 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
         if (isGenerating) orbColor = '255, 215, 0';
         if (isSpeaking) orbColor = '0, 255, 136';
 
-        // Outer glow
         const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 65);
         grad.addColorStop(0, `rgba(${orbColor}, 0.25)`);
         grad.addColorStop(1, `rgba(${orbColor}, 0)`);
@@ -1116,103 +995,89 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
         ctx.arc(cx, cy, 65, 0, Math.PI * 2);
         ctx.fill();
 
-        // Core Center Sphere
         ctx.fillStyle = `rgba(${orbColor}, 0.8)`;
         ctx.beginPath();
         ctx.arc(cx, cy, 16, 0, Math.PI * 2);
         ctx.fill();
 
-        // 3D Orbital Particles
         particles.forEach(p => {
           p.theta += p.speed;
           const x = cx + p.radius * Math.sin(p.phi) * Math.cos(p.theta);
           const y = cy + p.radius * Math.sin(p.phi) * Math.sin(p.theta);
           const size = ((Math.cos(p.phi) + 1) * 1.5) + 1;
-
           ctx.fillStyle = `rgba(${orbColor}, 0.7)`;
           ctx.beginPath();
           ctx.arc(x, y, size, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // Waveform update
         const waveIntensity = isSpeaking ? 0.9 : (isVoiceListening ? 0.7 : (isGenerating ? 0.4 : 0.15));
         animateWaveform(waveIntensity);
-
         requestAnimationFrame(render);
       }
       render();
     }
 
     // ----------------------------------------------------
-    // DYNAMIC MODEL DISCOVERY & TEST (V4.5)
+    // DYNAMIC MODEL DISCOVERY & FAST PROBE
     // ----------------------------------------------------
     async function discoverAndTestEngine(key) {
-      apiStatusLog.innerText = `[1/2] Connecting to Google ModelService ListModels...\n`;
+      apiStatusLog.innerText = `[1/2] Fetching available models for this key...\n`;
       let candidates = [];
 
-      // Step 1: Call Google ListModels API directly
       try {
         const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
         if (listRes.ok) {
           const listData = await listRes.json();
           if (listData.models && Array.isArray(listData.models)) {
-            const valid = listData.models
-              .filter(m => m.supportedGenerationMethods && m.supportedGenerationMethods.includes('generateContent'))
+            // Filter ONLY text generation models, skip -tts audio models
+            candidates = listData.models
+              .filter(m => {
+                const name = m.name.toLowerCase();
+                return m.supportedGenerationMethods && 
+                       m.supportedGenerationMethods.includes('generateContent') &&
+                       !name.includes('-tts') && 
+                       !name.includes('embedding');
+              })
               .map(m => ({ ver: 'v1beta', model: m.name.replace(/^models\//, '') }));
 
-            if (valid.length > 0) {
-              apiStatusLog.innerText += `✓ Discovered ${valid.length} models for your key!\n`;
-              candidates = valid;
-            }
+            apiStatusLog.innerText += `✓ Found ${candidates.length} valid text chat models!\n`;
           }
         }
       } catch (e) {
-        apiStatusLog.innerText += `! ListModels bypassed: probing candidates directly...\n`;
+        apiStatusLog.innerText += `! Bypassing discovery: direct probing...\n`;
       }
 
-      // Step 2: Merge with fallback probes
-      const testQueue = [...candidates, ...FALLBACK_PROBES];
-      const seen = new Set();
-      const uniqueQueue = testQueue.filter(item => {
-        const id = `${item.ver}/${item.model}`;
-        if (seen.has(id)) return false;
-        seen.add(id);
-        return true;
-      });
+      // If no candidate found via list, add standard fallbacks
+      if (candidates.length === 0) {
+        candidates = [
+          { ver: 'v1beta', model: 'gemma-4-31b-it' },
+          { ver: 'v1beta', model: 'gemma-4-26b-a4b-it' },
+          { ver: 'v1beta', model: 'gemini-2.0-flash-exp' },
+          { ver: 'v1beta', model: 'gemini-1.5-flash-002' },
+          { ver: 'v1beta', model: 'gemini-1.5-flash' }
+        ];
+      }
 
-      apiStatusLog.innerText += `[2/2] Validating live endpoints...\n`;
+      apiStatusLog.innerText += `[2/2] Validating active endpoints...\n`;
 
-      let lastError = '';
-      for (const item of uniqueQueue) {
-        apiStatusLog.innerText += `> Testing: ${item.model} (${item.ver})...\n`;
+      for (const item of candidates) {
+        apiStatusLog.innerText += `> Testing: ${item.model}...\n`;
         apiStatusLog.scrollTop = apiStatusLog.scrollHeight;
 
         try {
           const startTime = performance.now();
           const endpointUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
           
-          let response = await fetch(endpointUrl, {
+          // Pure basic ping without systemInstruction or tools for 100% universal compatibility
+          const response = await fetch(endpointUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: 'hi' }] }] })
           });
 
-          // If 503, retry once
-          if (response.status === 503) {
-            await new Promise(r => setTimeout(r, 600));
-            response = await fetch(endpointUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents: [{ parts: [{ text: 'hi' }] }] })
-            });
-          }
-
           if (response.ok) {
-            const data = await response.json();
             const latency = Math.round(performance.now() - startTime);
-            
-            // Success Lock
             activeApiKey = key;
             activeModel = item.model;
             activeVer = item.ver;
@@ -1223,47 +1088,39 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
 
             apiStatusLog.innerText += `\n🎯 SUCCESS: Connected to [${item.model}] (${latency}ms)!\nConfiguration auto-locked.`;
             return true;
-          } else {
-            const errData = await response.json().catch(() => ({}));
-            lastError = `[${item.model}]: HTTP ${response.status} ${errData.error?.message || ''}`;
           }
-        } catch (e) {
-          lastError = `Network exception: ${e.message}`;
-        }
+        } catch (e) {}
       }
 
-      apiStatusLog.innerText += `\n❌ All endpoints failed.\nLast Error: ${lastError}\n\nTip: Ensure Generative Language API is enabled in Google Cloud Console.`;
+      apiStatusLog.innerText += `\n❌ Connect nahi ho saka. Nayi key aistudio.google.com se bana kar dalein.`;
       return false;
     }
 
     btnTestApi.addEventListener('click', async () => {
       const key = cleanApiKey(sysApiKeyInput.value);
       if (!key) {
-        apiStatusLog.innerText = `[ERROR]: Pehle API Key enter karein.`;
+        apiStatusLog.innerText = `[ERROR]: API key enter karein.`;
         return;
       }
-      btnTestApi.innerText = 'DISCOVERING...';
+      btnTestApi.innerText = 'TESTING...';
       await discoverAndTestEngine(key);
       btnTestApi.innerText = 'TEST & AUTO-DISCOVER MODEL';
     });
 
     btnSaveApi.addEventListener('click', () => {
       const key = cleanApiKey(sysApiKeyInput.value);
-      if (!key) {
-        alert('Please enter a valid API Key.');
-        return;
-      }
+      if (!key) return alert('Enter API key');
       activeApiKey = key;
       localStorage.setItem('bubu_api_key', activeApiKey);
-      apiStatusLog.innerText = `[CONFIG LOCKED]: API Key saved in local storage.`;
+      apiStatusLog.innerText = `[LOCKED]: API Key saved.`;
     });
 
     // ----------------------------------------------------
-    // GEMINI NEURAL CHAT GENERATION
+    // UNIFIED CHAT EXECUTION (GEMMA & GEMINI UNIVERSAL)
     // ----------------------------------------------------
     async function executePrompt(userPrompt, imageBase64 = null) {
       if (!activeApiKey) {
-        appendMessage('assistant', '⚠️ API Key configured nahi hai. Niche SYSTEM tab mein ja kar apni Google AI Studio API key save karein.');
+        appendMessage('assistant', '⚠️ Pehle SYSTEM tab mein ja kar apni API key save karein.');
         return;
       }
 
@@ -1273,67 +1130,57 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
 
       appendMessage('user', userPrompt);
 
-      // Check if query needs real-time search
-      const lower = userPrompt.toLowerCase();
-      const needsSearch = /(aaj|today|news|weather|kya chal raha|price|rate|score|cricket|update|match|current|date)/i.test(lower);
+      const isGemma = activeModel.toLowerCase().includes('gemma');
+      const needsSearch = /(aaj|today|news|weather|kya chal raha|price|rate|score|cricket|update|match|current|date)/i.test(userPrompt.toLowerCase());
 
-      const requestBody = {
-        systemInstruction: { parts: [{ text: SYSTEM_PERSONA }] },
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              ...(imageBase64 ? [{ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } }] : []),
-              { text: userPrompt }
-            ]
-          }
-        ]
-      };
-
-      if (needsSearch) {
-        requestBody.tools = [{ googleSearch: {} }];
+      // Prepare payload based on model capability
+      let requestBody;
+      if (isGemma) {
+        // Gemma accepts clean persona prepended inside contents
+        const parts = [];
+        if (imageBase64) {
+          parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+        }
+        parts.push({ text: `[System Instruction: ${SYSTEM_PERSONA}]\n\nUser: ${userPrompt}` });
+        requestBody = { contents: [{ role: 'user', parts }] };
+      } else {
+        // Gemini Models
+        const parts = [];
+        if (imageBase64) {
+          parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
+        }
+        parts.push({ text: userPrompt });
+        requestBody = {
+          systemInstruction: { parts: [{ text: SYSTEM_PERSONA }] },
+          contents: [{ role: 'user', parts }]
+        };
+        if (needsSearch) {
+          requestBody.tools = [{ googleSearch: {} }];
+        }
       }
 
       const assistantMsgElem = appendMessage('assistant', '...');
       const bubble = assistantMsgElem.querySelector('.msg-bubble');
 
       try {
-        let endpointUrl = `https://generativelanguage.googleapis.com/${activeVer}/models/${activeModel}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
+        const endpointUrl = `https://generativelanguage.googleapis.com/${activeVer}/models/${activeModel}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
+        
         let response = await fetch(endpointUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(requestBody)
         });
 
-        // 429 Quota fallback without search tools
-        if (response.status === 429 && requestBody.tools) {
-          delete requestBody.tools;
+        // Fail-safe: agar kisi model ne systemInstruction ya tools ko reject kiya toh seedha simple text bhej kar retry karo
+        if (!response.ok && (response.status === 400 || response.status === 404)) {
+          const simpleBody = {
+            contents: [{ parts: [{ text: `${SYSTEM_PERSONA}\n\nUser: ${userPrompt}` }] }]
+          };
           response = await fetch(endpointUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(requestBody)
+            body: JSON.stringify(simpleBody)
           });
-        }
-
-        // 404 or 503 Model auto-heal fallback
-        if (!response.ok && (response.status === 404 || response.status === 503)) {
-          for (const fallback of FALLBACK_PROBES) {
-            if (fallback.model === activeModel) continue;
-            endpointUrl = `https://generativelanguage.googleapis.com/${fallback.ver}/models/${fallback.model}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
-            response = await fetch(endpointUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(requestBody)
-            });
-            if (response.ok) {
-              activeModel = fallback.model;
-              activeVer = fallback.ver;
-              localStorage.setItem('bubu_active_model', activeModel);
-              localStorage.setItem('bubu_active_ver', activeVer);
-              updateMetricTag();
-              break;
-            }
-          }
         }
 
         if (!response.ok) {
@@ -1358,13 +1205,9 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
           groundingHtml += '</div>';
         }
 
-        // Typewriter Animation
         await typeWriterText(bubble, rawText, groundingHtml);
-
-        // Save History
         saveToHistory(userPrompt, rawText);
 
-        // Vocalize response if in voice mode
         if (isVoiceListening) {
           speakOutput(rawText);
         }
@@ -1415,9 +1258,6 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
       return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    // ----------------------------------------------------
-    // TEXT INPUT DISPATCHER
-    // ----------------------------------------------------
     btnSendText.addEventListener('click', handleSendInput);
     hudTextInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') handleSendInput();
@@ -1456,8 +1296,7 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
         }
       };
 
-      recognition.onerror = (event) => {
-        console.warn('Voice error:', event.error);
+      recognition.onerror = () => {
         if (isVoiceListening && !isSpeaking) {
           setTimeout(() => {
             try { recognition.start(); } catch(e){}
@@ -1478,11 +1317,7 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
     }
 
     btnDockMic.addEventListener('click', () => {
-      if (!SpeechRecognition) {
-        alert('Web Speech API is not supported in this browser.');
-        return;
-      }
-
+      if (!SpeechRecognition) return alert('Speech API not supported.');
       if (isVoiceListening) {
         isVoiceListening = false;
         try { recognition.stop(); } catch(e){}
@@ -1500,11 +1335,9 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
 
-      // Clean markdown tags for clear speech
       const clean = text.replace(/[*_#`~>]/g, '').trim();
       const utterance = new SpeechSynthesisUtterance(clean);
       utterance.rate = 1.05;
-      utterance.pitch = 1.0;
 
       utterance.onstart = () => {
         isSpeaking = true;
@@ -1533,9 +1366,7 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
       if (state === 'thinking') coreLed.classList.add('thinking');
     }
 
-    // ----------------------------------------------------
-    // TIMELINE (HISTORY) LOGIC
-    // ----------------------------------------------------
+    // TIMELINE
     function saveToHistory(query, reply) {
       chatHistory.unshift({
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -1552,7 +1383,6 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
         timelineContainer.innerHTML = '<div style="color: var(--text-dim); font-size: 12px; font-family: var(--font-mono); text-align: center; padding: 20px;">[ NO TRANSMISSION LOGS RECORDED ]</div>';
         return;
       }
-
       chatHistory.forEach(item => {
         const card = document.createElement('div');
         card.className = 'history-card';
@@ -1571,22 +1401,15 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
       renderTimeline();
     });
 
-    // ----------------------------------------------------
-    // VISION SYSTEM (CAMERA ANALYSIS)
-    // ----------------------------------------------------
-    btnTriggerVision.addEventListener('click', () => {
-      visionFileInput.click();
-    });
-
+    // VISION
+    btnTriggerVision.addEventListener('click', () => visionFileInput.click());
     visionFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = (evt) => {
-        const fullBase64 = evt.target.result;
-        selectedVisionBase64 = fullBase64.split(',')[1];
-        visionImgPreview.src = fullBase64;
+        selectedVisionBase64 = evt.target.result.split(',')[1];
+        visionImgPreview.src = evt.target.result;
         visionImgPreview.style.display = 'block';
         visionPlaceholder.style.display = 'none';
         btnAnalyzeVision.style.display = 'flex';
@@ -1596,8 +1419,6 @@ Keep answers concise, direct, witty, and accurate. When live internet or news/we
 
     btnAnalyzeVision.addEventListener('click', () => {
       if (!selectedVisionBase64) return;
-      
-      // Switch back to Neural Chat View
       document.querySelector('[data-target="view-neural"]').click();
       executePrompt('Optical Frame Scan: Please analyze this image in detail and describe what you see.', selectedVisionBase64);
     });
