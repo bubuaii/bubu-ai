@@ -6,26 +6,26 @@
   <meta name="theme-color" content="#030712">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>BUBU AI // V4.9</title>
+  <title>BUBU AI // V5.0 OMNI</title>
   
-  <!-- Fonts -->
+  <!-- High-Performance Sci-Fi & UI Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   
   <style>
-    /* ----------------------------------------------------
-       BUBU AI // V4.9 TURBO REAL-TIME & AUTO-FAILOVER HUD
-       ---------------------------------------------------- */
+    /* ====================================================
+       BUBU AI // V5.0 OMNI - PURE CYBERPUNK HUD
+       ==================================================== */
     :root {
       --bg-space: #030712;
-      --bg-panel: rgba(10, 20, 35, 0.75);
-      --bg-panel-border: rgba(0, 240, 255, 0.25);
+      --bg-panel: rgba(10, 20, 35, 0.78);
+      --bg-panel-border: rgba(0, 240, 255, 0.22);
       --cyan: #00f0ff;
       --cyan-glow: rgba(0, 240, 255, 0.45);
-      --cyan-dim: rgba(0, 240, 255, 0.15);
+      --cyan-dim: rgba(0, 240, 255, 0.12);
       --magenta: #ff0055;
-      --magenta-glow: rgba(255, 0, 85, 0.4);
+      --magenta-glow: rgba(255, 0, 85, 0.45);
       --green: #00ff88;
       --green-glow: rgba(0, 255, 136, 0.4);
       --yellow: #ffd700;
@@ -52,9 +52,10 @@
       color: var(--text-main);
       font-family: var(--font-ui);
       font-size: 15px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
+    /* Ambient Space Grid Overlay */
     body::before {
       content: '';
       position: absolute;
@@ -67,12 +68,13 @@
       z-index: 1;
     }
 
+    /* Deep Space Core Radial Aura */
     body::after {
       content: '';
       position: absolute;
-      top: 20%; left: 50%;
+      top: 22%; left: 50%;
       transform: translate(-50%, -50%);
-      width: 320px; height: 320px;
+      width: 340px; height: 340px;
       background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(3, 7, 18, 0) 70%);
       pointer-events: none;
       z-index: 1;
@@ -89,7 +91,9 @@
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* TOP HUD HEADER */
+    /* ====================================================
+       TOP TELEMETRY & STATUS BAR
+       ==================================================== */
     .hud-header {
       flex-shrink: 0;
       padding: 10px 16px;
@@ -97,8 +101,8 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--bg-panel-border);
-      background: linear-gradient(180deg, rgba(10, 22, 38, 0.85) 0%, rgba(3, 7, 18, 0.4) 100%);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(10, 22, 38, 0.9) 0%, rgba(3, 7, 18, 0.5) 100%);
+      backdrop-filter: blur(14px);
       z-index: 50;
     }
 
@@ -169,6 +173,9 @@
       background: rgba(0, 255, 136, 0.06);
     }
 
+    /* ====================================================
+       VIEW ROUTING VIEWPORT
+       ==================================================== */
     .views-viewport {
       flex: 1;
       position: relative;
@@ -187,7 +194,9 @@
       display: flex !important;
     }
 
-    /* CHAT VIEW */
+    /* ====================================================
+       STAGE: ORBITAL 3D CORE & VISUALIZER
+       ==================================================== */
     #view-neural {
       justify-content: space-between;
     }
@@ -196,7 +205,7 @@
       flex-shrink: 0;
       position: relative;
       width: 100%;
-      height: 185px;
+      height: 180px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -239,17 +248,18 @@
     }
 
     .orb-canvas-wrap {
-      width: 136px;
-      height: 136px;
+      width: 130px;
+      height: 130px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     #orbCanvas {
-      width: 136px;
-      height: 136px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
     }
 
@@ -273,6 +283,45 @@
       opacity: 0.85;
     }
 
+    /* Quick Action Chips Bar */
+    .quick-chips-bar {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      background: rgba(3, 7, 18, 0.4);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.08);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .quick-chips-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-chip {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .quick-chip:active {
+      background: var(--cyan);
+      color: #030712;
+      border-color: var(--cyan);
+    }
+
+    /* ====================================================
+       MESSAGE STREAM & CYBER HUD CARDS
+       ==================================================== */
     .message-stream {
       flex: 1;
       overflow-y: auto;
@@ -281,6 +330,14 @@
       flex-direction: column;
       gap: 14px;
       -webkit-overflow-scrolling: touch;
+    }
+
+    .message-stream::-webkit-scrollbar {
+      width: 4px;
+    }
+    .message-stream::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.2);
+      border-radius: 2px;
     }
 
     .msg-row {
@@ -340,6 +397,32 @@
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
+    /* Message Actions Bar (Copy / Speak) */
+    .msg-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-sub);
+    }
+
+    .msg-action-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .msg-action-btn:hover, .msg-action-btn:active {
+      color: var(--cyan);
+    }
+
     .grounding-box {
       margin-top: 8px;
       padding-top: 8px;
@@ -363,6 +446,9 @@
       text-decoration: none;
     }
 
+    /* ====================================================
+       BOTTOM INPUT CONSOLE
+       ==================================================== */
     .hud-console {
       flex-shrink: 0;
       padding: 10px 14px;
@@ -401,6 +487,7 @@
       font-family: var(--font-ui);
       font-size: 15px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .hud-input:focus {
@@ -419,15 +506,18 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .btn-send:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
       background: var(--cyan);
       color: #000;
     }
 
-    /* TIMELINE */
+    /* ====================================================
+       TIMELINE / CHAT HISTORY VIEW
+       ==================================================== */
     #view-timeline {
       padding: 16px;
       overflow-y: auto;
@@ -481,7 +571,9 @@
       color: var(--text-main);
     }
 
-    /* VISION */
+    /* ====================================================
+       VISION OPTICAL SCAN VIEW
+       ==================================================== */
     #view-vision {
       padding: 16px;
       display: flex;
@@ -513,7 +605,9 @@
       display: none;
     }
 
-    /* SYSTEM SETTINGS */
+    /* ====================================================
+       SYSTEM & API FAILOVER SETTINGS
+       ==================================================== */
     #view-system {
       padding: 16px;
       overflow-y: auto;
@@ -603,7 +697,9 @@
       overflow-y: auto;
     }
 
-    /* DOCK CONTROLS */
+    /* ====================================================
+       BOTTOM DOCK CONTROLS (NAV & SIRI MIC ORB)
+       ==================================================== */
     .hud-dock {
       flex-shrink: 0;
       height: 64px;
@@ -631,6 +727,7 @@
       font-size: 9px;
       cursor: pointer;
       padding: 6px 12px;
+      transition: color 0.2s;
     }
 
     .nav-tab svg {
@@ -694,54 +791,69 @@
 <body>
 
   <div id="app">
+    <!-- Top Telemetry Header -->
     <header class="hud-header">
       <div class="brand-group">
         <div id="coreLed" class="core-pulse-led"></div>
         <div>
-          <div class="brand-title">BUBU AI <span>// V4.9</span></div>
-          <div id="engineStatusTag" class="brand-sub">LIVE-CLOCK • TURBO-WEB • AUTO-SWITCH</div>
+          <div class="brand-title">BUBU AI <span>// V5.0 OMNI</span></div>
+          <div id="engineStatusTag" class="brand-sub">AUTONOMOUS-CORE • CHRONO-RADAR</div>
         </div>
       </div>
       <div class="telemetry-group">
-        <span id="clockStatusTag" class="tele-tag">--:--</span>
+        <span id="clockStatusTag" class="tele-tag">--:--:--</span>
         <span id="netStatusTag" class="tele-tag net-ok">NET:ONLINE</span>
         <span id="voxStatus" class="tele-tag">VOX:IDLE</span>
       </div>
     </header>
 
+    <!-- Main Views Viewport -->
     <main class="views-viewport">
-      <!-- CHAT VIEW -->
+      
+      <!-- VIEW 1: NEURAL LINK (CHAT & HUD STAGE) -->
       <section id="view-neural" class="view active">
+        <!-- 3D Orbital HUD Stage -->
         <div class="hud-stage">
           <div class="hud-bracket tl"></div>
           <div class="hud-bracket tr"></div>
           <div class="hud-bracket bl"></div>
           <div class="hud-bracket br"></div>
           
-          <div class="stage-tag">ORB // V2.5</div>
-          <div id="modelMetricTag" class="stage-metric">TURBO-AUTO</div>
+          <div class="stage-tag">OMNI-ORB // V5.0</div>
+          <div id="modelMetricTag" class="stage-metric">AUTO-RESOLVE</div>
 
-          <div class="orb-canvas-wrap">
-            <canvas id="orbCanvas" width="136" height="136"></canvas>
+          <div class="orb-canvas-wrap" id="orbTapTrigger" title="Tap to Toggle Hands-free Voice">
+            <canvas id="orbCanvas" width="130" height="130"></canvas>
           </div>
 
           <div id="waveformBar" class="waveform-bar-wrap"></div>
         </div>
 
+        <!-- Quick Autonomous Suggestion Chips -->
+        <div class="quick-chips-bar">
+          <div class="quick-chip" data-prompt="Abhi kya time aur date hai?">🕒 Time & Date</div>
+          <div class="quick-chip" data-prompt="Aaj mosam kaisa hai?">🌦️ Live Mosam</div>
+          <div class="quick-chip" data-prompt="Aaj ki taza khabrein batao">📰 Taza Khabrein</div>
+          <div class="quick-chip" data-prompt="Aaj ka dollar aur gold rate kya hai?">🪙 Gold & Dollar</div>
+          <div class="quick-chip" data-prompt="Latest cricket score ya match updates do">🏏 Cricket Score</div>
+        </div>
+
+        <!-- Scrollable Message Stream -->
         <div id="messageStream" class="message-stream">
           <div class="msg-row assistant">
             <div class="msg-header">
               <span>●</span>
-              <span>BUBU AI</span>
+              <span>BUBU OMNI // SYS_ONLINE</span>
             </div>
-            <div class="msg-bubble">Assalam-o-Alaikum! Main BUBU AI (V4.9) hoon. Ab mere paas live ghari, aaj ki tareekh, mosam aur taza khabron ka fast system mojood hai. Hukum karein!</div>
+            <div class="msg-bubble">Assalam-o-Alaikum! Main BUBU AI (V5.0 Omni-Core) hoon. Live ghari, tareekh, mosam, taza khabrein aur hands-free voice sab active hain. Hukum karein!</div>
           </div>
         </div>
 
+        <!-- Console Input -->
         <div class="hud-console">
           <div class="input-wrapper">
             <span class="cmd-prefix">&gt;</span>
-            <input type="text" id="hudTextInput" class="hud-input" placeholder="Time, date, mosam, news ya kuch bhi poochhein..." autocomplete="off">
+            <input type="text" id="hudTextInput" class="hud-input" placeholder="Poochhein ya mic dabayein..." autocomplete="off">
           </div>
           <button id="btnSendText" class="btn-send" title="Send">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -752,16 +864,16 @@
         </div>
       </section>
 
-      <!-- TIMELINE VIEW -->
+      <!-- VIEW 2: TIMELINE (HISTORY) -->
       <section id="view-timeline" class="view">
         <div class="timeline-title">
-          <span>// CHAT HISTORY</span>
+          <span>// TRANSMISSION LOGS</span>
           <button id="btnClearHistory" class="btn-clear-history">PURGE LOGS</button>
         </div>
         <div id="timelineContainer"></div>
       </section>
 
-      <!-- VISION VIEW -->
+      <!-- VIEW 3: VISION (CAMERA ANALYSIS) -->
       <section id="view-vision" class="view">
         <div class="vision-target-box">
           <div class="hud-bracket tl"></div>
@@ -784,42 +896,44 @@
         </button>
       </section>
 
-      <!-- SYSTEM VIEW -->
+      <!-- VIEW 4: SYSTEM (SETTINGS & MULTI-FAILOVER ENGINE) -->
       <section id="view-system" class="view">
         <div class="panel-section">
           <div class="sec-title">
             <span>⚙</span>
-            <span>API & AUTO-SWITCH ENGINE</span>
+            <span>API & AUTO-FAILOVER CONFIG</span>
           </div>
           <label class="field-label">GOOGLE AI STUDIO API KEY</label>
           <input type="password" id="sysApiKeyInput" class="sys-input" placeholder="Paste AQ... or AIza... Key Here" spellcheck="false">
           
           <button id="btnTestApi" class="btn-action" style="margin-bottom: 8px;">
-            SCAN & RANK FASTEST MODELS
+            TEST & LOCK FASTEST ENDPOINTS
           </button>
           
           <button id="btnSaveApi" class="btn-action success">
             LOCK & SAVE CONFIGURATION
           </button>
 
-          <div id="apiStatusLog" class="api-status-log">[STATUS: AUTO-FAILOVER READY]</div>
+          <div id="apiStatusLog" class="api-status-log">[STATUS: OMNI ENGINE READY]</div>
         </div>
 
         <div class="panel-section">
           <div class="sec-title">
             <span>⚡</span>
-            <span>V4.9 TURBO CAPABILITIES</span>
+            <span>ALL-IN-ONE CAPABILITIES</span>
           </div>
           <div style="font-size: 12px; color: var(--text-dim); line-height: 1.6;">
-            ✓ <b>Live Clock & Calendar:</b> Instant Time, Date, Day & Hijri Date.<br>
-            ✓ <b>Live Weather Radar:</b> Real-time °C temperature & wind.<br>
-            ✓ <b>Fast News RSS:</b> 3.5s timeout-protected Google News + Web.<br>
-            ✓ <b>Auto-Model Failover:</b> Quota khatam hone par khud agle free model par switch!
+            ✓ <b>Siri Continuous Voice Loop:</b> Auto turn-taking (No manual tap needed).<br>
+            ✓ <b>Chrono-Radar:</b> Live exact time, date & Hijri calendar connected.<br>
+            ✓ <b>Open-Meteo Satellite:</b> Instant live °C temperature radar.<br>
+            ✓ <b>Zero-Quota Live Search:</b> DuckDuckGo + Google RSS without 429 lockouts.<br>
+            ✓ <b>Auto Model Failover:</b> 6-Tier auto backup model switcher.
           </div>
         </div>
       </section>
     </main>
 
+    <!-- Bottom Dock Navigation -->
     <nav class="hud-dock">
       <button class="nav-tab active" data-target="view-neural">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -838,8 +952,9 @@
         <span>HISTORY</span>
       </button>
 
+      <!-- Center Hands-free Continuous Mic Orb -->
       <div class="dock-mic-wrap">
-        <button id="btnDockMic" class="btn-dock-mic" title="Voice Mode">
+        <button id="btnDockMic" class="btn-dock-mic" title="Hands-free Voice Mode">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -874,37 +989,40 @@
     </nav>
   </div>
 
+  <!-- ====================================================
+       BUBU AI OMNI JAVASCRIPT ENGINE (V5.0)
+       ==================================================== -->
   <script>
-    const SYSTEM_PERSONA = `Aap BUBU AI hain, ek bohot hi pyare, tameezdar, smart aur dostana personal AI assistant.
-Aap default Roman Urdu mein aam feham aur saaf lehje mein baat karte hain, aur agar user English mein baat kare toh English mein jawab dete hain.
-Aapke paas har message mein [LIVE SYSTEM CLOCK] mojood hota hai jisme bilkul sahi waqt (Time), aaj ki tareekh (Date), Din (Day), aur Islami tareekh likhi hoti hai.
-JAB BHI user time, date, ya din pooche, KABHI BHI ye mat kahein ke "mere paas ghari nahi hai"—foran [LIVE SYSTEM CLOCK] dekh kar bilkul sahi waqt aur tareekh batayein!
-Agar [LIVE WEATHER] ya [LIVE INTERNET NEWS] diya gaya ho toh us taza maloomat se seedha aur accurate jawab dein.
-Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
+    const SYSTEM_PERSONA = `Aap BUBU AI hain, ek bohot hi aqalmand, tameezdar, fast aur dostana personal AI assistant (bilkul Jarvis, Siri aur ChatGPT ka behtareen mixture).
+Aap Roman Urdu mein aam feham aur saaf lehje mein baat karte hain, aur agar user English mein baat kare toh fluent English mein jawab dete hain.
+Aapke paas har prompt mein [LIVE TELEMETRY] aati hai jisme Phone ka exact Time, Date, Din, aur Hijri Calendar hota hai.
+Jab bhi time ya date poocha jaye, foran [LIVE TELEMETRY] se bilkul accurate waqt aur tareekh batayein. KABHI BHI ye mat kahein ke "mere paas ghari nahi hai".
+Agar live weather radar ya internet search data diya gaya ho, toh us taza data se seedha, wazeh aur accurate jawab dein.
+KABHI BHI koi hacking, cyber-warfare ya ajeeb film-type hacker batein mat karein. Bilkul real, helpful aur positive dost ki tarah pesh aayein.`;
 
-    // Default fast high-quota fallback pool
+    // 6-Tier Resilient Backup Model Pool
     const DEFAULT_MODEL_POOL = [
       { ver: 'v1beta', model: 'gemma-4-31b-it' },
       { ver: 'v1beta', model: 'gemma-4-26b-a4b-it' },
       { ver: 'v1beta', model: 'gemini-2.5-flash-lite' },
       { ver: 'v1beta', model: 'gemini-2.0-flash' },
       { ver: 'v1beta', model: 'gemini-2.5-flash' },
-      { ver: 'v1beta', model: 'gemini-flash-latest' }
+      { ver: 'v1beta', model: 'gemini-1.5-flash' }
     ];
 
-    // State
+    // State Variables
     let activeApiKey = localStorage.getItem('bubu_api_key') || '';
     let activeModel = localStorage.getItem('bubu_active_model') || 'gemma-4-31b-it';
     let activeVer = localStorage.getItem('bubu_active_ver') || 'v1beta';
     let modelPool = JSON.parse(localStorage.getItem('bubu_model_pool') || 'null') || DEFAULT_MODEL_POOL;
     let chatHistory = JSON.parse(localStorage.getItem('bubu_chat_history') || '[]');
-    let recentTurns = []; // Lightweight rolling memory
-    let isVoiceListening = false;
+    let recentTurns = []; // 6-Turn Context Memory
+    let isVoiceLoopActive = false;
     let isSpeaking = false;
     let isGenerating = false;
     let selectedVisionBase64 = null;
 
-    // Elements
+    // DOM References
     const views = document.querySelectorAll('.view');
     const navTabs = document.querySelectorAll('.nav-tab');
     const coreLed = document.getElementById('coreLed');
@@ -915,6 +1033,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
     const hudTextInput = document.getElementById('hudTextInput');
     const btnSendText = document.getElementById('btnSendText');
     const btnDockMic = document.getElementById('btnDockMic');
+    const orbTapTrigger = document.getElementById('orbTapTrigger');
     const sysApiKeyInput = document.getElementById('sysApiKeyInput');
     const btnTestApi = document.getElementById('btnTestApi');
     const btnSaveApi = document.getElementById('btnSaveApi');
@@ -928,21 +1047,19 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
     const visionImgPreview = document.getElementById('visionImgPreview');
     const visionPlaceholder = document.getElementById('visionPlaceholder');
 
-    // ----------------------------------------------------
-    // INITIALIZATION & LIVE HUD CLOCK
-    // ----------------------------------------------------
+    // ====================================================
+    // INITIALIZATION & REAL-TIME TELEMETRY
+    // ====================================================
     window.addEventListener('DOMContentLoaded', () => {
       initNavigation();
       initWaveformBars();
       initOrbVisualizer();
+      initQuickChips();
       renderTimeline();
+      
       updateHudClock();
-      setInterval(updateHudClock, 10000);
+      setInterval(updateHudClock, 1000);
 
-      // Avoid keeping slow 'gemini-flash-latest' as primary if faster model exists
-      if (activeModel === 'gemini-flash-latest' && modelPool.length > 0 && modelPool[0].model !== 'gemini-flash-latest') {
-        activeModel = modelPool[0].model;
-      }
       updateMetricTag();
 
       if (activeApiKey) {
@@ -953,19 +1070,19 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
     function updateHudClock() {
       const now = new Date();
-      clockStatusTag.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      clockStatusTag.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
-    function getLiveClockTelemetry() {
+    function getLiveTelemetry() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
       const dateStr = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
-      let hijriStr = '';
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Karachi';
+      let hijri = '';
       try {
-        hijriStr = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+        hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
       } catch (e) {}
-      return `[LIVE SYSTEM CLOCK]: Current Time: ${timeStr} | Today's Date: ${dateStr}${hijriStr ? ' | Approx Hijri Calendar: ' + hijriStr : ''} | Timezone: ${tz}`;
+      return `[LIVE TELEMETRY]: Time: ${timeStr} | Date: ${dateStr}${hijri ? ' | Hijri: ' + hijri : ''} | Zone: ${tz}`;
     }
 
     function cleanApiKey(raw) {
@@ -977,8 +1094,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       modelMetricTag.innerText = activeModel.toUpperCase().replace('MODELS/', '');
     }
 
-    // Timeout-protected fetch so app NEVER hangs on 0.00 KB/s or dead proxies
-    async function fetchWithTimeout(url, options = {}, timeoutMs = 3500) {
+    async function fetchTimeout(url, options = {}, timeoutMs = 3200) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
@@ -988,63 +1104,9 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       }
     }
 
-    // ----------------------------------------------------
-    // SMART MODEL RANKING (FAST & HIGH-QUOTA FIRST)
-    // ----------------------------------------------------
-    function rankModels(rawModels) {
-      const excluded = ['-tts', 'embedding', 'imagen', 'veo', 'aqa', 'whisper', 'robotics', 'computer-use', 'learnlm', 'audio'];
-      const valid = rawModels.filter(m => {
-        const name = (m.name || '').toLowerCase();
-        if (!m.supportedGenerationMethods || !m.supportedGenerationMethods.includes('generateContent')) return false;
-        return !excluded.some(bad => name.includes(bad));
-      }).map(m => m.name.replace(/^models\//, ''));
-
-      function scoreModel(name) {
-        const n = name.toLowerCase();
-        if (n.includes('gemini-2.5-flash-lite')) return 100;
-        if (n === 'gemini-2.0-flash' || n === 'gemini-2.0-flash-001') return 96;
-        if (n.includes('gemini-2.0-flash-lite')) return 94;
-        if (n.includes('gemma-4-31b-it')) return 92;
-        if (n.includes('gemma-3-27b-it')) return 90;
-        if (n.includes('gemma-4-26b')) return 88;
-        if (n === 'gemini-2.5-flash') return 85;
-        if (n.includes('gemma-3-12b')) return 80;
-        if (n.includes('gemini-1.5-flash')) return 78;
-        if (n.includes('flash') && !n.includes('latest') && !n.includes('preview')) return 72;
-        if (n === 'gemini-flash-latest') return 55; // Kept lower because thinking alias can be slow
-        if (n.includes('pro')) return 45;
-        return 50;
-      }
-
-      valid.sort((a, b) => scoreModel(b) - scoreModel(a));
-      return valid.map(model => ({ ver: 'v1beta', model }));
-    }
-
-    async function silentRefreshModelPool(key) {
-      try {
-        const res = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 5000);
-        if (res.ok) {
-          const data = await res.json();
-          if (data.models && Array.isArray(data.models)) {
-            const ranked = rankModels(data.models);
-            if (ranked.length > 0) {
-              modelPool = ranked;
-              localStorage.setItem('bubu_model_pool', JSON.stringify(modelPool));
-              // Upgrade away from slow alias automatically
-              if (!ranked.some(r => r.model === activeModel) || activeModel === 'gemini-flash-latest') {
-                activeModel = ranked[0].model;
-                localStorage.setItem('bubu_active_model', activeModel);
-                updateMetricTag();
-              }
-            }
-          }
-        }
-      } catch (e) {}
-    }
-
-    // ----------------------------------------------------
-    // NAVIGATION & VISUALIZERS
-    // ----------------------------------------------------
+    // ====================================================
+    // UI NAVIGATION & CHIP HANDLERS
+    // ====================================================
     function initNavigation() {
       navTabs.forEach(tab => {
         tab.addEventListener('click', () => {
@@ -1056,6 +1118,15 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
             else v.classList.remove('active');
           });
           if (targetId === 'view-timeline') renderTimeline();
+        });
+      });
+    }
+
+    function initQuickChips() {
+      document.querySelectorAll('.quick-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.dataset.prompt;
+          if (prompt) executePrompt(prompt);
         });
       });
     }
@@ -1075,22 +1146,25 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       cols.forEach((col, idx) => {
         const h = Math.max(3, Math.min(18, Math.sin(Date.now() * 0.008 + idx * 0.4) * 8 * intensity + (intensity * 10)));
         col.style.height = `${h}px`;
-        if (isVoiceListening) col.style.background = 'var(--magenta)';
+        if (isVoiceLoopActive && !isSpeaking) col.style.background = 'var(--magenta)';
         else if (isSpeaking) col.style.background = 'var(--green)';
         else col.style.background = 'var(--cyan)';
       });
     }
 
+    // ====================================================
+    // 3D ORBITAL PARTICLE CANVAS
+    // ====================================================
     function initOrbVisualizer() {
       const canvas = document.getElementById('orbCanvas');
       const ctx = canvas.getContext('2d');
       const particles = [];
-      for (let i = 0; i < 45; i++) {
+      for (let i = 0; i < 48; i++) {
         particles.push({
           theta: Math.random() * Math.PI * 2,
           phi: Math.acos((Math.random() * 2) - 1),
-          radius: 46 + Math.random() * 8,
-          speed: 0.01 + Math.random() * 0.015
+          radius: 44 + Math.random() * 8,
+          speed: 0.012 + Math.random() * 0.016
         });
       }
 
@@ -1100,45 +1174,48 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
         const cy = canvas.height / 2;
 
         let orbColor = '0, 240, 255';
-        if (isVoiceListening) orbColor = '255, 0, 85';
+        if (isVoiceLoopActive && !isSpeaking) orbColor = '255, 0, 85';
         if (isGenerating) orbColor = '255, 215, 0';
         if (isSpeaking) orbColor = '0, 255, 136';
 
-        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 62);
-        grad.addColorStop(0, `rgba(${orbColor}, 0.25)`);
+        // Radiant Outer Glow
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 58);
+        grad.addColorStop(0, `rgba(${orbColor}, 0.28)`);
         grad.addColorStop(1, `rgba(${orbColor}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 58, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `rgba(${orbColor}, 0.85)`;
+        // High-energy Core Sphere
+        ctx.fillStyle = `rgba(${orbColor}, 0.88)`;
         ctx.beginPath();
-        ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 14, 0, Math.PI * 2);
         ctx.fill();
 
+        // 3D Particles
         particles.forEach(p => {
           p.theta += p.speed;
           const x = cx + p.radius * Math.sin(p.phi) * Math.cos(p.theta);
           const y = cy + p.radius * Math.sin(p.phi) * Math.sin(p.theta);
-          const size = ((Math.cos(p.phi) + 1) * 1.5) + 1;
-          ctx.fillStyle = `rgba(${orbColor}, 0.72)`;
+          const size = ((Math.cos(p.phi) + 1) * 1.4) + 0.9;
+          ctx.fillStyle = `rgba(${orbColor}, 0.75)`;
           ctx.beginPath();
           ctx.arc(x, y, size, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        const waveIntensity = isSpeaking ? 0.9 : (isVoiceListening ? 0.7 : (isGenerating ? 0.4 : 0.15));
+        const waveIntensity = isSpeaking ? 0.95 : (isVoiceLoopActive ? 0.7 : (isGenerating ? 0.4 : 0.15));
         animateWaveform(waveIntensity);
         requestAnimationFrame(render);
       }
       render();
     }
 
-    // ----------------------------------------------------
-    // LIVE WEATHER RADAR (OPEN-METEO, 0 QUOTA, 300ms)
-    // ----------------------------------------------------
-    async function fetchLiveWeather(query) {
+    // ====================================================
+    // AUTONOMOUS WEATHER RADAR (OPEN-METEO, 0-QUOTA, 250ms)
+    // ====================================================
+    async function fetchLiveWeatherRadar(query) {
       const commonCities = ['karachi', 'lahore', 'islamabad', 'rawalpindi', 'peshawar', 'quetta', 'multan', 'faisalabad', 'hyderabad', 'sialkot', 'gujranwala', 'sukkur', 'bahawalpur', 'abbottabad', 'murree', 'dubai', 'riyadh', 'makkah', 'madinah', 'london', 'delhi', 'mumbai'];
       const lower = query.toLowerCase();
       let city = commonCities.find(c => lower.includes(c)) || '';
@@ -1146,7 +1223,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       let lat = 24.8607, lon = 67.0011, placeName = 'Karachi';
       try {
         if (city) {
-          const geoRes = await fetchWithTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, {}, 2200);
+          const geoRes = await fetchTimeout(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, {}, 2000);
           if (geoRes.ok) {
             const geoData = await geoRes.json();
             if (geoData.results && geoData.results[0]) {
@@ -1156,71 +1233,61 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
             }
           }
         } else {
-          const ipRes = await fetchWithTimeout('https://get.geojs.io/v1/ip/geo.json', {}, 1800);
+          const ipRes = await fetchTimeout('https://get.geojs.io/v1/ip/geo.json', {}, 1800);
           if (ipRes.ok) {
             const ipData = await ipRes.json();
             if (ipData.latitude && ipData.longitude) {
               lat = parseFloat(ipData.latitude);
               lon = parseFloat(ipData.longitude);
-              placeName = `${ipData.city || 'Local Area'}, ${ipData.country || ''}`;
+              placeName = `${ipData.city || 'Local'}, ${ipData.country || ''}`;
             }
           }
         }
 
-        const wUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&timezone=auto`;
-        const wRes = await fetchWithTimeout(wUrl, {}, 2200);
+        const wRes = await fetchTimeout(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m&timezone=auto`, {}, 2200);
         if (wRes.ok) {
           const wData = await wRes.json();
           const cur = wData.current;
           if (cur) {
-            return `[LIVE WEATHER RADAR (${placeName})]: Temperature: ${cur.temperature_2m}°C (Feels like ${cur.apparent_temperature}°C), Humidity: ${cur.relative_humidity_2m}%, Wind Speed: ${cur.wind_speed_10m} km/h, Rain/Precipitation: ${cur.precipitation} mm.`;
+            return `[LIVE WEATHER RADAR: ${placeName}]: Temperature: ${cur.temperature_2m}°C (Feels like: ${cur.apparent_temperature}°C), Humidity: ${cur.relative_humidity_2m}%, Wind: ${cur.wind_speed_10m} km/h, Rain: ${cur.precipitation} mm.`;
           }
         }
       } catch (e) {}
       return '';
     }
 
-    // ----------------------------------------------------
-    // TURBO UNLIMITED WEB & NEWS ENGINE (MAX 3.2s TIMEOUT)
-    // ----------------------------------------------------
+    // ====================================================
+    // AUTONOMOUS ZERO-QUOTA WEB & NEWS ENGINE
+    // ====================================================
     async function fetchFreeWebContext(query) {
       const snippets = [];
       const sources = [];
       const cleanQ = query.replace(/(aaj ka|aaj ki|kya chal raha|kya hai|batao|mujhe|plz|please|konsi|konsa)/gi, '').trim() || query;
 
-      // Run Google News RSS, Wikipedia, and DuckDuckGo in PARALLEL with strict 3.2s timeout
-      const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-PK&gl=PK&ceid=PK:en`;
-
-      const newsPromise = (async () => {
+      const rssPromise = (async () => {
         try {
-          const r2j = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, {}, 3200);
+          const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(cleanQ)}&hl=en-PK&gl=PK&ceid=PK:en`;
+          const r2j = await fetchTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, {}, 3000);
           if (r2j.ok) {
             const data = await r2j.json();
             if (data.items && data.items.length > 0) {
               data.items.slice(0, 4).forEach(item => {
-                snippets.push(`[Latest News (${item.pubDate || 'Recent'})]: ${item.title}`);
+                snippets.push(`[News (${item.pubDate ? item.pubDate.slice(0, 16) : 'Recent'})]: ${item.title}`);
                 if (item.link) sources.push({ title: item.title, url: item.link });
               });
-              return;
             }
           }
         } catch (e) {}
+      })();
 
-        // Backup XML RSS fetch if rss2json is busy
+      const ddgPromise = (async () => {
         try {
-          const rawRes = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, {}, 3000);
-          if (rawRes.ok) {
-            const xmlText = await rawRes.text();
-            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-            const items = doc.querySelectorAll('item');
-            for (let i = 0; i < Math.min(4, items.length); i++) {
-              const title = items[i].querySelector('title')?.textContent || '';
-              const pubDate = items[i].querySelector('pubDate')?.textContent || '';
-              const link = items[i].querySelector('link')?.textContent || '';
-              if (title) {
-                snippets.push(`[Latest News (${pubDate})]: ${title}`);
-                if (link) sources.push({ title, url: link });
-              }
+          const res = await fetchTimeout(`https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_redirect=1&no_html=1`, {}, 2200);
+          if (res.ok) {
+            const data = await res.json();
+            if (data.AbstractText) {
+              snippets.push(`[Web Fact]: ${data.AbstractText}`);
+              if (data.AbstractURL) sources.push({ title: data.Heading || 'Web Result', url: data.AbstractURL });
             }
           }
         } catch (e) {}
@@ -1228,34 +1295,18 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
       const wikiPromise = (async () => {
         try {
-          const wikiUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*`;
-          const res = await fetchWithTimeout(wikiUrl, {}, 2500);
+          const res = await fetchTimeout(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQ)}&utf8=&format=json&origin=*`, {}, 2200);
           if (res.ok) {
             const data = await res.json();
             (data.query?.search?.slice(0, 2) || []).forEach(r => {
-              const cleanText = r.snippet.replace(/<[^>]*>/g, '');
-              snippets.push(`[Wikipedia - ${r.title}]: ${cleanText}`);
+              snippets.push(`[Wiki - ${r.title}]: ${r.snippet.replace(/<[^>]*>/g, '')}`);
               sources.push({ title: r.title, url: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.title.replace(/ /g, '_'))}` });
             });
           }
         } catch (e) {}
       })();
 
-      const ddgPromise = (async () => {
-        try {
-          const ddgUrl = `https://api.duckduckgo.com/?q=${encodeURIComponent(cleanQ)}&format=json&no_redirect=1&no_html=1`;
-          const res = await fetchWithTimeout(ddgUrl, {}, 2200);
-          if (res.ok) {
-            const data = await res.json();
-            if (data.AbstractText) {
-              snippets.push(`[Web Fact]: ${data.AbstractText}`);
-              if (data.AbstractURL) sources.push({ title: data.Heading || 'Web Fact', url: data.AbstractURL });
-            }
-          }
-        } catch (e) {}
-      })();
-
-      await Promise.allSettled([newsPromise, wikiPromise, ddgPromise]);
+      await Promise.allSettled([rssPromise, ddgPromise, wikiPromise]);
 
       return {
         context: snippets.join('\n'),
@@ -1263,169 +1314,204 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       };
     }
 
-    // ----------------------------------------------------
-    // MODEL DISCOVERY & SETTINGS TEST
-    // ----------------------------------------------------
-    async function discoverAndTestEngine(key) {
-      apiStatusLog.innerText = `[1/2] Scanning models on your key...\n`;
-      let candidates = [];
+    // ====================================================
+    // DYNAMIC FAILOVER DISCOVERY & MODEL POOL
+    // ====================================================
+    function rankModels(rawList) {
+      const excluded = ['-tts', 'embedding', 'imagen', 'veo', 'whisper', 'robotics', 'audio'];
+      const valid = rawList.filter(m => {
+        const n = (m.name || '').toLowerCase();
+        return m.supportedGenerationMethods?.includes('generateContent') && !excluded.some(ex => n.includes(ex));
+      }).map(m => m.name.replace(/^models\//, ''));
+
+      function score(name) {
+        const n = name.toLowerCase();
+        if (n.includes('2.5-flash-lite')) return 100;
+        if (n === 'gemini-2.0-flash') return 95;
+        if (n.includes('gemma-4-31b-it')) return 92;
+        if (n.includes('gemma-4-26b')) return 88;
+        if (n === 'gemini-2.5-flash') return 84;
+        if (n.includes('gemini-1.5-flash')) return 80;
+        return 50;
+      }
+
+      valid.sort((a, b) => score(b) - score(a));
+      return valid.map(model => ({ ver: 'v1beta', model }));
+    }
+
+    async function silentRefreshModelPool(key) {
+      try {
+        const res = await fetchTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 5000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.models && Array.isArray(data.models)) {
+            const ranked = rankModels(data.models);
+            if (ranked.length > 0) {
+              modelPool = ranked;
+              localStorage.setItem('bubu_model_pool', JSON.stringify(modelPool));
+              if (!ranked.some(r => r.model === activeModel)) {
+                activeModel = ranked[0].model;
+                localStorage.setItem('bubu_active_model', activeModel);
+                updateMetricTag();
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function discoverAndLockEndpoints(key) {
+      apiStatusLog.innerText = `[1/2] Connecting to Google ModelService...\n`;
+      let pool = [];
 
       try {
-        const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
-        if (listRes.ok) {
-          const listData = await listRes.json();
-          if (listData.models && Array.isArray(listData.models)) {
-            candidates = rankModels(listData.models);
-            apiStatusLog.innerText += `✓ Ranked ${candidates.length} fast chat models!\n`;
+        const res = await fetchTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.models && Array.isArray(data.models)) {
+            pool = rankModels(data.models);
+            apiStatusLog.innerText += `✓ Found ${pool.length} compatible models!\n`;
           }
         }
       } catch (e) {}
 
-      if (candidates.length === 0) {
-        candidates = DEFAULT_MODEL_POOL;
-      }
+      if (pool.length === 0) pool = DEFAULT_MODEL_POOL;
 
-      apiStatusLog.innerText += `[2/2] Locking fastest model...\n`;
+      apiStatusLog.innerText += `[2/2] Validating fastest endpoint...\n`;
 
-      for (const item of candidates) {
+      for (const item of pool) {
         try {
-          const startTime = performance.now();
-          const endpointUrl = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
-          const response = await fetchWithTimeout(endpointUrl, {
+          const start = performance.now();
+          const endpoint = `https://generativelanguage.googleapis.com/${item.ver}/models/${item.model}:generateContent?key=${encodeURIComponent(key)}`;
+          const r = await fetchTimeout(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ parts: [{ text: 'hi' }] }] })
-          }, 8000);
+          }, 6000);
 
-          if (response.ok) {
-            const latency = Math.round(performance.now() - startTime);
+          if (r.ok) {
+            const latency = Math.round(performance.now() - start);
             activeApiKey = key;
             activeModel = item.model;
             activeVer = item.ver;
-            modelPool = candidates;
+            modelPool = pool;
             localStorage.setItem('bubu_api_key', activeApiKey);
             localStorage.setItem('bubu_active_model', activeModel);
             localStorage.setItem('bubu_active_ver', activeVer);
             localStorage.setItem('bubu_model_pool', JSON.stringify(modelPool));
             updateMetricTag();
 
-            apiStatusLog.innerText += `\n🎯 LOCKED: [${item.model}] (${latency}ms)\nBackup Failover Pool: ${candidates.length} models ready!`;
+            apiStatusLog.innerText += `\n🎯 SUCCESS: Locked [${item.model}] (${latency}ms)!\n6-Tier failover pool armed.`;
             return true;
           }
         } catch (e) {}
       }
 
-      apiStatusLog.innerText += `\n❌ Connection failed. Check internet or API key.`;
+      apiStatusLog.innerText += `\n❌ Connection failed. Check your API key.`;
       return false;
     }
 
     btnTestApi.addEventListener('click', async () => {
-      const key = cleanApiKey(sysApiKeyInput.value);
-      if (!key) return alert('Enter API key');
-      btnTestApi.innerText = 'SCANNING...';
-      await discoverAndTestEngine(key);
-      btnTestApi.innerText = 'SCAN & RANK FASTEST MODELS';
+      const k = cleanApiKey(sysApiKeyInput.value);
+      if (!k) return alert('Enter API Key');
+      btnTestApi.innerText = 'TESTING...';
+      await discoverAndLockEndpoints(k);
+      btnTestApi.innerText = 'TEST & LOCK FASTEST ENDPOINTS';
     });
 
     btnSaveApi.addEventListener('click', () => {
-      const key = cleanApiKey(sysApiKeyInput.value);
-      if (!key) return alert('Enter API key');
-      activeApiKey = key;
+      const k = cleanApiKey(sysApiKeyInput.value);
+      if (!k) return alert('Enter API Key');
+      activeApiKey = k;
       localStorage.setItem('bubu_api_key', activeApiKey);
       silentRefreshModelPool(activeApiKey);
-      apiStatusLog.innerText = `[SAVED]: Key locked & auto-failover pool active.`;
+      apiStatusLog.innerText = `[CONFIG LOCKED]: Omni-Engine ready.`;
     });
 
-    // ----------------------------------------------------
-    // AUTO-FAILOVER AI CALLER (SWITCHES MODEL ON 429 / TIMEOUT)
-    // ----------------------------------------------------
-    function buildPayloadForModel(modelName, fullPromptText, imageBase64) {
+    // ====================================================
+    // MULTI-TIER FAILOVER AI PIPELINE
+    // ====================================================
+    function formatPayload(modelName, promptText, imageBase64) {
       const isGemma = modelName.toLowerCase().includes('gemma');
       const memoryText = recentTurns.length > 0
-        ? `\n[RECENT CHAT MEMORY]:\n${recentTurns.map(t => `User: ${t.u}\nBUBU AI: ${t.a}`).join('\n')}\n`
+        ? `\n[RECENT CONVERSATION]:\n${recentTurns.map(t => `User: ${t.u}\nBUBU AI: ${t.a}`).join('\n')}\n`
         : '';
 
       if (isGemma) {
         const parts = [];
         if (imageBase64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
-        parts.push({ text: `${SYSTEM_PERSONA}${memoryText}\n${fullPromptText}\n\nBUBU AI:` });
+        parts.push({ text: `${SYSTEM_PERSONA}${memoryText}\n${promptText}\n\nBUBU AI:` });
         return { contents: [{ role: 'user', parts }] };
       } else {
         const parts = [];
         if (imageBase64) parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64 } });
-        parts.push({ text: `${memoryText}\n${fullPromptText}` });
+        parts.push({ text: `${memoryText}\n${promptText}` });
         const body = {
           systemInstruction: { parts: [{ text: SYSTEM_PERSONA }] },
           contents: [{ role: 'user', parts }]
         };
-        // Disable slow thinking delay on Gemini 2.5 Flash models for instant response
-        if (modelName.includes('2.5-flash') || modelName === 'gemini-flash-latest') {
+        // Disable thinking overhead on flash models for instant sub-second answers
+        if (modelName.includes('2.5-flash') || modelName.includes('2.0-flash')) {
           body.generationConfig = { thinkingConfig: { thinkingBudget: 0 } };
         }
         return body;
       }
     }
 
-    async function callAiWithFailover(fullPromptText, imageBase64) {
-      // Build ordered list starting with current activeModel, followed by backups
-      const tryList = [
+    async function dispatchWithFailover(fullPromptText, imageBase64) {
+      const candidates = [
         { ver: activeVer, model: activeModel },
         ...modelPool.filter(m => m.model !== activeModel),
         ...DEFAULT_MODEL_POOL.filter(m => m.model !== activeModel && !modelPool.some(p => p.model === m.model))
       ].slice(0, 5);
 
-      let lastErr = 'Network timeout ya quota busy hai.';
+      let lastError = 'Service busy';
 
-      for (const candidateModel of tryList) {
-        const endpointUrl = `https://generativelanguage.googleapis.com/${candidateModel.ver}/models/${candidateModel.model}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
-        const payload = buildPayloadForModel(candidateModel.model, fullPromptText, imageBase64);
+      for (const cand of candidates) {
+        const endpoint = `https://generativelanguage.googleapis.com/${cand.ver}/models/${cand.model}:generateContent?key=${encodeURIComponent(activeApiKey)}`;
+        const payload = formatPayload(cand.model, fullPromptText, imageBase64);
 
         try {
-          let res = await fetchWithTimeout(endpointUrl, {
+          let res = await fetchTimeout(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
-          }, 14000);
+          }, 12000);
 
-          // If thinkingConfig or systemInstruction caused 400 on a specific build, retry barebones immediately
           if (res.status === 400) {
-            const simplePayload = {
-              contents: [{ parts: [{ text: `${SYSTEM_PERSONA}\n\n${fullPromptText}\n\nBUBU AI:` }] }]
-            };
-            res = await fetchWithTimeout(endpointUrl, {
+            const simple = { contents: [{ parts: [{ text: `${SYSTEM_PERSONA}\n\n${fullPromptText}\n\nBUBU AI:` }] }] };
+            res = await fetchTimeout(endpoint, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(simplePayload)
-            }, 12000);
+              body: JSON.stringify(simple)
+            }, 10000);
           }
 
           if (res.ok) {
             const data = await res.json();
-            // Lock onto working fast model if we switched
-            if (candidateModel.model !== activeModel) {
-              activeModel = candidateModel.model;
-              activeVer = candidateModel.ver;
+            if (cand.model !== activeModel) {
+              activeModel = cand.model;
+              activeVer = cand.ver;
               localStorage.setItem('bubu_active_model', activeModel);
               localStorage.setItem('bubu_active_ver', activeVer);
               updateMetricTag();
             }
             return data;
           } else {
-            const errJson = await res.json().catch(() => ({}));
-            lastErr = errJson.error?.message || `HTTP ${res.status}`;
-            // On 429, 404, 503 -> automatically loop to next model!
+            const errJ = await res.json().catch(() => ({}));
+            lastError = errJ.error?.message || `HTTP ${res.status}`;
           }
-        } catch (err) {
-          lastErr = err.name === 'AbortError' ? `${candidateModel.model} timed out, switching...` : err.message;
+        } catch (e) {
+          lastError = e.name === 'AbortError' ? `${cand.model} timeout, auto-switching...` : e.message;
         }
       }
 
-      throw new Error(lastErr);
+      throw new Error(lastError);
     }
 
-    // ----------------------------------------------------
-    // MAIN CHAT EXECUTION
-    // ----------------------------------------------------
+    // ====================================================
+    // CHAT ENGINE EXECUTION
+    // ====================================================
     async function executePrompt(userPrompt, imageBase64 = null) {
       if (!activeApiKey) {
         appendMessage('assistant', '⚠️ Pehle SETTINGS tab mein ja kar apni API key save karein.');
@@ -1442,45 +1528,43 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
       try {
         const lower = userPrompt.toLowerCase();
-        const clockTelemetry = getLiveClockTelemetry();
+        const telemetry = getLiveTelemetry();
 
-        // Detect weather vs general news/web vs pure clock/date
         const isPureClockOrDate = /\b(time|waqt|date|tareekh|tarikh|din|day|baje|clock)\b/i.test(lower) &&
-                                  !/\b(match|news|weather|mosam|rate|price|election|exam|release)\b/i.test(lower);
+                                  !/\b(match|news|weather|mosam|rate|price|score|update)\b/i.test(lower);
 
-        const isWeatherQuery = /\b(mosam|mausam|weather|barish|rain|garmi|sardi|thand|temperature|temp|dhoop|hawa)\b/i.test(lower);
+        const isWeather = /\b(mosam|mausam|weather|barish|rain|garmi|sardi|thand|temperature|temp|dhoop|hawa)\b/i.test(lower);
 
-        const isWebQuery = !isPureClockOrDate && !imageBase64 && (
+        const isWeb = !isPureClockOrDate && !imageBase64 && (
           /\b(aaj|aj|today|latest|news|khabar|khabrein|kya chal raha|price|rate|gold|dollar|petrol|score|cricket|match|update|current|who is|kon hai|winner|jeeta|result)\b/i.test(lower)
         );
 
-        let extraContext = '';
+        let liveContext = '';
         let liveSources = [];
 
-        if (isWeatherQuery && !imageBase64) {
-          bubble.innerText = '🌦️ Live mosam check ho raha hai...';
-          netStatusTag.innerText = 'NET:WEATHER';
-          const weatherInfo = await fetchLiveWeather(userPrompt);
-          if (weatherInfo) extraContext += `\n${weatherInfo}`;
+        if (isWeather && !imageBase64) {
+          netStatusTag.innerText = 'NET:RADAR';
+          bubble.innerText = '🌦️ Live mosam satellite check ho raha hai...';
+          const weatherText = await fetchLiveWeatherRadar(userPrompt);
+          if (weatherText) liveContext += `\n${weatherText}`;
         }
 
-        if (isWebQuery) {
-          bubble.innerText = '🌐 Taza maloomat check ho rahi hai...';
+        if (isWeb) {
           netStatusTag.innerText = 'NET:SEARCH';
+          bubble.innerText = '🌐 Taza maloomat check ho rahi hai...';
           const webData = await fetchFreeWebContext(userPrompt);
-          if (webData.context) extraContext += `\n[LIVE INTERNET NEWS & FACTS]:\n${webData.context}`;
+          if (webData.context) liveContext += `\n[LIVE SEARCH RESULTS]:\n${webData.context}`;
           liveSources = webData.sources || [];
         }
 
         netStatusTag.innerText = 'NET:ONLINE';
         bubble.innerText = '⚡ Jawab likh raha hoon...';
 
-        const fullPromptText = `${clockTelemetry}${extraContext}\n\n[USER MESSAGE]: ${userPrompt}`;
+        const fullPromptText = `${telemetry}${liveContext}\n\n[USER INSTRUCTION]: ${userPrompt}`;
 
-        const data = await callAiWithFailover(fullPromptText, imageBase64);
+        const data = await dispatchWithFailover(fullPromptText, imageBase64);
         const candidate = data.candidates?.[0];
         const parts = candidate?.content?.parts || [];
-        // Filter out internal 'thought' blocks on Gemini 2.5 models
         const cleanParts = parts.filter(p => !p.thought && typeof p.text === 'string');
         let rawText = (cleanParts.length > 0 ? cleanParts : parts)
           .map(p => p.text || '')
@@ -1499,13 +1583,17 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
         await typeWriterText(bubble, rawText, groundingHtml);
 
-        // Save rolling memory (last 4 turns) & timeline
+        // Attach Copy & Re-speak Action Buttons
+        attachMessageActions(assistantMsgElem, rawText);
+
+        // Maintain Rolling Memory
         recentTurns.push({ u: userPrompt, a: rawText.slice(0, 220) });
-        if (recentTurns.length > 4) recentTurns.shift();
+        if (recentTurns.length > 6) recentTurns.shift();
         saveToHistory(userPrompt, rawText);
 
-        if (isVoiceListening) {
-          speakOutput(rawText);
+        // True Siri Style: Vocalize & Auto-Listen
+        if (isVoiceLoopActive) {
+          speakOutputAndListenNext(rawText);
         }
 
       } catch (err) {
@@ -1513,7 +1601,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
         bubble.innerText = `⚠️ ${err.message}`;
       } finally {
         isGenerating = false;
-        setLedState(isVoiceListening ? 'listening' : 'idle');
+        setLedState(isVoiceLoopActive ? 'listening' : 'idle');
       }
     }
 
@@ -1523,7 +1611,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       row.innerHTML = `
         <div class="msg-header">
           <span>●</span>
-          <span>${role === 'user' ? 'YOU' : 'BUBU AI'}</span>
+          <span>${role === 'user' ? 'OPERATOR' : 'BUBU OMNI'}</span>
         </div>
         <div class="msg-bubble">${escapeHtml(text)}</div>
       `;
@@ -1532,13 +1620,38 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       return row;
     }
 
+    function attachMessageActions(rowElem, rawText) {
+      const actions = document.createElement('div');
+      actions.className = 'msg-actions';
+      actions.innerHTML = `
+        <button class="msg-action-btn btn-copy" title="Copy Text">
+          <span>📋</span><span>COPY</span>
+        </button>
+        <button class="msg-action-btn btn-speak" title="Listen">
+          <span>🔊</span><span>READ</span>
+        </button>
+      `;
+
+      actions.querySelector('.btn-copy').addEventListener('click', () => {
+        navigator.clipboard.writeText(rawText);
+        actions.querySelector('.btn-copy span:nth-child(2)').innerText = 'COPIED!';
+        setTimeout(() => actions.querySelector('.btn-copy span:nth-child(2)').innerText = 'COPY', 1500);
+      });
+
+      actions.querySelector('.btn-speak').addEventListener('click', () => {
+        speakOutput(rawText);
+      });
+
+      rowElem.appendChild(actions);
+    }
+
     async function typeWriterText(targetElem, fullText, groundingHtml = '') {
       targetElem.innerHTML = '';
-      const step = Math.max(3, Math.ceil(fullText.length / 70));
+      const step = Math.max(3, Math.ceil(fullText.length / 65));
       for (let i = 0; i < fullText.length; i += step) {
         targetElem.innerText = fullText.slice(0, i + step);
         messageStream.scrollTop = messageStream.scrollHeight;
-        await new Promise(r => setTimeout(r, 10));
+        await new Promise(r => setTimeout(r, 8));
       }
       targetElem.innerText = fullText;
       if (groundingHtml) {
@@ -1563,9 +1676,9 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       executePrompt(q);
     }
 
-    // ----------------------------------------------------
-    // VOICE MODE LOOP
-    // ----------------------------------------------------
+    // ====================================================
+    // TRUE SIRI / CHATGPT HANDS-FREE CONTINUOUS VOICE LOOP
+    // ====================================================
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
 
@@ -1590,17 +1703,17 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       };
 
       recognition.onerror = () => {
-        if (isVoiceListening && !isSpeaking && !isGenerating) {
+        if (isVoiceLoopActive && !isSpeaking) {
           setTimeout(() => {
-            try { recognition.start(); } catch(e){}
-          }, 400);
+            try { recognition.start(); } catch (e) {}
+          }, 350);
         }
       };
 
       recognition.onend = () => {
-        if (isVoiceListening && !isSpeaking && !isGenerating) {
-          try { recognition.start(); } catch(e){}
-        } else if (!isVoiceListening) {
+        if (isVoiceLoopActive && !isSpeaking && !isGenerating) {
+          try { recognition.start(); } catch (e) {}
+        } else if (!isVoiceLoopActive) {
           btnDockMic.classList.remove('listening');
           voxStatus.innerText = 'VOX:IDLE';
           voxStatus.style.color = 'var(--cyan)';
@@ -1609,22 +1722,32 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       };
     }
 
-    btnDockMic.addEventListener('click', () => {
-      if (!SpeechRecognition) return alert('Voice not supported in this browser.');
-      if (isVoiceListening) {
-        isVoiceListening = false;
-        try { recognition.stop(); } catch(e){}
+    function toggleVoiceLoop() {
+      if (!SpeechRecognition) return alert('Speech API not supported in this browser.');
+
+      // If already speaking, barge-in (tap to silence)
+      if (isSpeaking) {
+        window.speechSynthesis?.cancel();
+        isSpeaking = false;
+      }
+
+      if (isVoiceLoopActive) {
+        isVoiceLoopActive = false;
+        try { recognition.stop(); } catch (e) {}
         window.speechSynthesis?.cancel();
         btnDockMic.classList.remove('listening');
         voxStatus.innerText = 'VOX:IDLE';
         setLedState('idle');
       } else {
-        isVoiceListening = true;
-        try { recognition.start(); } catch(e){}
+        isVoiceLoopActive = true;
+        try { recognition.start(); } catch (e) {}
       }
-    });
+    }
 
-    function speakOutput(text) {
+    btnDockMic.addEventListener('click', toggleVoiceLoop);
+    orbTapTrigger.addEventListener('click', toggleVoiceLoop);
+
+    function speakOutputAndListenNext(text) {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
 
@@ -1640,10 +1763,12 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
       utterance.onend = () => {
         isSpeaking = false;
-        if (isVoiceListening) {
+        if (isVoiceLoopActive) {
           voxStatus.innerText = 'VOX:LISTENING';
           voxStatus.style.color = 'var(--magenta)';
-          try { recognition.start(); } catch(e){}
+          setTimeout(() => {
+            try { recognition.start(); } catch (e) {}
+          }, 200);
         } else {
           voxStatus.innerText = 'VOX:IDLE';
           voxStatus.style.color = 'var(--cyan)';
@@ -1653,13 +1778,24 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
       window.speechSynthesis.speak(utterance);
     }
 
+    function speakOutput(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/[*_#`~>]/g, '').trim();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.rate = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
     function setLedState(state) {
       coreLed.className = 'core-pulse-led';
       if (state === 'listening') coreLed.classList.add('listening');
       if (state === 'thinking') coreLed.classList.add('thinking');
     }
 
-    // TIMELINE
+    // ====================================================
+    // TIMELINE & STORAGE
+    // ====================================================
     function saveToHistory(query, reply) {
       chatHistory.unshift({
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -1690,11 +1826,14 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
 
     btnClearHistory.addEventListener('click', () => {
       chatHistory = [];
+      recentTurns = [];
       localStorage.removeItem('bubu_chat_history');
       renderTimeline();
     });
 
-    // VISION
+    // ====================================================
+    // VISION / OPTICAL SCAN
+    // ====================================================
     btnTriggerVision.addEventListener('click', () => visionFileInput.click());
     visionFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -1713,7 +1852,7 @@ Hacking ya kisi kisam ke cyber roleplay wali batein bilkul mat karein.`;
     btnAnalyzeVision.addEventListener('click', () => {
       if (!selectedVisionBase64) return;
       document.querySelector('[data-target="view-neural"]').click();
-      executePrompt('Is tasweer ko dekh kar batayein ke isme kya nazar aa raha hai?', selectedVisionBase64);
+      executePrompt('Is tasweer ka mukammal tajziya karein aur batayein ke isme kya nazar aa raha hai?', selectedVisionBase64);
     });
   </script>
 </body>
